@@ -16,7 +16,7 @@
     <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/><Reference Include="System.Core"/>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Configuration"/>
     <Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
     <Compile Include="src\*.cs"/>
     <EmbeddedResource Include="assets\aurora.png"><LogicalName>ZeroXEdit.aurora.png</LogicalName></EmbeddedResource>

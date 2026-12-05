@@ -11,12 +11,13 @@ namespace ZeroXEdit
         private readonly Font tabFont = Theme.Ui(9, true);
         private readonly ToolTip tip = new ToolTip();
         private int first, current;
+        private Point pointer = new Point(-1, -1);
         internal event Action<int> ActivateTab, CloseTab;
         internal event Action NewTab;
         internal TabStrip(IList<EditorTab> tabs)
         {
             this.tabs = tabs;
-            Height = Theme.D(39);
+            Height = Theme.D(30);
             DoubleBuffered = true;
             BackColor = Theme.Tabs;
             AccessibleName = "Open files";
@@ -25,13 +26,15 @@ namespace ZeroXEdit
         private int TabWidth
         {
             get {
-                return Theme.D(178);
+                return Theme.D(152);
             }
         }
         private int Slots
         {
             get {
-                return Math.Max(1, (Width - Theme.D(87)) / TabWidth);
+                int room = NewButton.Left - StartX;
+                if (tabs.Count * (long)TabWidth > room) room -= Theme.D(28);
+                return Math.Max(1, room / TabWidth);
             }
         }
         internal void RefreshTabs(int active)
@@ -60,8 +63,21 @@ namespace ZeroXEdit
         private int StartX
         {
             get {
-                return Theme.D(10);
+                return Theme.D(4);
             }
+        }
+        private Rectangle NewButton { get { return new Rectangle(Width - Theme.D(32), 0, Theme.D(28), Height); } }
+        private Rectangle MoreButton { get { return new Rectangle(NewButton.Left - Theme.D(28), 0, Theme.D(28), Height); } }
+        private Rectangle CloseButton(int x)
+        {
+            return new Rectangle(x + TabWidth - Theme.D(27), 0, Theme.D(24), Height);
+        }
+        private void DrawButton(Graphics g, string glyph, Rectangle hit, int size)
+        {
+            if (hit.Contains(pointer))
+                Theme.Round(g, Theme.Line, Rectangle.Inflate(hit, -Theme.D(1), -Theme.D(4)), Theme.D(3));
+            int side = Theme.D(size);
+            Theme.Glyph(g, glyph, Theme.Muted, new Rectangle(hit.X + (hit.Width - side) / 2, (Height - side) / 2, side, side));
         }
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -72,49 +88,54 @@ namespace ZeroXEdit
             {
                 int index = first + i, x = StartX + i * TabWidth;
                 bool active = index == current;
-                if (active)
+                var area = new Rectangle(x, 0, TabWidth, Height - 1);
+                if (active || area.Contains(pointer))
                 {
-                    Theme.Fill(g, Theme.Paper, new Rectangle(x, 1, TabWidth, Height - 1));
-                    Theme.Fill(g, Theme.Blue, new Rectangle(x, 0, TabWidth, Theme.D(3)));
+                    Theme.Fill(g, active ? Theme.Paper : Theme.Surface, area);
+                    if (active) Theme.Fill(g, Theme.Accent, new Rectangle(x, 0, TabWidth, Theme.D(3)));
                 }
-                Theme.Rule(g, Theme.Line, x + TabWidth - 1, Theme.D(9), x + TabWidth - 1, Height - Theme.D(8));
-                Theme.Glyph(g, "file", active ? Theme.Blue : Theme.Muted,
-                            new Rectangle(x + Theme.D(13), Theme.D(11), Theme.D(16), Theme.D(16)));
+                Theme.Rule(g, Theme.Line, x + TabWidth - 1, 0, x + TabWidth - 1, Height - 1);
+                Theme.Glyph(g, "file", active ? Theme.Accent : Theme.Muted,
+                            new Rectangle(x + Theme.D(8), (Height - Theme.D(17)) / 2, Theme.D(17), Theme.D(17)));
                 var doc = tabs[index].Document;
                 Theme.Text(g, doc.Name, tabFont, active ? Theme.Ink : Theme.Muted,
-                           new Rectangle(x + Theme.D(36), 1, TabWidth - Theme.D(70), Height - 1));
+                           new Rectangle(x + Theme.D(29), 1, TabWidth - Theme.D(72), Height - 1));
                 if (doc.Dirty)
                 {
-                    using (var brush = new SolidBrush(Theme.Blue))
-                        g.FillEllipse(brush, x + TabWidth - Theme.D(25), Theme.D(17), Theme.D(7), Theme.D(7));
+                    using (var brush = new SolidBrush(Theme.Accent))
+                        g.FillEllipse(brush, x + TabWidth - Theme.D(38), (Height - Theme.D(7)) / 2, Theme.D(7), Theme.D(7));
                 }
-                else
-                    Theme.Glyph(g, "close", Theme.Muted,
-                                new Rectangle(x + TabWidth - Theme.D(31), Theme.D(12), Theme.D(15), Theme.D(15)));
+                DrawButton(g, "close", CloseButton(x), 17);
             }
-            Theme.Glyph(
-                g, "plus", Theme.Muted,
-                new Rectangle(StartX + VisibleCount * TabWidth + Theme.D(11), Theme.D(11), Theme.D(17), Theme.D(17)));
+            DrawButton(g, "plus", NewButton, 18);
             if (tabs.Count > Slots)
-                Theme.Glyph(g, "down", Theme.Ink,
-                            new Rectangle(Width - Theme.D(30), Theme.D(11), Theme.D(18), Theme.D(18)));
+                DrawButton(g, "down", MoreButton, 18);
         }
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
+            pointer = e.Location;
             int local = e.X - StartX;
             int index = first + Math.Max(0, local) / TabWidth;
             string text = "";
             if (local >= 0 && index < first + VisibleCount)
-                text = local % TabWidth >= TabWidth - Theme.D(34)
+                text = CloseButton(StartX + (index - first) * TabWidth).Contains(pointer)
                            ? "Close tab"
                            : tabs[index].Document.FilePath ?? tabs[index].Document.Name;
-            else if (e.X >= StartX + VisibleCount * TabWidth && e.X < StartX + VisibleCount * TabWidth + Theme.D(38))
+            else if (NewButton.Contains(pointer))
                 text = "New file";
-            else if (tabs.Count > Slots && e.X > Width - Theme.D(38))
+            else if (tabs.Count > Slots && MoreButton.Contains(pointer))
                 text = "All open files";
             if (tip.GetToolTip(this) != text)
                 tip.SetToolTip(this, text);
+            Cursor = text.Length == 0 ? Cursors.Default : Cursors.Hand;
+            Invalidate();
+        }
+        protected override void OnMouseLeave(EventArgs e)
+        {
+            base.OnMouseLeave(e);
+            pointer = new Point(-1, -1);
+            Invalidate();
         }
         protected override void OnMouseDown(MouseEventArgs e)
         {
@@ -126,14 +147,14 @@ namespace ZeroXEdit
             if (index < first + VisibleCount)
             {
                 if (e.Button == MouseButtons.Middle ||
-                    (e.Button == MouseButtons.Left && local % TabWidth >= TabWidth - Theme.D(34)))
+                    (e.Button == MouseButtons.Left && CloseButton(StartX + (index - first) * TabWidth).Contains(e.Location)))
                     CloseTab(index);
                 else if (e.Button == MouseButtons.Left)
                     ActivateTab(index);
             }
-            else if (e.Button == MouseButtons.Left && local < VisibleCount * TabWidth + Theme.D(38))
+            else if (e.Button == MouseButtons.Left && NewButton.Contains(e.Location))
                 NewTab();
-            else if (e.Button == MouseButtons.Left && tabs.Count > Slots && e.X > Width - Theme.D(38))
+            else if (e.Button == MouseButtons.Left && tabs.Count > Slots && MoreButton.Contains(e.Location))
             {
                 var menu = new ContextMenuStrip();
                 for (int i = 0; i < tabs.Count; i++)
@@ -142,6 +163,7 @@ namespace ZeroXEdit
                     var entry = menu.Items.Add(tabs[i].Document.Name, null, delegate { ActivateTab(selected); });
                     ((ToolStripMenuItem)entry).Checked = i == current;
                 }
+                Theme.StyleMenu(menu);
                 menu.Closed += delegate
                 {
                     menu.Dispose();

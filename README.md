@@ -1,25 +1,20 @@
 # 0xEdit
 
-0xEdit is a C# hex editor for Windows. Open a binary file, edit its hex or ASCII representation, and inspect the numeric value at any offset. The standalone executable uses Windows Forms and .NET Framework 4.8.
+0xEdit is a hex editor for Windows. Edit bytes in hex or ASCII, inspect their numeric values, and compare two versions of a binary file.
 
 ![0xEdit showing a PNG file in the hex editor and data inspector](docs/editor.png)
 
-## Build and launch
+[View the editor in dark mode](docs/editor-dark.png)
 
-From a Windows PowerShell or PowerShell terminal in the project directory, run
+## Getting started
 
-```powershell
-.\build.ps1
-.\bin\Release\0xEdit.exe
-```
-
-The script uses the C# compiler included with .NET Framework. You can also open `0xEdit.csproj` in Visual Studio with the .NET Framework 4.8 targeting pack installed.
-
-Launching without arguments starts with an empty workspace. Open a file with **Ctrl+O**, drag files into the window, or pass one or more paths on the command line. To explore the bundled PNG, choose **File → Open example**.
+Run `0xEdit.exe` on Windows with .NET Framework 4.8. The editor opens with an empty workspace. Press **Ctrl+O** to open a file, drag files into the window, or choose **File → Open example** to explore the bundled PNG. You can also open several files from PowerShell.
 
 ```powershell
-.\bin\Release\0xEdit.exe .\assets\aurora.png .\assets\0xEdit.ico
+.\0xEdit.exe "C:\Images\aurora.png" "C:\Images\aurora-revised.png"
 ```
+
+Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes. The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Dark theme** to switch palettes.
 
 ## Editing
 
@@ -58,20 +53,32 @@ The read-only view shows both files at the same offsets. Pink cells mark differe
 | Next or previous file | Ctrl+Tab, Ctrl+Shift+Tab |
 | Close file | Ctrl+W |
 
-## Large files and saving
+## Files and settings
 
 0xEdit uses 64-bit offsets. A piece table references ranges in the original file and stores newly typed or pasted bytes in memory. Undo and redo reuse those ranges. The hex grid reads the visible rows, and searches scan in chunks.
 
 Saving writes the edited document to a temporary file in the destination directory and replaces the destination after flushing the new contents. Allow enough disk space for the full output. Undo history remains available after saving. Closing a modified tab prompts you to save.
 
-## Tests
+The theme preference is saved for your Windows user account. The bytes-per-row selector above the hex grid changes the row width for the active tab.
+
+## Build and test
+
+Run these commands from the project directory in PowerShell. The build script uses the C# compiler included with .NET Framework. You can also open `0xEdit.csproj` in Visual Studio with the .NET Framework 4.8 targeting pack.
 
 ```powershell
+.\build.ps1
 .\build.ps1 -Test
 .\bin\Release\0xEdit.Tests.exe --ui
 ```
 
-The first command builds the release and checks randomized edits, undo history, save failures, selection export, forward and reverse searches, numeric conversion, and native clipboard data. The large-file test uses a sparse temporary file to exercise offsets above 4 GiB on NTFS. The second command exercises the Windows Forms controls in an off-screen window.
+The release executable is `bin\Release\0xEdit.exe`. The core tests cover randomized edits, undo history, save failures, selection export, searches, numeric conversion and native clipboard data. The large-file test exercises offsets above 4 GiB on NTFS. The UI tests exercise the Windows Forms controls in a Windows desktop session.
+
+## Contact
+
+You can also find these links in **Help → About 0xEdit**.
+
+- Website — [https://www.0xedit.com](https://www.0xedit.com)
+- Email — [info@0xedit.com](mailto:info@0xedit.com)
 
 ## License
 

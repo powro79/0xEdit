@@ -16,12 +16,12 @@ namespace ZeroXEdit
         private readonly HexView grid = new HexView();
         private readonly Inspector inspector = new Inspector();
         private readonly TabStrip strip;
-        private readonly Panel brand = new Panel(), toolbar = new Panel(), workspace = new Panel(),
+        private readonly Panel brand = new Panel(), workspace = new Panel(),
                                editor = new Panel(), viewHeader = new Panel(), findBar = new Panel(),
                                status = new Panel();
         private readonly MenuStrip menu = new MenuStrip();
         private readonly ToolTip tips = new ToolTip();
-        private readonly Font wordmark = Theme.Ui(14, true), heading = Theme.Ui(12, true), statusFont = Theme.Ui(9),
+        private readonly Font wordmark = Theme.Ui(12, true), heading = Theme.Ui(10, true), statusFont = Theme.Ui(9),
                               monoStatus = Theme.Mono(9);
         private readonly TextBox query = new TextBox(), replacement = new TextBox();
         private readonly CheckBox replaceMode = new CheckBox();
@@ -29,7 +29,7 @@ namespace ZeroXEdit
         private readonly Label findMessage = new Label(), emptyHint = new Label();
         private readonly Timer searchTimer = new Timer();
         private readonly Dictionary<string, ToolStripMenuItem> commands = new Dictionary<string, ToolStripMenuItem>();
-        private ActionButton modeButton, inspectorButton;
+        private string statusMetrics, statusModes;
         private int active = -1, untitled, patternLength;
         private bool showInspector = true;
         private PatternSearch search;
@@ -61,18 +61,17 @@ namespace ZeroXEdit
             strip.CloseTab += CloseTab;
             strip.ActivateTab += Activate;
             BuildMenus();
-            BuildToolbar();
             BuildWorkspace();
             BuildFind();
             BuildStatus();
-            brand.Dock = toolbar.Dock = strip.Dock = DockStyle.Top;
+            brand.Dock = strip.Dock = DockStyle.Top;
             status.Dock = DockStyle.Bottom;
             workspace.Dock = DockStyle.Fill;
             Controls.Add(workspace);
             Controls.Add(status);
             Controls.Add(strip);
-            Controls.Add(toolbar);
             Controls.Add(brand);
+            ApplyPalette();
             grid.ViewChanged += RefreshUI;
             grid.BytesChanged += delegate
             {
@@ -106,26 +105,27 @@ namespace ZeroXEdit
         }
         private void BuildMenus()
         {
-            brand.Height = Theme.D(47);
+            brand.Height = Theme.D(32);
             brand.BackColor = Theme.Paper;
             brand.Paint += delegate(object s, PaintEventArgs e)
             {
                 var g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                Theme.Round(g, Theme.Blue, Theme.Box(15, 9, 29, 29), Theme.D(6));
-                Theme.Glyph(g, "brand", Color.White, Theme.Box(18, 12, 23, 23));
-                Theme.Text(g, "0xEdit", wordmark, Theme.Ink, Theme.Box(53, 0, 73, 46));
-                Theme.Rule(g, Theme.Line, Theme.D(130), Theme.D(13), Theme.D(130), Theme.D(34));
+                Theme.Round(g, Theme.Brand, Theme.Box(9, 5, 21, 21), Theme.D(4));
+                Theme.Glyph(g, "brand", Theme.BrandInk, Theme.Box(10, 6, 19, 19));
+                Theme.Text(g, "0xEdit", wordmark, Theme.Ink, Theme.Box(36, 0, 55, 32));
+                Theme.Rule(g, Theme.Line, Theme.D(93), Theme.D(8), Theme.D(93), Theme.D(24));
                 Theme.Rule(g, Theme.Line, 0, brand.Height - 1, brand.Width, brand.Height - 1);
             };
             menu.Dock = DockStyle.None;
             menu.AutoSize = true;
-            menu.Location = new Point(Theme.D(140), Theme.D(10));
+            menu.Padding = Padding.Empty;
             menu.Font = Theme.Ui(9);
             menu.BackColor = Theme.Paper;
             menu.ForeColor = Theme.Ink;
             menu.RenderMode = ToolStripRenderMode.System;
             brand.Controls.Add(menu);
+            brand.Layout += delegate { menu.Location = new Point(Theme.D(98), (brand.Height - menu.Height) / 2); };
             MainMenuStrip = menu;
             var file = AddMenu("&File");
             var edit = AddMenu("&Edit");
@@ -165,12 +165,39 @@ namespace ZeroXEdit
                  { using (var dialog = new HashDialog(Tab)) dialog.ShowDialog(this); });
             Sep(view);
             Item(view, "inspector", "Data &inspector", "", ToggleInspector);
+            Item(view, "dark", "&Dark theme", "", ToggleTheme);
             Item(view, "nexttab", "&Next tab", "Ctrl+Tab", () => Cycle(1));
             Item(view, "prevtab", "&Previous tab", "Ctrl+Shift+Tab", () => Cycle(-1));
             Item(help, "about", "&About 0xEdit", "",
-                 () => MessageBox.Show(
-                     this, "0xEdit\r\nOpen-source binary editor for Windows.\r\n\r\nReleased under the MIT License.",
-                     "About 0xEdit", MessageBoxButtons.OK, MessageBoxIcon.Information));
+                 () => { using (var dialog = new AboutDialog(Icon)) dialog.ShowDialog(this); });
+        }
+        private void ToggleTheme()
+        {
+            Theme.Dark = !Theme.Dark;
+            ApplyPalette();
+            try
+            {
+                var settings = new AppearanceSettings { Dark = Theme.Dark };
+                settings.Save();
+            }
+            catch (System.Configuration.ConfigurationErrorsException ex)
+            {
+                Error("Could not save theme preference", ex);
+            }
+        }
+        private void ApplyPalette()
+        {
+            BackColor = brand.BackColor = viewHeader.BackColor = grid.BackColor = Theme.Paper;
+            ForeColor = Theme.Ink;
+            emptyHint.ForeColor = findMessage.ForeColor = Theme.Muted;
+            strip.BackColor = Theme.Tabs;
+            inspector.BackColor = findBar.BackColor = Theme.Surface;
+            status.BackColor = Theme.StatusBar;
+            Theme.StyleInputs(this);
+            Theme.StyleMenu(menu);
+            Theme.StyleMenu(grid.ContextMenuStrip);
+            commands["dark"].Checked = Theme.Dark;
+            Invalidate(true);
         }
         private ToolStripMenuItem AddMenu(string label)
         {
@@ -193,62 +220,20 @@ namespace ZeroXEdit
         {
             item.DropDownItems.Add(new ToolStripSeparator());
         }
-        private ActionButton ButtonAt(Panel panel, string icon, string label, int x, int y, int width, string tip,
-                                      Action action, bool primary = false)
-        {
-            var button = new ActionButton(icon, label, width, action, primary);
-            button.Location = new Point(Theme.D(x), Theme.D(y));
-            panel.Controls.Add(button);
-            tips.SetToolTip(button, tip);
-            return button;
-        }
-        private void BuildToolbar()
-        {
-            toolbar.Height = Theme.D(53);
-            toolbar.BackColor = Theme.Paper;
-            ToolbarCommand("open", "Open file", 15, 99, "Open file (Ctrl+O)", primary: true);
-            ToolbarCommand("new", "New", 124, 69, "New file (Ctrl+N)");
-            ToolbarCommand("save", "Save", 196, 71, "Save file (Ctrl+S)");
-            ToolbarCommand("undo", "", 285, 35, "Undo (Ctrl+Z)");
-            ToolbarCommand("redo", "", 322, 35, "Redo (Ctrl+Y)");
-            ToolbarCommand("find", "Find", 375, 67, "Find bytes or text (Ctrl+F)");
-            ToolbarCommand("goto", "Go to", 446, 75, "Go to offset (Ctrl+G)");
-            modeButton = ToolbarCommand("mode", "Overwrite", 530, 110, "Switch insert / overwrite (Insert)", "edit");
-            inspectorButton = ToolbarCommand("inspector", "", 650, 35, "Toggle data inspector", "panel");
-            toolbar.Resize += delegate
-            {
-                inspectorButton.Left = toolbar.Width - Theme.D(49);
-                modeButton.Left = inspectorButton.Left - Theme.D(119);
-                modeButton.Visible = toolbar.Width >= Theme.D(710);
-            };
-            toolbar.Paint += delegate(object s, PaintEventArgs e)
-            {
-                foreach (int x in new[] { 276, 365 })
-                    Theme.Rule(e.Graphics, Theme.Line, Theme.D(x), Theme.D(18), Theme.D(x), Theme.D(35));
-                Theme.Rule(e.Graphics, Theme.Line, 0, toolbar.Height - 1, toolbar.Width, toolbar.Height - 1);
-            };
-        }
-        private ActionButton ToolbarCommand(string id, string label, int x, int width, string tip,
-                                           string icon = null, bool primary = false)
-        {
-            var command = commands[id];
-            var button = ButtonAt(toolbar, icon ?? id, label, x, 10, width, tip, command.PerformClick, primary);
-            command.EnabledChanged += delegate { button.Enabled = command.Enabled; };
-            return button;
-        }
         private void BuildWorkspace()
         {
             inspector.Dock = DockStyle.Right;
+            inspector.CloseRequested += ToggleInspector;
             inspector.Width = Theme.D(280);
             editor.Dock = DockStyle.Fill;
             grid.Dock = DockStyle.Fill;
-            viewHeader.Height = Theme.D(53);
+            viewHeader.Height = Theme.D(36);
             viewHeader.Dock = DockStyle.Top;
             viewHeader.BackColor = Theme.Paper;
             viewHeader.Paint += delegate(object s, PaintEventArgs e)
             {
-                Theme.Glyph(e.Graphics, "grid", Theme.Blue, Theme.Box(16, 18, 19, 18));
-                Theme.Text(e.Graphics, "Hex view", heading, Theme.Ink, Theme.Box(44, 0, 160, 53));
+                Theme.Glyph(e.Graphics, "grid", Theme.Accent, Theme.Box(12, 10, 16, 16));
+                Theme.Text(e.Graphics, "Hex view", heading, Theme.Ink, Theme.Box(35, 0, 160, 36));
                 Theme.Rule(e.Graphics, Theme.Line, 0, viewHeader.Height - 1, viewHeader.Width, viewHeader.Height - 1);
             };
             columns.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -310,7 +295,9 @@ namespace ZeroXEdit
                                                    false }) using (var detail = new Inspector { Dock = DockStyle.Fill })
                 {
                     detail.RefreshDocument(Tab);
+                    detail.CloseRequested += dialog.Close;
                     dialog.Controls.Add(detail);
+                    Theme.StyleInputs(detail);
                     dialog.ShowDialog(this);
                 }
             }
@@ -388,7 +375,10 @@ namespace ZeroXEdit
                     e.SuppressKeyPress = true;
                 }
             };
-            var close = ButtonAt(findBar, "close", "", 614, 6, 32, "Close search (Esc)", HideFind);
+            var close = new PaneCloseButton("Close search") { Bounds = Theme.Box(614, 6, 32, 32) };
+            close.Click += delegate { HideFind(); };
+            tips.SetToolTip(close, "Close search (Esc)");
+            findBar.Controls.Add(close);
             findBar.Resize += delegate
             {
                 close.Left = findBar.Width - close.Width - Theme.D(8);
@@ -419,29 +409,27 @@ namespace ZeroXEdit
         }
         private void BuildStatus()
         {
-            status.Height = Theme.D(30);
-            status.BackColor = Theme.Navy;
+            status.Height = Theme.D(26);
+            status.BackColor = Theme.StatusBar;
+            status.AccessibleRole = AccessibleRole.StatusBar;
             status.Paint += delegate(object s, PaintEventArgs e)
             {
                 if (Tab == null)
                     return;
                 var g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                string state = Tab.Document.Dirty              ? "Modified"
-                               : Tab.Document.IsExample        ? "Example file"
-                               : Tab.Document.FilePath == null ? "New file"
-                                                               : "Saved";
-                using (var dot = new SolidBrush(Tab.Document.Dirty ? Color.FromArgb(255, 197, 100)
-                                                                   : Color.FromArgb(111, 211, 184)))
-                    g.FillEllipse(dot, Theme.D(16), Theme.D(12), Theme.D(7), Theme.D(7));
-                Theme.Text(g, state, statusFont, Color.White, Theme.Box(31, 0, 95, 30));
-                Theme.Text(g, ByteTools.Size(Tab.Document.Length), monoStatus, Color.FromArgb(191, 205, 225),
-                           Theme.Box(134, 0, 100, 30));
-                string info = "Offset  0x" + Tab.OffsetText + "     |     Selection  " + Tab.Selected.ToString("N0") +
-                              " B     |     " + (Tab.Ascii ? "ASCII" : "HEX");
-                Theme.Text(g, info, monoStatus, Color.FromArgb(223, 232, 247),
-                           new Rectangle(Theme.D(240), 0, Math.Max(1, status.Width - Theme.D(255)), status.Height),
+                using (var dot = new SolidBrush(Tab.Document.Dirty ? Theme.ModifiedDot : Theme.SavedDot))
+                    g.FillEllipse(dot, Theme.D(12), (status.Height - Theme.D(7)) / 2, Theme.D(7), Theme.D(7));
+                Theme.Text(g, status.AccessibleName, statusFont, Theme.StatusInk, Theme.Box(26, 0, 95, 26));
+                int right = status.ClientSize.Width - Theme.D(12);
+                int modeWidth = TextRenderer.MeasureText(g, statusModes, monoStatus, Size.Empty,
+                    TextFormatFlags.NoPadding | TextFormatFlags.SingleLine).Width;
+                int left = Theme.D(125), modeLeft = right - modeWidth;
+                Theme.Text(g, statusMetrics, monoStatus, Theme.StatusInk,
+                           new Rectangle(left, 0, Math.Max(0, modeLeft - left - Theme.D(16)), status.Height),
                            TextFormatFlags.Right);
+                Theme.Text(g, statusModes, monoStatus, Theme.StatusInk,
+                           new Rectangle(modeLeft, 0, modeWidth, status.Height), TextFormatFlags.Right);
             };
         }
         private void Add(BinaryDocument document)
@@ -621,6 +609,12 @@ namespace ZeroXEdit
             Text = (doc.Dirty ? "*" : "") + doc.Name + " — 0xEdit";
             strip.RefreshTabs(active);
             inspector.RefreshValues();
+            status.AccessibleName = doc.Dirty ? "Modified" : doc.IsExample ? "Example file" :
+                                    doc.FilePath == null ? "New file" : "Saved";
+            statusMetrics = ByteTools.Size(doc.Length) + "   ·   Offset 0x" + Tab.OffsetText +
+                "   ·   " + Tab.Selected.ToString("N0") + " B selected";
+            statusModes = (Tab.Ascii ? "ASCII" : "HEX") + " · " + (Tab.Insert ? "Insert" : "Overwrite");
+            status.AccessibleDescription = statusMetrics + "   ·   " + statusModes;
             status.Invalidate();
             commands["undo"].Enabled = doc.CanUndo;
             commands["redo"].Enabled = doc.CanRedo;
@@ -629,7 +623,6 @@ namespace ZeroXEdit
             commands["block"].Enabled = doc.Length > 0;
             commands["delete"].Enabled = Tab.Selected > 0 || Tab.Caret < doc.Length;
             commands["mode"].Checked = Tab.Insert;
-            modeButton.Text = Tab.Insert ? "Insert" : "Overwrite";
         }
         private void UpdateDocumentAvailability()
         {
@@ -639,7 +632,8 @@ namespace ZeroXEdit
             LayoutInspector();
             foreach (var entry in commands)
                 entry.Value.Enabled = hasDocument || entry.Key == "new" || entry.Key == "open" ||
-                                      entry.Key == "compare" || entry.Key == "example" || entry.Key == "exit" || entry.Key == "about";
+                                      entry.Key == "compare" || entry.Key == "example" || entry.Key == "exit" ||
+                                      entry.Key == "dark" || entry.Key == "about";
         }
         private void GoTo()
         {

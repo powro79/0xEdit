@@ -1,18 +1,123 @@
 using System;
+using System.Configuration;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace ZeroXEdit
 {
+    internal sealed class AppearanceSettings : ApplicationSettingsBase
+    {
+        [UserScopedSetting, DefaultSettingValue("False")]
+        public bool Dark
+        {
+            get { return (bool)this["Dark"]; }
+            set { this["Dark"] = value; }
+        }
+    }
+
     internal static class Theme
     {
-        internal static readonly Color Ink = Color.FromArgb(28, 39, 57), Muted = Color.FromArgb(86, 102, 124),
-                                       Faint = Color.FromArgb(122, 136, 154), Line = Color.FromArgb(218, 225, 233),
-                                       Paper = Color.White, Surface = Color.FromArgb(246, 248, 251),
-                                       Tabs = Color.FromArgb(237, 241, 246), Blue = Color.FromArgb(43, 83, 211),
-                                       BlueLight = Color.FromArgb(229, 237, 255), Teal = Color.FromArgb(25, 112, 111),
-                                       Navy = Color.FromArgb(31, 46, 70);
+        internal static bool Dark;
+        private static Color Tone(int light, int dark)
+        {
+            return Color.FromArgb(unchecked((int)0xFF000000) | (Dark ? dark : light));
+        }
+        internal static Color Ink { get { return Tone(0x302E3B, 0xF2EDF5); } }
+        internal static Color Muted { get { return Tone(0x61596B, 0xC8BDCE); } }
+        internal static Color Faint { get { return Tone(0x736A7B, 0xAC9EB8); } }
+        internal static Color Line { get { return Tone(0xD9CFDE, 0x554C61); } }
+        internal static Color Paper { get { return Tone(0xFFFCF6, 0x25232D); } }
+        internal static Color Surface { get { return Tone(0xF5F0F7, 0x2E2B37); } }
+        internal static Color Tabs { get { return Tone(0xEBE2F3, 0x383141); } }
+        internal static Color Accent { get { return Tone(0x70538D, 0xD5BEEB); } }
+        internal static Color AccentSoft { get { return Tone(0xEBE1F4, 0x493D59); } }
+        internal static Color Selection { get { return Tone(0xD3BEE9, 0xB8A0D1); } }
+        internal static Color SelectionInk { get { return Tone(0x392B49, 0x2B2038); } }
+        internal static Color CurrentLine { get { return Tone(0xFBF0DF, 0x34303A); } }
+        internal static Color Teal { get { return Tone(0x31665E, 0xAADCCC); } }
+        internal static Color StatusBar { get { return Tone(0xDAEBE3, 0x2B3938); } }
+        internal static Color StatusInk { get { return Tone(0x345448, 0xD3EBDD); } }
+        internal static Color SavedDot { get { return Tone(0x46816A, 0x9CD4B6); } }
+        internal static Color ModifiedDot { get { return Tone(0xA05E38, 0xF0B995); } }
+        internal static Color Difference { get { return Tone(0xF4D6DF, 0x593E4D); } }
+        internal static Color DifferenceInk { get { return Tone(0x753748, 0xF4CCD7); } }
+        internal static Color ErrorInk { get { return Tone(0x893E48, 0xF9B8C2); } }
+        internal static Color InspectorCard { get { return Tone(0xE8DFF3, 0x40364E); } }
+        internal static Color Chart { get { return Tone(0xA992C3, 0xB7A1CA); } }
+        internal static readonly Color Brand = Color.FromArgb(195, 181, 229), BrandInk = Color.FromArgb(71, 55, 95);
+        internal static readonly ToolStripRenderer MenuRenderer = new ToolStripProfessionalRenderer(new MenuColors());
+        private sealed class MenuColors : ProfessionalColorTable
+        {
+            public override Color ToolStripDropDownBackground { get { return Paper; } }
+            public override Color MenuStripGradientBegin { get { return Paper; } }
+            public override Color MenuStripGradientEnd { get { return Paper; } }
+            public override Color MenuItemSelected { get { return AccentSoft; } }
+            public override Color MenuItemSelectedGradientBegin { get { return AccentSoft; } }
+            public override Color MenuItemSelectedGradientEnd { get { return AccentSoft; } }
+            public override Color MenuItemPressedGradientBegin { get { return Tabs; } }
+            public override Color MenuItemPressedGradientMiddle { get { return Tabs; } }
+            public override Color MenuItemPressedGradientEnd { get { return Tabs; } }
+            public override Color MenuBorder { get { return Line; } }
+            public override Color MenuItemBorder { get { return Line; } }
+            public override Color CheckBackground { get { return AccentSoft; } }
+            public override Color CheckSelectedBackground { get { return AccentSoft; } }
+            public override Color ImageMarginGradientBegin { get { return Surface; } }
+            public override Color ImageMarginGradientMiddle { get { return Surface; } }
+            public override Color ImageMarginGradientEnd { get { return Surface; } }
+        }
+        internal static void StyleMenu(ToolStrip menu)
+        {
+            menu.Renderer = MenuRenderer;
+            menu.ForeColor = Ink;
+            menu.BackColor = Paper;
+            foreach (ToolStripMenuItem item in menu.Items.OfType<ToolStripMenuItem>())
+            {
+                item.ForeColor = Ink;
+                if (item.HasDropDownItems) StyleMenu(item.DropDown);
+            }
+        }
+        internal static void StyleInputs(Control parent)
+        {
+            foreach (Control child in parent.Controls)
+            {
+                if (child is TextBoxBase || child is ComboBox)
+                {
+                    child.BackColor = Paper;
+                    child.ForeColor = Ink;
+                    var list = child as ComboBox;
+                    if (list != null && list.DropDownStyle == ComboBoxStyle.DropDownList)
+                    {
+                        list.DrawItem -= DrawChoice;
+                        list.DrawMode = DrawMode.OwnerDrawFixed;
+                        list.DrawItem += DrawChoice;
+                    }
+                }
+                else if (child is Button && !(child is PaneCloseButton))
+                {
+                    var button = (Button)child;
+                    button.FlatStyle = FlatStyle.Flat;
+                    button.FlatAppearance.BorderColor = Line;
+                    button.BackColor = Tabs;
+                    button.ForeColor = Ink;
+                }
+                if (child.HasChildren) StyleInputs(child);
+            }
+        }
+        private static void DrawChoice(object sender, DrawItemEventArgs e)
+        {
+            var list = (ComboBox)sender;
+            bool selected = (e.State & DrawItemState.Selected) != 0;
+            Fill(e.Graphics, selected ? AccentSoft : Paper, e.Bounds);
+            if (e.Index >= 0)
+            {
+                var bounds = e.Bounds;
+                bounds.Inflate(-D(2), 0);
+                Text(e.Graphics, list.GetItemText(list.Items[e.Index]), list.Font, Ink, bounds);
+            }
+            if ((e.State & DrawItemState.Focus) != 0) e.DrawFocusRectangle();
+        }
         private static float scale = 1;
         private static string uiFamily = "Segoe UI", monoFamily = "Consolas";
         internal static void Initialize()
@@ -95,68 +200,18 @@ namespace ZeroXEdit
                     line(20, 12, 17, 18);
                     line(10, 17, 14, 7);
                     break;
-                case "open":
-                    line(2, 17, 2, 6);
-                    line(2, 6, 9, 6);
-                    line(9, 6, 11, 9);
-                    line(11, 9, 20, 9);
-                    line(20, 9, 20, 11);
-                    g.DrawPolygon(p,
-                                  new[] { new Point(2, 18), new Point(5, 11), new Point(22, 11), new Point(19, 18) });
-                    break;
-                case "new":
                 case "file":
                     g.DrawPolygon(p, new[] { new Point(5, 3), new Point(14, 3), new Point(19, 8), new Point(19, 21),
                                              new Point(5, 21) });
                     line(14, 3, 14, 8);
                     line(14, 8, 19, 8);
-                    if (name == "new")
-                    {
-                        line(9, 14, 15, 14);
-                        line(12, 11, 12, 17);
-                    }
-                    else
-                    {
-                        line(8, 13, 15, 13);
-                        line(8, 16, 13, 16);
-                    }
-                    break;
-                case "save":
-                    g.DrawPolygon(p, new[] { new Point(4, 4), new Point(16, 4), new Point(20, 8), new Point(20, 20),
-                                             new Point(4, 20) });
-                    g.DrawRectangle(p, 8, 4, 7, 6);
-                    g.DrawRectangle(p, 8, 14, 8, 6);
-                    break;
-                case "undo":
-                case "redo":
-                    if (name == "redo")
-                    {
-                        g.TranslateTransform(24, 0);
-                        g.ScaleTransform(-1, 1);
-                    }
-                    line(4, 10, 9, 5);
-                    line(4, 10, 9, 15);
-                    line(5, 10, 14, 10);
-                    g.DrawBezier(p, 14, 10, 20, 10, 21, 16, 18, 19);
-                    break;
-                case "find":
-                    g.DrawEllipse(p, 3, 3, 12, 12);
-                    line(14, 14, 21, 21);
-                    break;
-                case "goto":
-                    line(3, 12, 18, 12);
-                    line(13, 7, 18, 12);
-                    line(18, 12, 13, 17);
-                    line(21, 5, 21, 19);
+                    line(8, 13, 15, 13);
+                    line(8, 16, 13, 16);
                     break;
                 case "grid":
                     g.DrawRectangle(p, 3, 4, 18, 16);
                     line(3, 10, 21, 10);
                     line(10, 4, 10, 20);
-                    break;
-                case "panel":
-                    g.DrawRectangle(p, 3, 4, 18, 16);
-                    line(14, 4, 14, 20);
                     break;
                 case "close":
                     line(6, 6, 18, 18);
@@ -170,43 +225,22 @@ namespace ZeroXEdit
                     line(6, 9, 12, 15);
                     line(12, 15, 18, 9);
                     break;
-                case "edit":
-                    line(4, 19, 8, 18);
-                    line(4, 19, 5, 15);
-                    line(5, 15, 16, 4);
-                    line(8, 18, 19, 7);
-                    line(16, 4, 19, 7);
-                    line(14, 6, 17, 9);
-                    break;
                 }
             }
             g.Restore(state);
         }
     }
 
-    internal sealed class ActionButton : Button
+    internal sealed class PaneCloseButton : Button
     {
-        internal readonly string GlyphName;
-        private readonly bool primary;
         private bool hover;
-        internal ActionButton(string icon, string label, int width, Action action, bool primary = false)
+        internal PaneCloseButton(string name)
         {
-            GlyphName = icon;
-            Text = label;
-            this.primary = primary;
-            Size = new Size(Theme.D(width), Theme.D(32));
-            Font = Theme.Ui(9);
-            AccessibleName = label.Length > 0 ? label : icon;
+            AccessibleName = name;
             FlatStyle = FlatStyle.Flat;
             FlatAppearance.BorderSize = 0;
             Cursor = Cursors.Hand;
-            TabStop = false;
-            Click += delegate
-            {
-                action();
-            };
             SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
-            SetStyle(ControlStyles.Selectable, false);
         }
         protected override void OnMouseEnter(EventArgs e)
         {
@@ -225,14 +259,13 @@ namespace ZeroXEdit
             var g = e.Graphics;
             g.Clear(Parent.BackColor);
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            if (primary || hover || Focused)
-                Theme.Round(g, primary ? (hover ? Color.FromArgb(31, 66, 182) : Theme.Blue) : Theme.Tabs,
-                            ClientRectangle, Theme.D(5));
-            Color color = !Enabled ? Theme.Faint : primary ? Color.White : Theme.Ink;
-            int x = Text.Length == 0 ? (Width - Theme.D(18)) / 2 : Theme.D(9);
-            Theme.Glyph(g, GlyphName, color, new Rectangle(x, (Height - Theme.D(18)) / 2, Theme.D(18), Theme.D(18)));
-            if (Text.Length > 0)
-                Theme.Text(g, Text, Font, color, new Rectangle(x + Theme.D(25), 0, Width - x - Theme.D(26), Height));
+            if (hover || Focused)
+                Theme.Round(g, Theme.Tabs, ClientRectangle, Theme.D(5));
+            int size = Theme.D(18);
+            Theme.Glyph(g, "close", Enabled ? Theme.Ink : Theme.Faint,
+                        new Rectangle((Width - size) / 2, (Height - size) / 2, size, size));
+            if (Focused && ShowFocusCues)
+                ControlPaint.DrawFocusRectangle(g, Rectangle.Inflate(ClientRectangle, -2, -2), Theme.Ink, Theme.Surface);
         }
     }
 }

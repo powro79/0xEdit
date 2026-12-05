@@ -13,7 +13,7 @@ try {
     [void][IO.Directory]::CreateDirectory($output)
     $sources = @(Get-ChildItem -LiteralPath 'src' -Filter '*.cs' | Sort-Object Name | ForEach-Object FullName)
     $options = @('/nologo', '/optimize+', '/warn:4', '/warnaserror+', '/codepage:65001', '/platform:anycpu',
-        '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
+        '/r:System.dll', '/r:System.Core.dll', '/r:System.Configuration.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll',
         '/win32manifest:app.manifest', '/win32icon:assets\0xEdit.ico', '/resource:assets\aurora.png,ZeroXEdit.aurora.png',
         '/resource:LICENSE,ZeroXEdit.LICENSE')
     $app = Join-Path $output '0xEdit.exe'

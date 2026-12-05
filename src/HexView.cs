@@ -542,13 +542,13 @@ namespace ZeroXEdit
                 bool current = active >= start && active - start < tab.Columns;
                 if (current)
                 {
-                    Theme.Fill(g, Color.FromArgb(245, 248, 255),
+                    Theme.Fill(g, Theme.CurrentLine,
                                new Rectangle(Gutter - dx, y, Math.Max(0, end - Gutter + dx), Row));
-                    Theme.Fill(g, Theme.BlueLight, new Rectangle(-dx, y, Gutter, Row));
-                    Theme.Fill(g, Theme.Blue, new Rectangle(-dx, y, Theme.D(3), Row));
+                    Theme.Fill(g, Theme.AccentSoft, new Rectangle(-dx, y, Gutter, Row));
+                    Theme.Fill(g, Theme.Accent, new Rectangle(-dx, y, Theme.D(3), Row));
                 }
                 Theme.Text(g, start.ToString(tab.Document.Length > uint.MaxValue ? "X16" : "X8"), small,
-                           current ? Theme.Blue : Theme.Muted,
+                           current ? Theme.Accent : Theme.Muted,
                            new Rectangle(Theme.D(16) - dx, y, Gutter - Theme.D(18), Row));
                 for (int col = 0; col < tab.Columns; col++)
                 {
@@ -560,22 +560,22 @@ namespace ZeroXEdit
                     int x = HexX(col) - dx, ax = AsciiX(col) - dx;
                     if (marked)
                     {
-                        Theme.Fill(g, tab.Ascii ? Theme.BlueLight : Theme.Blue,
+                        Theme.Fill(g, tab.Ascii ? Theme.AccentSoft : Theme.Selection,
                                    new Rectangle(x - Theme.D(3), y + 1, Pitch - Theme.D(2), Row - 2));
-                        Theme.Fill(g, tab.Ascii ? Theme.Blue : Theme.BlueLight,
+                        Theme.Fill(g, tab.Ascii ? Theme.Selection : Theme.AccentSoft,
                                    new Rectangle(ax - 1, y + 1, AsciiPitch, Row - 2));
                     }
                     if (i >= bytes.Length)
                         break;
                     byte b = bytes[i];
                     bool printable = b >= 32 && b <= 126;
-                    Color hc = marked ? (tab.Ascii ? Theme.Blue : Color.White) : b == 0 ? Theme.Faint : Theme.Ink;
-                    Color ac = marked ? (tab.Ascii ? Color.White : Theme.Blue) : printable ? Theme.Teal : Theme.Faint;
+                    Color hc = marked ? (tab.Ascii ? Theme.Accent : Theme.SelectionInk) : b == 0 ? Theme.Faint : Theme.Ink;
+                    Color ac = marked ? (tab.Ascii ? Theme.SelectionInk : Theme.Accent) : printable ? Theme.Teal : Theme.Faint;
                     Theme.Text(g, Hex[b], mono, hc, new Rectangle(x, y, Pitch, Row));
                     Theme.Text(g, printable ? ((char)b).ToString() : "·", mono, ac,
                                new Rectangle(ax, y, AsciiPitch + 2, Row));
                     if (marked && lowNibble)
-                        Theme.Rule(g, Color.White, x + Theme.D(9), y + Row - Theme.D(4), x + Theme.D(16),
+                        Theme.Rule(g, hc, x + Theme.D(9), y + Row - Theme.D(4), x + Theme.D(16),
                                    y + Row - Theme.D(4));
                 }
             }

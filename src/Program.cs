@@ -19,6 +19,8 @@ namespace ZeroXEdit
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Theme.Initialize();
+            try { Theme.Dark = new AppearanceSettings().Dark; }
+            catch (System.Configuration.ConfigurationErrorsException) { Theme.Dark = false; }
             using (var form = new MainForm(args)) Application.Run(form);
         }
     }

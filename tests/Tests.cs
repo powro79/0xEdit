@@ -521,37 +521,50 @@ namespace ZeroXEdit
                 var grid = Field<HexView>(form, "grid");
                 var tabs = Field<List<EditorTab>>(form, "tabs");
                 var commands = Field<Dictionary<string, ToolStripMenuItem>>(form, "commands");
-                var toolbar = Field<Panel>(form, "toolbar").Controls.OfType<ActionButton>().ToArray();
+                var strip = Field<TabStrip>(form, "strip");
+                var status = Field<Panel>(form, "status");
                 Check(tabs.Count == 0 && form.Text == "0xEdit" && !grid.Visible, "Empty startup workspace");
-                Check(commands["open"].Enabled && commands["compare"].Enabled && !commands["save"].Enabled && !commands["find"].Enabled &&
-                      toolbar.Where(button => button.Enabled).Select(button => button.GlyphName)
-                             .OrderBy(name => name).SequenceEqual(new[] { "new", "open" }), "Empty workspace commands");
+                Check(strip.Top == form.MainMenuStrip.Parent.Bottom, "Document tabs directly below menu");
+                Check(commands["new"].Enabled && commands["open"].Enabled && commands["compare"].Enabled &&
+                      !commands["save"].Enabled && !commands["find"].Enabled, "Empty workspace commands");
+                string[] destinations = null;
+                form.BeginInvoke((MethodInvoker)delegate {
+                    var about = Application.OpenForms.OfType<AboutDialog>().Single();
+                    destinations = about.Controls.OfType<LinkLabel>().Select(link => (string)link.Links[0].LinkData).ToArray();
+                    about.Close();
+                });
+                commands["about"].PerformClick();
+                Check(destinations != null && destinations.SequenceEqual(new[] { "https://www.0xedit.com", "mailto:info@0xedit.com" }),
+                      "About website and email destinations");
                 Key(form, Keys.Control | Keys.N);
                 Check(tabs.Count == 1 && tabs[0].Document.Length == 0 && grid.Visible && commands["save"].Enabled,
                       "New file from empty workspace");
+                var addTab = new MouseEventArgs(MouseButtons.Left, 1, strip.Width - Theme.D(17), strip.Height / 2, 0);
+                Invoke(strip, "OnMouseDown", addTab);
+                Check(tabs.Count == 2, "New tab at the right edge");
+                Key(form, Keys.Control | Keys.W);
                 commands["example"].PerformClick();
                 Invoke(form, "CloseTab", 0);
                 var tab = tabs[0];
                 Check(tab.Document.IsExample &&
                           tab.Document.ReadBytes(0, 4).SequenceEqual(new byte[] { 137, 80, 78, 71 }),
                       "Explicitly opened example");
-                if (args.Length > 1)
-                {
-                    using (var shot = new Bitmap(form.ClientSize.Width, form.ClientSize.Height))
-                    {
-                        // Capture each client surface at its real location, excluding window chrome.
-                        using (var g = Graphics.FromImage(shot))
-                        {
-                            foreach (Control control in form.Controls)
-                                using (var bitmap = new Bitmap(control.Width, control.Height))
-                                {
-                                    control.DrawToBitmap(bitmap, new Rectangle(Point.Empty, bitmap.Size));
-                                    g.DrawImageUnscaled(bitmap, control.Location);
-                                }
-                        }
-                        shot.Save(args[1], System.Drawing.Imaging.ImageFormat.Png);
-                    }
-                }
+                var inspector = Field<Inspector>(form, "inspector");
+                inspector.Controls.OfType<PaneCloseButton>().Single().PerformClick();
+                Check(!inspector.Visible && !commands["inspector"].Checked, "Close inspector from its header");
+                commands["inspector"].PerformClick();
+                Check(inspector.Visible && commands["inspector"].Checked, "Reopen inspector from View");
+                commands["mode"].PerformClick();
+                Check(commands["mode"].Checked && status.AccessibleDescription.EndsWith("HEX · Insert"), "Insert mode from Edit menu");
+                commands["mode"].PerformClick();
+                Check(!commands["mode"].Checked && status.AccessibleDescription.EndsWith("HEX · Overwrite"), "Overwrite mode from Edit menu");
+                if (args.Length > 1) CaptureWindow(form, args[1]);
+                if (args.Length > 3) CaptureComparison(form, tab, args[3]);
+                commands["dark"].PerformClick();
+                Check(commands["dark"].Checked && new AppearanceSettings().Dark && grid.BackColor == Theme.Paper &&
+                      ReferenceEquals(tab, tabs[0]), "Switch theme with a document open");
+                if (args.Length > 2) CaptureWindow(form, args[2]);
+                commands["dark"].PerformClick();
                 Key(form, Keys.Control | Keys.F);
                 Field<TextBox>(form, "query").Text = "50 4E 47";
                 Key(form, Keys.F3);
@@ -592,22 +605,28 @@ namespace ZeroXEdit
                 Invoke(grid, "OnKeyPress", new KeyPressEventArgs('A'));
                 Invoke(grid, "OnKeyPress", new KeyPressEventArgs('B'));
                 Equal(new byte[] { 0xAB }, fresh.Document);
+                Check(status.AccessibleName == "Modified" && status.AccessibleDescription.EndsWith("HEX · Overwrite"), "Edited file status");
                 Key(form, Keys.Control | Keys.Z);
                 Equal(new byte[0], fresh.Document);
+                Check(status.AccessibleName == "New file", "Undo restores new file status");
                 Key(form, Keys.Control | Keys.Y);
                 Equal(new byte[] { 0xAB }, fresh.Document);
                 Invoke(grid, "OnKeyDown", new KeyEventArgs(Keys.Back));
                 Equal(new byte[0], fresh.Document);
                 Invoke(grid, "OnKeyDown", new KeyEventArgs(Keys.Tab));
+                Check(status.AccessibleDescription.EndsWith("ASCII · Overwrite"), "Status follows input pane");
                 Invoke(grid, "OnKeyPress", new KeyPressEventArgs('a'));
                 Invoke(grid, "OnKeyPress", new KeyPressEventArgs('b'));
                 Invoke(grid, "OnKeyDown", new KeyEventArgs(Keys.Home));
                 Invoke(grid, "OnKeyDown", new KeyEventArgs(Keys.Insert));
+                Check(commands["mode"].Checked && status.AccessibleDescription.EndsWith("ASCII · Insert"), "Status follows Insert key");
                 Invoke(grid, "OnKeyPress", new KeyPressEventArgs('c'));
                 Equal(Encoding.ASCII.GetBytes("cab"), fresh.Document);
                 Key(form, Keys.Control | Keys.Tab);
-                Check(form.Text.Contains("aurora.png"), "Tab switch");
-                Field<ComboBox>(form, "columns").SelectedIndex = 2;
+                Check(form.Text.Contains("aurora.png") && status.AccessibleDescription.EndsWith("HEX · Overwrite"), "Status follows active tab");
+                var columns = Field<ComboBox>(form, "columns");
+                Check(columns.Parent == Field<Panel>(form, "viewHeader"), "Row width selector in Hex view header");
+                columns.SelectedIndex = 2;
                 Check(tab.Columns == 32, "Row width");
                 form.Size = new Size(Theme.D(790), Theme.D(540));
                 Application.DoEvents();
@@ -618,6 +637,38 @@ namespace ZeroXEdit
                      () => ReplaceFromBar(form));
                 Case("Compare dialog, pink highlights in both panes, navigation, and file lifetime",
                      () => CompareFromEditor(form));
+            }
+        }
+        private static void CaptureWindow(Form form, string path)
+        {
+            using (var shot = new Bitmap(form.ClientSize.Width, form.ClientSize.Height))
+            using (var g = Graphics.FromImage(shot))
+            {
+                foreach (Control control in form.Controls)
+                    using (var bitmap = new Bitmap(control.Width, control.Height))
+                    {
+                        control.DrawToBitmap(bitmap, new Rectangle(Point.Empty, bitmap.Size));
+                        g.DrawImageUnscaled(bitmap, control.Location);
+                    }
+                shot.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+            }
+        }
+        private static void CaptureComparison(Form owner, EditorTab original, string path)
+        {
+            var bytes = original.Document.ReadBytes(0, (int)original.Document.Length);
+            // Same-length edits to the bundled PNG's title and description, including their CRCs.
+            ByteTools.ParseHex("74 75 6D 6E 80 9D F0 74").CopyTo(bytes, 0x31);
+            Encoding.ASCII.GetBytes("glacial valley.").CopyTo(bytes, 0x7d);
+            ByteTools.ParseHex("1D 66 D5 70").CopyTo(bytes, 0x8c);
+            using (var revised = BinaryDocument.Create("aurora-revised.png", bytes, false))
+            using (var dialog = new CompareDialog(new[] { original, new EditorTab(revised) }, 0))
+            {
+                dialog.StartPosition = FormStartPosition.Manual;
+                dialog.Location = owner.Location;
+                dialog.ClientSize = new Size(Theme.D(1200), Theme.D(490));
+                dialog.Show(owner);
+                Invoke(dialog, "Scan");
+                CaptureWindow(dialog, path);
             }
         }
         private static int PinkBands(ComparisonGrid view)

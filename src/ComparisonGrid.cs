@@ -8,8 +8,7 @@ namespace ZeroXEdit
     // One viewport keeps the file offsets aligned, including past the end of the shorter file.
     internal sealed class ComparisonGrid : Control
     {
-        internal static readonly Color Pink = Color.FromArgb(255, 209, 228);
-        private static readonly Color ChangedInk = Color.FromArgb(120, 25, 66);
+        internal static Color Pink { get { return Theme.Difference; } }
         private readonly Font mono = Theme.Mono(10), small = Theme.Mono(9), header = Theme.Ui(8, true);
         private readonly VScrollBar scroll = new VScrollBar { Dock = DockStyle.Right, TabStop = false };
         private FileComparison comparison;
@@ -165,15 +164,15 @@ namespace ZeroXEdit
                     Theme.Fill(g, Pink, new Rectangle(ascii.X, y + 1, asciiPitch, RowHeight - 2));
                     if (first + i == HighlightOffset)
                     {
-                        Theme.Fill(g, ChangedInk, new Rectangle(hex.X - 2, hex.Bottom - Theme.D(3), pitch, Theme.D(2)));
-                        Theme.Fill(g, ChangedInk, new Rectangle(ascii.X, ascii.Bottom - Theme.D(3), asciiPitch, Theme.D(2)));
+                        Theme.Fill(g, Theme.DifferenceInk, new Rectangle(hex.X - 2, hex.Bottom - Theme.D(3), pitch, Theme.D(2)));
+                        Theme.Fill(g, Theme.DifferenceInk, new Rectangle(ascii.X, ascii.Bottom - Theme.D(3), asciiPitch, Theme.D(2)));
                     }
                 }
                 byte value = missing ? (byte)0 : data[i];
                 bool printable = value >= 32 && value <= 126;
-                Theme.Text(g, missing ? "--" : value.ToString("X2"), mono, changed ? ChangedInk : Theme.Ink, hex);
+                Theme.Text(g, missing ? "--" : value.ToString("X2"), mono, changed ? Theme.DifferenceInk : Theme.Ink, hex);
                 Theme.Text(g, missing ? "–" : printable ? ((char)value).ToString() : "·", mono,
-                           changed ? ChangedInk : printable ? Theme.Teal : Theme.Faint, ascii);
+                           changed ? Theme.DifferenceInk : printable ? Theme.Teal : Theme.Faint, ascii);
             }
         }
         protected override void Dispose(bool disposing)

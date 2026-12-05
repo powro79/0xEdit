@@ -5,6 +5,60 @@ using System.Windows.Forms;
 
 namespace ZeroXEdit
 {
+    internal sealed class AboutDialog : Form
+    {
+        internal AboutDialog(Icon icon)
+        {
+            const string website = "https://www.0xedit.com", email = "info@0xedit.com";
+            Text = "About 0xEdit";
+            Icon = icon;
+            Font = Theme.Ui(9);
+            BackColor = Theme.Paper;
+            ForeColor = Theme.Ink;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            StartPosition = FormStartPosition.CenterParent;
+            ShowInTaskbar = MinimizeBox = MaximizeBox = false;
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(Theme.D(350), Theme.D(212));
+            var mark = new Panel { Bounds = Theme.Box(18, 19, 34, 34) };
+            mark.Paint += (s, e) => e.Graphics.DrawIcon(icon, mark.ClientRectangle);
+            var title = new Label { Text = "0xEdit", Font = Theme.Ui(14, true), Bounds = Theme.Box(62, 12, 265, 28) };
+            var description = new Label { Text = "Hex editor for Windows", Bounds = Theme.Box(63, 41, 265, 22),
+                                          ForeColor = Theme.Muted };
+            var license = new Label { Text = "Released under the MIT License.", ForeColor = Theme.Muted,
+                                      Bounds = Theme.Box(18, 139, 310, 24) };
+            var close = new Button { Text = "Close", DialogResult = DialogResult.OK,
+                                     Bounds = Theme.Box(252, 168, 80, 28) };
+            AddLink("Website", website, website, 77);
+            AddLink("Email", email, "mailto:" + email, 106);
+            Controls.AddRange(new Control[] { mark, title, description, license, close });
+            AcceptButton = CancelButton = close;
+            Theme.StyleInputs(this);
+        }
+
+        private void AddLink(string label, string text, string target, int y)
+        {
+            var caption = new Label { Text = label, ForeColor = Theme.Muted, Bounds = Theme.Box(18, y, 65, 24) };
+            var link = new LinkLabel { Text = text, AutoSize = true, Location = new Point(Theme.D(87), Theme.D(y)),
+                                       LinkColor = Theme.Accent, ActiveLinkColor = Theme.Ink, VisitedLinkColor = Theme.Accent };
+            link.Links.Add(0, text.Length, target);
+            link.LinkClicked += (s, e) =>
+            {
+                try
+                {
+                    using (System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                        (string)e.Link.LinkData) { UseShellExecute = true })) { }
+                }
+                catch (System.ComponentModel.Win32Exception ex)
+                {
+                    MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            };
+            Controls.Add(caption);
+            Controls.Add(link);
+        }
+    }
+
     internal sealed class OffsetDialog : Form
     {
         internal long Offset { get; private set; }
@@ -79,13 +133,15 @@ namespace ZeroXEdit
                 }
                 catch (FormatException ex)
                 {
-                    message.ForeColor = Color.Firebrick;
+                    message.ForeColor = Theme.ErrorInk;
                     message.Text = ex.Message;
                     field.Focus();
                     field.SelectAll();
                 }
             };
             Controls.AddRange(new Control[] { prompt, field, radix, message, go, cancel });
+            ForeColor = Theme.Ink;
+            Theme.StyleInputs(this);
             AcceptButton = go;
             CancelButton = cancel;
             Shown += delegate
@@ -127,6 +183,8 @@ namespace ZeroXEdit
                 new Button { Text = "Close", DialogResult = DialogResult.Cancel, Bounds = Theme.Box(444, 127, 85, 30) };
             CancelButton = close;
             Controls.AddRange(new Control[] { title, range, digest, close });
+            ForeColor = Theme.Ink;
+            Theme.StyleInputs(this);
             timer.Interval = 15;
             timer.Tick += delegate
             {

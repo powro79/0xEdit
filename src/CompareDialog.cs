@@ -73,6 +73,8 @@ namespace ZeroXEdit
             left.SelectedIndexChanged += delegate { CompareSelection(); };
             right.SelectedIndexChanged += delegate { CompareSelection(); };
             grid.ReadError += ShowReadError;
+            ForeColor = Theme.Ink;
+            Theme.StyleInputs(this);
             timer.Tick += delegate { Scan(); };
             CompareSelection();
         }
