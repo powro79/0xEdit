@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -19,10 +20,39 @@ namespace ZeroXEdit
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            ExternalOpen.ResolvePaths(args);
+            try
+            {
+                using (var external = new ExternalOpen("0xEdit"))
+                {
+                    if (external.TakeOwnershipOrForward(args))
+                        RunEditor(args, external);
+                }
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show(ex.Message, "0xEdit", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                MessageBox.Show(ex.Message, "0xEdit", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void RunEditor(string[] args, ExternalOpen external)
+        {
             Theme.Initialize();
             try { Theme.Dark = new AppearanceSettings().Dark; }
             catch (System.Configuration.ConfigurationErrorsException) { Theme.Dark = false; }
-            using (var form = new MainForm(args)) Application.Run(form);
+            using (var form = new MainForm(new string[0]))
+            {
+                form.Shown += delegate
+                {
+                    external.Listen(paths => form.BeginInvoke(new Action(() => form.OpenExternalFiles(paths))));
+                    form.OpenExternalFiles(args);
+                };
+                Application.Run(form);
+            }
         }
     }
 }

@@ -13,6 +13,7 @@ namespace ZeroXEdit
     internal sealed class MainForm : Form
     {
         private readonly List<EditorTab> tabs = new List<EditorTab>();
+        private readonly Queue<string[]> externalFiles = new Queue<string[]>();
         private readonly HexView grid = new HexView();
         private readonly Inspector inspector = new Inspector();
         private readonly TabStrip strip;
@@ -32,6 +33,7 @@ namespace ZeroXEdit
         private string statusMetrics, statusModes;
         private int active = -1, untitled, patternLength;
         private bool showInspector = true;
+        private bool modal, openingExternalFiles;
         private PatternSearch search;
         private byte[] pendingReplacement;
         private BinaryDocument.ReplaceAllOperation bulkReplace;
@@ -484,6 +486,27 @@ namespace ZeroXEdit
         {
             return tabs.FindIndex(t => string.Equals(t.Document.FilePath, path, StringComparison.OrdinalIgnoreCase));
         }
+
+        internal void OpenExternalFiles(string[] paths)
+        {
+            ExternalOpen.BringToForeground(Handle);
+            externalFiles.Enqueue(paths);
+            DrainExternalFiles();
+        }
+
+        private void DrainExternalFiles()
+        {
+            if (modal || openingExternalFiles)
+                return;
+            openingExternalFiles = true;
+            try
+            {
+                while (externalFiles.Count != 0)
+                    OpenPaths(externalFiles.Dequeue());
+            }
+            finally { openingExternalFiles = false; }
+        }
+
         private void OpenPaths(string[] paths)
         {
             foreach (string path in paths)
@@ -679,11 +702,19 @@ namespace ZeroXEdit
             pendingReplacement = null;
         }
         // A modal inspector, save dialog, or close prompt must see stable document bytes.
-        private void PauseSearch(object sender, EventArgs e) { searchTimer.Stop(); }
+        private void PauseSearch(object sender, EventArgs e)
+        {
+            modal = true;
+            searchTimer.Stop();
+        }
+
         private void ResumeSearch(object sender, EventArgs e)
         {
+            modal = false;
             if (search != null || bulkReplace != null)
                 searchTimer.Start();
+            if (externalFiles.Count != 0)
+                BeginInvoke(new Action(DrainExternalFiles));
         }
         private void ResetFind()
         {

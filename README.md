@@ -14,6 +14,8 @@ Run `0xEdit.exe` on Windows with .NET Framework 4.8. The editor opens with an em
 .\0xEdit.exe "C:\Images\aurora.png" "C:\Images\aurora-revised.png"
 ```
 
+Opening files from File Explorer or PowerShell brings the running editor forward and opens each file in its own tab. If a file is already open, its tab is selected.
+
 Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes. The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Dark theme** to switch palettes.
 
 ## Editing
