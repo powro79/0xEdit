@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -136,6 +137,19 @@ namespace ZeroXEdit
             var help = AddMenu("&Help");
             Item(file, "new", "&New", "Ctrl+N", NewFile);
             Item(file, "open", "&Open…", "Ctrl+O", OpenDialog);
+            var recent = new ToolStripMenuItem("Recent files");
+            file.DropDownItems.Add(recent);
+            recent.DropDownItems.Add("Clear history");
+            recent.DropDownOpening += delegate { PopulateRecent(recent); };
+            var explorer = new ToolStripMenuItem("Explorer integration");
+            file.DropDownItems.Add(explorer);
+            var integration = new ExplorerCommand("0xEdit");
+            Item(explorer, "register", "Add or update Explorer command", "", () => SetExplorer(integration, true));
+            Item(explorer, "unregister", "Remove Explorer command", "", () => SetExplorer(integration, false));
+            explorer.DropDownOpening += delegate {
+                commands["register"].Enabled = !integration.PointsHere;
+                commands["unregister"].Enabled = integration.Registered;
+            };
             Item(file, "compare", "Co&mpare files…", "Ctrl+Shift+C", CompareFiles);
             Item(file, "example", "Open &example", "", OpenExample);
             Sep(file);
@@ -167,19 +181,33 @@ namespace ZeroXEdit
                  { using (var dialog = new HashDialog(Tab)) dialog.ShowDialog(this); });
             Sep(view);
             Item(view, "inspector", "Data &inspector", "", ToggleInspector);
-            Item(view, "dark", "&Dark theme", "", ToggleTheme);
+            var themes = new ToolStripMenuItem("Colour theme");
+            view.DropDownItems.Add(themes);
+            Item(themes, "light", "Light", "", () => SelectTheme("Light"));
+            Item(themes, "dark", "Dark", "", () => SelectTheme("Dark"));
+            Sep(themes);
+            foreach (var group in Palette.All.GroupBy(p => p.Group))
+            {
+                var category = new ToolStripMenuItem(group.Key);
+                themes.DropDownItems.Add(category);
+                foreach (var palette in group)
+                {
+                    string name = palette.Name;
+                    Item(category, name, name.Replace("&", "&&"), "", () => SelectTheme(name));
+                }
+            }
             Item(view, "nexttab", "&Next tab", "Ctrl+Tab", () => Cycle(1));
             Item(view, "prevtab", "&Previous tab", "Ctrl+Shift+Tab", () => Cycle(-1));
             Item(help, "about", "&About 0xEdit", "",
                  () => { using (var dialog = new AboutDialog(Icon)) dialog.ShowDialog(this); });
         }
-        private void ToggleTheme()
+        private void SelectTheme(string name)
         {
-            Theme.Dark = !Theme.Dark;
+            Theme.Select(name);
             ApplyPalette();
             try
             {
-                var settings = new AppearanceSettings { Dark = Theme.Dark };
+                var settings = new AppearanceSettings { Dark = Theme.Dark, PaletteName = name };
                 settings.Save();
             }
             catch (System.Configuration.ConfigurationErrorsException ex)
@@ -198,7 +226,10 @@ namespace ZeroXEdit
             Theme.StyleInputs(this);
             Theme.StyleMenu(menu);
             Theme.StyleMenu(grid.ContextMenuStrip);
-            commands["dark"].Checked = Theme.Dark;
+            commands["light"].Checked = Theme.Current == null && !Theme.Dark;
+            commands["dark"].Checked = Theme.Current == null && Theme.Dark;
+            foreach (var palette in Palette.All)
+                commands[palette.Name].Checked = palette == Theme.Current;
             Invalidate(true);
         }
         private ToolStripMenuItem AddMenu(string label)
@@ -507,6 +538,50 @@ namespace ZeroXEdit
             finally { openingExternalFiles = false; }
         }
 
+        private void SetExplorer(ExplorerCommand integration, bool enabled)
+        {
+            try { integration.SetEnabled(enabled); }
+            catch (Exception ex) { Error("Explorer integration", ex); }
+        }
+
+        private void PopulateRecent(ToolStripMenuItem menuItem)
+        {
+            while (menuItem.DropDownItems.Count > 0) menuItem.DropDownItems[0].Dispose();
+            try
+            {
+                foreach (string path in new AppearanceSettings().Recent)
+                {
+                    string file = path;
+                    menuItem.DropDownItems.Add(file.Replace("&", "&&"), null, delegate { OpenPaths(new[] { file }); });
+                }
+                bool hasFiles = menuItem.DropDownItems.Count != 0;
+                if (hasFiles) Sep(menuItem);
+                menuItem.DropDownItems.Add("Clear history", null, delegate { UpdateRecent(null); }).Enabled = hasFiles;
+                Theme.StyleMenu(menuItem.DropDown);
+            }
+            catch (System.Configuration.ConfigurationErrorsException ex) { Error("Recent files", ex); }
+        }
+
+        private void UpdateRecent(string path)
+        {
+            try
+            {
+                var settings = new AppearanceSettings();
+                var recent = settings.Recent;
+                if (path == null) recent.Clear();
+                else
+                {
+                    for (int i = recent.Count - 1; i >= 0; i--)
+                        if (string.Equals(recent[i], path, StringComparison.OrdinalIgnoreCase)) recent.RemoveAt(i);
+                    recent.Insert(0, path);
+                    while (recent.Count > 20) recent.RemoveAt(recent.Count - 1);
+                }
+                settings.Recent = recent;
+                settings.Save();
+            }
+            catch (System.Configuration.ConfigurationErrorsException ex) { Error("Recent files", ex); }
+        }
+
         private void OpenPaths(string[] paths)
         {
             foreach (string path in paths)
@@ -518,6 +593,7 @@ namespace ZeroXEdit
                         Activate(index);
                     else
                         Add(BinaryDocument.Open(full));
+                    UpdateRecent(full);
                 }
                 catch (Exception ex)
                 {
@@ -532,7 +608,8 @@ namespace ZeroXEdit
             grid.Invalidate();
             try
             {
-                string path = tab.Document.FilePath;
+                string lastPath = tab.Document.FilePath;
+                string path = lastPath;
                 if (saveAs || path == null)
                 {
                     using (var dialog = new SaveFileDialog { Title = "Save binary file", Filter = "All files (*.*)|*.*",
@@ -556,6 +633,7 @@ namespace ZeroXEdit
                                          MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                     return false;
                 tab.Document.Save(path);
+                if (saveAs || !string.Equals(lastPath, path, StringComparison.OrdinalIgnoreCase)) UpdateRecent(path);
                 RefreshUI();
                 return true;
             }
@@ -656,7 +734,8 @@ namespace ZeroXEdit
             foreach (var entry in commands)
                 entry.Value.Enabled = hasDocument || entry.Key == "new" || entry.Key == "open" ||
                                       entry.Key == "compare" || entry.Key == "example" || entry.Key == "exit" ||
-                                      entry.Key == "dark" || entry.Key == "about";
+                                      entry.Key == "dark" || entry.Key == "light" || Palette.Find(entry.Key) != null ||
+                                      entry.Key == "register" || entry.Key == "unregister" || entry.Key == "about";
         }
         private void GoTo()
         {
@@ -719,7 +798,7 @@ namespace ZeroXEdit
         private void ResetFind()
         {
             StopSearch();
-            findMessage.Text = findType.SelectedIndex == 0 ? "Enter a byte sequence, such as 89 50 4E 47."
+            findMessage.Text = findType.SelectedIndex == 0 ? "Enter hex bytes. Use ?? for any byte, e.g. 49 44 ?? 00."
                                                           : "Enter case-sensitive " + findType.Text + " text.";
             if (replaceMode.Checked)
                 findMessage.Text += " An empty replacement deletes matches.";
@@ -744,7 +823,9 @@ namespace ZeroXEdit
             findBar.Visible = true;
             try
             {
-                byte[] pattern = ParseSearchValue(query.Text, "search");
+                bool[] wildcard = null;
+                byte[] pattern = findType.SelectedIndex == 0 ? ByteTools.ParseHexPattern(query.Text, out wildcard) :
+                                 ParseSearchValue(query.Text, "search");
                 if (pattern.Length == 0)
                 {
                     query.Focus();
@@ -754,7 +835,7 @@ namespace ZeroXEdit
                 if (action == SearchAction.ReplaceNext || action == SearchAction.ReplaceAll)
                 {
                     pendingReplacement = ParseSearchValue(replacement.Text, "replacement");
-                    if (pattern.SequenceEqual(pendingReplacement))
+                    if (wildcard == null && pattern.SequenceEqual(pendingReplacement))
                     {
                         StopSearch();
                         findMessage.Text = "Search and replacement are identical.";
@@ -764,7 +845,7 @@ namespace ZeroXEdit
                 patternLength = pattern.Length;
                 if (action == SearchAction.ReplaceAll)
                 {
-                    bulkReplace = new BinaryDocument.ReplaceAllOperation(Tab.Document, pattern, pendingReplacement);
+                    bulkReplace = new BinaryDocument.ReplaceAllOperation(Tab.Document, pattern, pendingReplacement, wildcard);
                     findMessage.Text = "Finding all matches…  Esc to cancel.";
                 }
                 else
@@ -773,7 +854,7 @@ namespace ZeroXEdit
                     long start = Tab.Start;
                     if (pendingReplacement == null && Tab.Selected > 0)
                         start += backward ? -1 : 1;
-                    search = new PatternSearch(Tab.Document, pattern, start, backward);
+                    search = new PatternSearch(Tab.Document, pattern, start, backward, wildcard);
                     findMessage.Text = "Searching…";
                 }
                 SearchTick();

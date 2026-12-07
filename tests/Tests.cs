@@ -49,6 +49,7 @@ namespace ZeroXEdit
                 Case("Byte comparisons, differing ranges, block boundaries, and unequal lengths", Comparisons);
                 Case("Forward, reverse, overlapping, chunk-boundary, and wrapped searches", Searches);
                 Case("Replace All across read boundaries, grouped undo, and interrupted scans", BulkReplacements);
+                Case("Aligned insertions, deletions, physical offsets and wildcard searches", NewBinaryFeatures);
                 Case("Hex parsing, offsets, and endian-sensitive data interpretation", Conversions);
                 Case("Native clipboard payload, alignment padding, and binary round trips", ClipboardPayload);
                 return 0;
@@ -204,6 +205,11 @@ namespace ZeroXEdit
                     Check(doc.Length == at + 2, "Large deletion could not be undone");
                     using (var empty = BinaryDocument.Create("empty", new byte[0], false))
                     {
+                        var aligned = new AlignedComparison(empty, doc);
+                        aligned.ScanBlock();
+                        Check(aligned.DisplayLength == at + 2 && aligned.FileOffset(at, true) < 0 &&
+                              aligned.FileOffset(at, false) == at && aligned.ReadCells(at, 2, false)[0] == 222,
+                              "64-bit aligned gap, addresses and viewport");
                         var comparison = new FileComparison(empty, doc);
                         comparison.ScanBlock();
                         Check(comparison.Complete && comparison.DifferentBytes == at + 2 && comparison.Ranges == 1 &&
@@ -296,6 +302,89 @@ namespace ZeroXEdit
                     Check(diff.RangeStart(index) == 2 * index + 1, "Dense difference navigation");
             }
         }
+        private static void CheckAligned(byte[] left, byte[] right, long changed, params long[] starts)
+        {
+            using (var a = BinaryDocument.Create("left", left, false))
+            using (var b = BinaryDocument.Create("right", right, false))
+            {
+                var cmp = new AlignedComparison(a, b);
+                while (!cmp.Complete) cmp.ScanBlock();
+                var l = cmp.ReadCells(0, (int)cmp.DisplayLength, true);
+                var r = cmp.ReadCells(0, (int)cmp.DisplayLength, false);
+                Check(l.Where(v => v >= 0).Select(v => (byte)v).SequenceEqual(left) &&
+                      r.Where(v => v >= 0).Select(v => (byte)v).SequenceEqual(right), "Every file byte is present once");
+                Check(cmp.DifferentBytes == changed && cmp.Ranges == starts.Length,
+                      "Aligned differences: " + cmp.DifferentBytes + " bytes in " + cmp.Ranges + " ranges");
+                for (int i = 0; i < starts.Length; i++)
+                    Check(cmp.RangeStart(i) == starts[i], "Aligned range " + i);
+                int la = 0, rb = 0;
+                for (int i = 0; i < l.Length; i++)
+                {
+                    Check(cmp.FileOffset(i, true) == (l[i] < 0 ? -1 : la++), "Left file offset");
+                    Check(cmp.FileOffset(i, false) == (r[i] < 0 ? -1 : rb++), "Right file offset");
+                }
+            }
+        }
+
+        private static void NewBinaryFeatures()
+        {
+            CheckAligned(new byte[] { 1, 2, 3 }, new byte[] { 1, 4, 2, 3 }, 1, 1);
+            CheckAligned(new byte[] { 1, 4, 2, 3 }, new byte[] { 1, 2, 3 }, 1, 1);
+            CheckAligned(new byte[0], new byte[] { 1, 2 }, 2, 0);
+            var original = new byte[150000];
+            new Random(1234).NextBytes(original);
+            var extra = Enumerable.Repeat((byte)0xFF, 12000).ToArray();
+            var edited = original.Take(65535).Concat(extra).Concat(original.Skip(65535)).ToArray();
+            edited[100000] ^= 0x7F;
+            CheckAligned(original, edited, extra.Length + 1, 65535, 100000);
+            CheckAligned(edited, original, extra.Length + 1, 65535, 100000);
+            // Equal final lengths can still have a deletion and insertion at different addresses.
+            var shifted = original.Take(20).Concat(extra).Concat(original.Skip(20).Take(80000))
+                .Concat(original.Skip(80020 + extra.Length)).ToArray();
+            CheckAligned(original, shifted, 2 * extra.Length, 20, 80020 + extra.Length);
+
+            bool[] mask;
+            byte[] pattern = ByteTools.ParseHexPattern("49 44 ?? 00", out mask);
+            var bytes = new byte[140000];
+            byte[] marker = { 0x49, 0x44, 0xFF, 0 };
+            Array.Copy(marker, 0, bytes, 65534, 4);
+            marker[2] = 0;
+            Array.Copy(marker, 0, bytes, 80002, 4);
+            using (var doc = BinaryDocument.Create("wildcards", bytes, false))
+            {
+                foreach (bool reverse in new[] { false, true })
+                {
+                    var search = new PatternSearch(doc, pattern, reverse ? 66000 : 90000, reverse, mask);
+                    while (!search.Step(127)) { }
+                    Check(search.Result == 65534, "Wildcard reverse or wrapped search");
+                }
+                var bulk = new BinaryDocument.ReplaceAllOperation(doc, pattern, new byte[] { 7 }, mask);
+                while (!bulk.Step(651)) { }
+                Check(bulk.Count == 2 && doc.Length == bytes.Length - 6, "Bulk masked replacement");
+                doc.Undo();
+                Equal(bytes, doc);
+            }
+            var longPattern = Enumerable.Range(0, 153).Select(i => (byte)(i * 3)).ToArray();
+            var wild = longPattern.Select((v, i) => i % 5 == 0).ToArray();
+            var longData = new byte[66000];
+            Array.Copy(longPattern, 0, longData, 65513, longPattern.Length);
+            for (int i = 0; i < longPattern.Length; i++) if (wild[i]) longData[65513 + i] ^= 0xFF;
+            using (var doc = BinaryDocument.Create("multiword", longData, false))
+                foreach (bool backward in new[] { false, true })
+                {
+                    var search = new PatternSearch(doc, longPattern, 0, backward, wild);
+                    while (!search.Step(103)) { }
+                    Check(search.Result == 65513, "Masked pattern across multiple words and read boundaries");
+                }
+            using (var doc = BinaryDocument.Create("all", new byte[] { 1, 2, 3, 4, 5 }, false))
+            {
+                pattern = ByteTools.ParseHexPattern("????", out mask);
+                var bulk = new BinaryDocument.ReplaceAllOperation(doc, pattern, new byte[] { 0 }, mask);
+                while (!bulk.Step(1)) { }
+                Equal(new byte[] { 0, 0, 5 }, doc);
+            }
+        }
+
         private static void BulkReplacements()
         {
             var source = new byte[150000];
@@ -527,6 +616,12 @@ namespace ZeroXEdit
                 Check(strip.Top == form.MainMenuStrip.Parent.Bottom, "Document tabs directly below menu");
                 Check(commands["new"].Enabled && commands["open"].Enabled && commands["compare"].Enabled &&
                       !commands["save"].Enabled && !commands["find"].Enabled, "Empty workspace commands");
+                commands["DOS Blue"].PerformClick();
+                Check(Theme.Paper.ToArgb() == Color.FromArgb(0, 0, 170).ToArgb() &&
+                      Theme.Selection.ToArgb() == Color.FromArgb(255, 255, 85).ToArgb(), "DOS Blue palette");
+                commands["Sepia"].PerformClick();
+                Check(new AppearanceSettings().PaletteName == "Sepia", "Named theme persistence");
+                commands["light"].PerformClick();
                 string[] destinations = null;
                 form.BeginInvoke((MethodInvoker)delegate {
                     var about = Application.OpenForms.OfType<AboutDialog>().Single();
@@ -539,6 +634,17 @@ namespace ZeroXEdit
                 Key(form, Keys.Control | Keys.N);
                 Check(tabs.Count == 1 && tabs[0].Document.Length == 0 && grid.Visible && commands["save"].Enabled,
                       "New file from empty workspace");
+                var recent = ((ToolStripMenuItem)form.MainMenuStrip.Items[0]).DropDownItems
+                    .OfType<ToolStripMenuItem>().Single(m => m.Text == "Recent files");
+                Invoke(form, "PopulateRecent", recent);
+                Check(recent.DropDownItems.OfType<ToolStripMenuItem>().Any(item => item.Text == path), "Successful opens enter history");
+                recent.DropDownItems[0].PerformClick();
+                Invoke(form, "PopulateRecent", recent);
+                recent.DropDownItems[0].PerformClick();
+                Check(tabs.Count == 2 && tabs[1].Document.FilePath == path, "Recent file reuses its open tab");
+                recent.DropDownItems[recent.DropDownItems.Count - 1].PerformClick();
+                Check(new AppearanceSettings().Recent.Count == 0, "Clear recent history");
+                Invoke(form, "CloseTab", 1);
                 var addTab = new MouseEventArgs(MouseButtons.Left, 1, strip.Width - Theme.D(17), strip.Height / 2, 0);
                 Invoke(strip, "OnMouseDown", addTab);
                 Check(tabs.Count == 2, "New tab at the right edge");
@@ -564,7 +670,7 @@ namespace ZeroXEdit
                 Check(commands["dark"].Checked && new AppearanceSettings().Dark && grid.BackColor == Theme.Paper &&
                       ReferenceEquals(tab, tabs[0]), "Switch theme with a document open");
                 if (args.Length > 2) CaptureWindow(form, args[2]);
-                commands["dark"].PerformClick();
+                commands["light"].PerformClick();
                 Key(form, Keys.Control | Keys.F);
                 Field<TextBox>(form, "query").Text = "50 4E 47";
                 Key(form, Keys.F3);
@@ -728,8 +834,8 @@ namespace ZeroXEdit
                         dialog.Location = form.Location;
                         var right = Field<ComboBox>(dialog, "right");
                         Invoke(dialog, "OpenPath", right, path);
-                        Invoke(dialog, "Scan");
                         var diff = Field<FileComparison>(dialog, "comparison");
+                        while (!diff.Complete) Invoke(dialog, "Scan");
                         var view = Field<ComparisonGrid>(dialog, "grid");
                         Check(diff.Left == doc && diff.Complete && diff.DifferentBytes == 4 && diff.Ranges == 3,
                               "Compared unsaved edits to a disk file");

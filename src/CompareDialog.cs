@@ -10,6 +10,8 @@ namespace ZeroXEdit
     internal sealed class CompareDialog : Form
     {
         private readonly ComboBox left = new ComboBox(), right = new ComboBox();
+        private readonly CheckBox aligned = new CheckBox { Text = "Align insertions and deletions", Checked = true,
+            AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(12, 0, 0, 4) };
         private readonly ComparisonGrid grid = new ComparisonGrid { Dock = DockStyle.Fill };
         private readonly Label summary = new Label(), detail = new Label(), swatch = new Label();
         private readonly Button previous = new Button { Text = "Previous" }, next = new Button { Text = "Next" };
@@ -62,7 +64,9 @@ namespace ZeroXEdit
             };
             Controls.Add(grid);
             Controls.Add(footer);
+            Controls.Add(aligned);
             Controls.Add(pickers);
+            aligned.CheckedChanged += delegate { CompareSelection(); };
 
             foreach (var tab in tabs) AddChoice(tab.Document, false);
             if (active >= 0)
@@ -136,7 +140,7 @@ namespace ZeroXEdit
             timer.Stop();
             var a = SelectedFile(left);
             var b = SelectedFile(right);
-            comparison = a == null || b == null ? null : new FileComparison(a, b);
+            comparison = a == null || b == null ? null : aligned.Checked ? new AlignedComparison(a, b) : new FileComparison(a, b);
             range = -1;
             grid.Bind(comparison);
             tips.SetToolTip(left, a == null ? "" : (a.FilePath ?? a.Name) + "  ·  " + ByteTools.Size(a.Length));
@@ -152,6 +156,7 @@ namespace ZeroXEdit
                 var elapsed = Stopwatch.StartNew();
                 do { comparison.ScanBlock(); }
                 while (!comparison.Complete && elapsed.ElapsedMilliseconds < 8);
+                grid.UpdateScroll();
                 if (comparison.Complete) timer.Stop();
                 if (range < 0 && comparison.Ranges > 0)
                 {
@@ -181,12 +186,19 @@ namespace ZeroXEdit
             string difference = count.ToString("N0") + (count == 1 ? " differing byte" : " differing bytes") +
                                 " in " + comparison.Ranges.ToString("N0") + (comparison.Ranges == 1 ? " range" : " ranges");
             if (!comparison.Complete)
-                summary.Text = "Comparing… " + (int)(100.0 * comparison.Scanned / Math.Max(1, comparison.Length)) + "%  ·  " + difference;
+                summary.Text = comparison.ScanStatus + "  ·  " + difference;
             else
                 summary.Text = count == 0 ? "Files are identical." : difference;
-            detail.Text = range < 0 ? "" : "Range " + (range + 1).ToString("N0") + "  ·  Offset 0x" + grid.HighlightOffset.ToString("X");
-            if (comparison.Left.Length != comparison.Right.Length)
+            detail.Text = range < 0 ? "" : "Range " + (range + 1).ToString("N0") + "  ·  Left " + OffsetLabel(true) + "  ·  Right " + OffsetLabel(false);
+            bool gap = range >= 0 && (comparison.FileOffset(grid.HighlightOffset, true) < 0 ||
+                                      comparison.FileOffset(grid.HighlightOffset, false) < 0);
+            if (gap || comparison.Left.Length != comparison.Right.Length)
                 detail.Text += (range < 0 ? "" : "  ·  ") + "-- marks a missing byte";
+        }
+        private string OffsetLabel(bool leftSide)
+        {
+            long offset = comparison.FileOffset(grid.HighlightOffset, leftSide);
+            return offset < 0 ? "—" : "0x" + offset.ToString("X");
         }
         private void MoveRange(int delta)
         {

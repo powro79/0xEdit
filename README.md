@@ -16,7 +16,11 @@ Run `0xEdit.exe` on Windows with .NET Framework 4.8. The editor opens with an em
 
 Opening files from File Explorer or PowerShell brings the running editor forward and opens each file in its own tab. If a file is already open, its tab is selected.
 
-Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes. The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Dark theme** to switch palettes.
+Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes. The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Colour theme** for Light, Dark, or 24 palettes grouped under Classic, Seasons, Holidays, Places, and Elements.
+
+**File → Recent files** remembers the 20 most recently opened paths. Choose a path to reopen it or select its existing tab. **Clear history** empties the list.
+
+**File → Explorer integration → Add or update Explorer command** adds **Edit with 0xEdit** for your Windows account. In Explorer, select one or more files, right-click, and choose the command under **Show more options** on Windows 11. Use **Remove Explorer command** to remove it, or add it again after moving the executable.
 
 ## Editing
 
@@ -24,8 +28,8 @@ Use **+** on the tab strip to create a file. A dot beside a filename marks unsav
 - Press **Tab** to switch between hex and ASCII input. **Insert** toggles insert and overwrite modes. Typing at the end of a file appends bytes.
 - Drag or use **Shift** with the arrow keys to select bytes. Typing or pasting over a selection replaces the whole selection. **Edit → Select block** accepts a start offset and length in hexadecimal or decimal.
 - Copy from the hex pane to get space-separated hex text, or from the ASCII pane to get text. Copies also carry the original bytes for lossless pasting between 0xEdit windows. Clipboard copies support up to 16 MiB. **File → Save selection as** streams larger selections directly to a file.
-- **Search → Find** (**Ctrl+F**) accepts hex bytes or case-sensitive text. Choose **ASCII**, **Windows-1252**, **UTF-8**, **UTF-16 LE**, **UTF-16 BE**, **UTF-32 LE**, or **UTF-32 BE** from the search format list. Searches match the exact encoded bytes at any offset, wrap in either direction, and include unsaved edits.
-- **Search → Replace** (**Ctrl+H**) uses the selected format for both fields. **Replace** changes the first match at or after the start of the selection or caret, wrapping if needed. **Replace all** changes every non-overlapping match in the active file in one undo step. A replacement can have a different byte length. Leave **Replace with** empty to delete matches. Press **Esc** to cancel a scan in progress.
+- **Search → Find** (**Ctrl+F**) accepts hex bytes or case-sensitive text. Choose **ASCII**, **Windows-1252**, **UTF-8**, **UTF-16 LE**, **UTF-16 BE**, **UTF-32 LE**, or **UTF-32 BE** from the search format list. Hex searches accept **??** for one arbitrary byte. For example, `49 44 ?? 00` matches both `49 44 01 00` and `49 44 FF 00`. Text searches match the exact encoded bytes. Both wrap in either direction and include unsaved edits.
+- **Search → Replace** (**Ctrl+H**) uses the selected format for both fields. **Replace** changes the first match at or after the start of the selection or caret, wrapping if needed. **Replace all** changes every non-overlapping match in the active file in one undo step. A replacement can have a different byte length. Enter literal bytes in the replacement field, or leave **Replace with** empty to delete matches. Press **Esc** to cancel a scan in progress.
 - The data inspector interprets bytes starting at the caret or the first selected byte. Switch the byte order to inspect integers and IEEE 754 floating-point values. The distribution chart groups the first 64 KiB into 32 buckets.
 - **View → Calculate SHA-256** hashes the current selection, or the whole document when the selection is empty. The result includes unsaved edits.
 
@@ -33,7 +37,7 @@ Use **+** on the tab strip to create a file. A dot beside a filename marks unsav
 
 Choose **File → Compare files** (**Ctrl+Shift+C**). Select an open tab on each side or use **Browse** to choose a file from disk. Open tabs include unsaved edits, so you can compare an edited tab with its saved file.
 
-The read-only view shows both files at the same offsets. Pink cells mark differences in both hex and ASCII. A `--` on the shorter side marks a missing byte. An insertion shifts the subsequent offset comparisons. Use **F7** and **Shift+F7** to jump between contiguous ranges of differences.
+The read-only view aligns insertions and deletions by default. Each pane shows its own file offsets. A `--` marks a gap opposite an inserted or deleted byte. Difference cells are highlighted in both hex and ASCII, and **F7** and **Shift+F7** jump between changed ranges. Clear **Align insertions and deletions** to compare at the same offsets. Alignment uses matching byte sequences to resynchronize large inputs. Repeated sequences can admit several possible alignments.
 
 ![Two versions of a PNG with differing bytes highlighted in pink in both the hex and ASCII columns](docs/comparison.png)
 

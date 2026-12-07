@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly:AssemblyProduct("0xEdit")]
 [assembly:AssemblyCopyright("Copyright (c) 2026 0xEdit contributors. MIT License.")]
 [assembly:AssemblyVersion("1.0.0.0")]
-[assembly:AssemblyFileVersion("1.2.0.0")]
-[assembly:AssemblyInformationalVersion("1.2.0")]
+[assembly:AssemblyFileVersion("1.3.0.0")]
+[assembly:AssemblyInformationalVersion("1.3.0")]
 
 namespace ZeroXEdit
 {
@@ -42,7 +42,11 @@ namespace ZeroXEdit
         private static void RunEditor(string[] args, ExternalOpen external)
         {
             Theme.Initialize();
-            try { Theme.Dark = new AppearanceSettings().Dark; }
+            try
+            {
+                var settings = new AppearanceSettings();
+                Theme.Select(string.IsNullOrEmpty(settings.PaletteName) ? (settings.Dark ? "Dark" : "Light") : settings.PaletteName);
+            }
             catch (System.Configuration.ConfigurationErrorsException) { Theme.Dark = false; }
             using (var form = new MainForm(new string[0]))
             {

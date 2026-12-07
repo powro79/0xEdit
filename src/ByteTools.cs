@@ -26,6 +26,25 @@ namespace ZeroXEdit
             return result;
         }
 
+        internal static byte[] ParseHexPattern(string text, out bool[] wildcard)
+        {
+            wildcard = null;
+            if (text.IndexOf('?') < 0) return ParseHex(text);
+            var digits = new StringBuilder();
+            foreach (char ch in text) if (!char.IsWhiteSpace(ch)) digits.Append(ch);
+            if ((digits.Length & 1) != 0) throw new FormatException("Enter two hex digits or ?? per byte.");
+            var bytes = new byte[digits.Length / 2];
+            wildcard = new bool[bytes.Length];
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                string pair = digits.ToString(i * 2, 2);
+                if (pair == "??") wildcard[i] = true;
+                else if (!byte.TryParse(pair, NumberStyles.AllowHexSpecifier, Invariant, out bytes[i]))
+                    throw new FormatException("Use two hex digits or ?? for a whole byte.");
+            }
+            return bytes;
+        }
+
         internal static string Hex(byte[] data)
         {
             return BitConverter.ToString(data).Replace('-', ' ');
@@ -90,12 +109,58 @@ namespace ZeroXEdit
         }
     }
 
-    // Scan bounded chunks on each UI tick. KMP carries partial matches across reads.
+    // Shift-And keeps a bit for every pattern prefix that matches the bytes seen so far.
+    // Several prefixes can remain viable after a wildcard, including across chunk boundaries.
+    internal sealed class MaskedMatcher
+    {
+        private readonly ulong[] any, state;
+        private readonly ulong[][] literal = new ulong[256][];
+        private readonly ulong finalBit;
+        internal int WordCount { get { return state.Length; } }
+
+        internal MaskedMatcher(byte[] pattern, bool[] mask, bool reverse)
+        {
+            if (mask.Length != pattern.Length) throw new ArgumentException("Invalid wildcard mask.");
+            any = new ulong[(pattern.Length - 1) / 64 + 1];
+            state = new ulong[any.Length];
+            finalBit = 1UL << ((pattern.Length - 1) % 64);
+            for (int i = 0; i < pattern.Length; i++)
+            {
+                int source = reverse ? pattern.Length - 1 - i : i;
+                ulong bit = 1UL << (i % 64);
+                if (mask[source]) any[i / 64] |= bit;
+                else
+                {
+                    byte value = pattern[source];
+                    if (literal[value] == null) literal[value] = new ulong[any.Length];
+                    literal[value][i / 64] |= bit;
+                }
+            }
+        }
+
+        internal bool Advance(byte value)
+        {
+            ulong carry = 1;
+            ulong[] bits = literal[value];
+            for (int i = 0; i < state.Length; i++)
+            {
+                ulong old = state[i];
+                state[i] = ((old << 1) | carry) & (any[i] | (bits == null ? 0 : bits[i]));
+                carry = old >> 63;
+            }
+            return (state[state.Length - 1] & finalBit) != 0;
+        }
+
+        internal void Reset() { Array.Clear(state, 0, state.Length); }
+    }
+
+    // Scan bounded chunks on each UI tick. Exact patterns use KMP.
     internal sealed class PatternSearch
     {
         private readonly BinaryDocument document;
         private readonly byte[] pattern, buffer = new byte[65536];
         private readonly int[] prefix;
+        private readonly MaskedMatcher masked;
         private readonly bool backward;
         private readonly long secondLow, secondHigh;
         private long cursor, remaining;
@@ -103,23 +168,25 @@ namespace ZeroXEdit
         private bool second;
         internal long Result { get; private set; }
 
-        internal PatternSearch(BinaryDocument document, byte[] bytes, long start, bool backward)
+        internal PatternSearch(BinaryDocument document, byte[] bytes, long start, bool backward, bool[] wildcard = null)
         {
             if (bytes.Length == 0)
                 throw new ArgumentException("Enter a search value.");
             this.document = document;
             this.backward = backward;
             pattern = (byte[])bytes.Clone();
-            if (backward)
-                Array.Reverse(pattern);
-            prefix = new int[pattern.Length];
-            for (int i = 1, n = 0; i < pattern.Length; i++)
+            if (wildcard != null)
+                masked = new MaskedMatcher(pattern, wildcard, backward);
+            else
             {
-                while (n > 0 && pattern[i] != pattern[n])
-                    n = prefix[n - 1];
-                if (pattern[i] == pattern[n])
-                    n++;
-                prefix[i] = n;
+                if (backward) Array.Reverse(pattern);
+                prefix = new int[pattern.Length];
+                for (int i = 1, n = 0; i < pattern.Length; i++)
+                {
+                    while (n > 0 && pattern[i] != pattern[n]) n = prefix[n - 1];
+                    if (pattern[i] == pattern[n]) n++;
+                    prefix[i] = n;
+                }
             }
             Result = -1;
             long last = document.Length - bytes.Length;
@@ -141,8 +208,22 @@ namespace ZeroXEdit
         private void SetRange(long low, long high)
         {
             remaining = high < low ? 0 : high - low + pattern.Length;
-            cursor = backward && remaining > 0 ? high + pattern.Length - 1 : low;
+            cursor = backward && remaining > 0 ? high + (pattern.Length - 1) : low;
+            ResetMatch();
+        }
+
+        private void ResetMatch()
+        {
             matched = 0;
+            if (masked != null) masked.Reset();
+        }
+
+        private bool Advance(byte value)
+        {
+            if (masked != null) return masked.Advance(value);
+            while (matched > 0 && pattern[matched] != value) matched = prefix[matched - 1];
+            if (pattern[matched] == value) matched++;
+            return matched == pattern.Length;
         }
         // With a visitor, continue past each full match and consume its bytes.
         internal bool Step(int budget, Action<long> visitMatch = null)
@@ -157,27 +238,24 @@ namespace ZeroXEdit
                     SetRange(secondLow, secondHigh);
                     continue;
                 }
-                int n = (int)Math.Min(Math.Min(buffer.Length, budget), remaining);
+                int cost = masked == null ? 1 : masked.WordCount;
+                int n = (int)Math.Min(Math.Min(buffer.Length, Math.Max(1, budget / cost)), remaining);
                 document.Read(backward ? cursor - n + 1 : cursor, buffer, 0, n);
                 for (int i = 0; i < n; i++)
                 {
                     byte value = buffer[backward ? n - i - 1 : i];
-                    while (matched > 0 && pattern[matched] != value)
-                        matched = prefix[matched - 1];
-                    if (pattern[matched] == value)
-                        matched++;
-                    if (matched == pattern.Length)
+                    if (Advance(value))
                     {
                         Result = backward ? cursor - i : cursor + i - pattern.Length + 1;
                         if (visitMatch == null)
                             return true;
                         visitMatch(Result);
-                        matched = 0;
+                        ResetMatch();
                     }
                 }
                 cursor += backward ? -n : n;
                 remaining -= n;
-                budget -= n;
+                budget -= n * cost;
             }
             return false;
         }

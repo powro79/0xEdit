@@ -37,12 +37,12 @@ namespace ZeroXEdit
         private int Gutter { get { return Theme.D(comparison != null && comparison.Length > uint.MaxValue ? 153 : 91); } }
         private int RowHeight { get { return Math.Max(Theme.D(24), mono.Height + Theme.D(3)); } }
         private int HeaderHeight { get { return Theme.D(33); } }
-        private int Half { get { return (ClientSize.Width - SystemInformation.VerticalScrollBarWidth - Gutter) / 2; } }
+        private int Half { get { return (ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 2 * Gutter) / 2; } }
         private int PageRows { get { return Math.Max(1, (ClientSize.Height - HeaderHeight) / RowHeight); } }
         private long MaxTopRow
         {
-            get { return comparison == null || comparison.Length == 0 ? 0 :
-                Math.Max(0, (comparison.Length - 1) / columns + 1 - PageRows); }
+            get { return comparison == null || comparison.DisplayLength == 0 ? 0 :
+                Math.Max(0, (comparison.DisplayLength - 1) / columns + 1 - PageRows); }
         }
         internal void Bind(FileComparison value)
         {
@@ -59,7 +59,7 @@ namespace ZeroXEdit
                 topRow = Math.Max(0, row - PageRows / 3);
             UpdateScroll();
         }
-        private void UpdateScroll()
+        internal void UpdateScroll()
         {
             long first = topRow * columns;
             columns = Half >= Theme.D(537) ? 16 : 8;
@@ -119,31 +119,40 @@ namespace ZeroXEdit
             }
             int rows = Math.Max(0, (Height - HeaderHeight + RowHeight - 1) / RowHeight);
             long first = topRow * columns;
-            byte[] a, b;
+            short[] a, b;
             try
             {
-                a = comparison.Left.ReadBytes(Math.Min(first, comparison.Left.Length), rows * columns);
-                b = comparison.Right.ReadBytes(Math.Min(first, comparison.Right.Length), rows * columns);
+                a = comparison.ReadCells(first, rows * columns, true);
+                b = comparison.ReadCells(first, rows * columns, false);
             }
             catch (IOException ex) { if (ReadError != null) ReadError(ex); return; }
 
-            Theme.Fill(g, Theme.Surface, new Rectangle(0, 0, Gutter, Height));
             Theme.Fill(g, Theme.Surface, new Rectangle(0, 0, Width, HeaderHeight));
-            Theme.Text(g, "OFFSET (h)", header, Theme.Muted, new Rectangle(Theme.D(11), 0, Gutter - Theme.D(13), HeaderHeight));
-            int count = Math.Max(a.Length, b.Length);
-            for (int i = 0; i < count; i += columns)
-            {
-                string address = (first + i).ToString(comparison.Length > uint.MaxValue ? "X16" : "X8");
-                Theme.Text(g, address, small, Theme.Muted,
-                           new Rectangle(Theme.D(11), HeaderHeight + i / columns * RowHeight, Gutter - Theme.D(13), RowHeight));
-            }
+            DrawOffsets(g, 0, first, a, true);
+            DrawOffsets(g, Half + Gutter, first, b, false);
             DrawSide(g, Gutter, a, b, first);
-            DrawSide(g, Gutter + Half, b, a, first);
+            DrawSide(g, Half + 2 * Gutter, b, a, first);
             Theme.Rule(g, Theme.Line, 0, HeaderHeight - 1, Width, HeaderHeight - 1);
             Theme.Rule(g, Theme.Line, Gutter, 0, Gutter, Height);
             Theme.Rule(g, Theme.Line, Gutter + Half, 0, Gutter + Half, Height);
         }
-        private void DrawSide(Graphics g, int origin, byte[] data, byte[] other, long first)
+        private void DrawOffsets(Graphics g, int x, long first, short[] cells, bool leftSide)
+        {
+            Theme.Fill(g, Theme.Surface, new Rectangle(x, 0, Gutter, Height));
+            Theme.Text(g, "OFFSET (h)", header, Theme.Muted, new Rectangle(x + Theme.D(6), 0, Gutter, HeaderHeight));
+            for (int i = 0; i < cells.Length; i += columns)
+            {
+                int j = i;
+                int end = Math.Min(i + columns, cells.Length);
+                while (j < end && cells[j] < 0) j++;
+                string label = j == end ? "—" : comparison.FileOffset(first + j, leftSide)
+                    .ToString(comparison.Length > uint.MaxValue ? "X16" : "X8");
+                Theme.Text(g, label, small, Theme.Muted, new Rectangle(x + Theme.D(6),
+                    HeaderHeight + i / columns * RowHeight, Gutter - Theme.D(8), RowHeight));
+            }
+        }
+
+        private void DrawSide(Graphics g, int origin, short[] data, short[] other, long first)
         {
             int asciiPitch = Theme.D(9), asciiX = origin + Half - Theme.D(7) - columns * asciiPitch;
             int hexX = origin + Theme.D(9), pitch = Math.Min(Theme.D(32), (asciiX - Theme.D(8) - hexX) / columns);
@@ -156,8 +165,8 @@ namespace ZeroXEdit
                 int col = i % columns, y = HeaderHeight + i / columns * RowHeight;
                 var hex = new Rectangle(hexX + col * pitch, y, pitch, RowHeight);
                 var ascii = new Rectangle(asciiX + col * asciiPitch, y, asciiPitch, RowHeight);
-                bool missing = i >= data.Length;
-                bool changed = missing || i >= other.Length || data[i] != other[i];
+                bool missing = data[i] < 0;
+                bool changed = missing || data[i] != other[i];
                 if (changed)
                 {
                     Theme.Fill(g, Pink, new Rectangle(hex.X - 2, y + 1, pitch, RowHeight - 2));
@@ -168,7 +177,7 @@ namespace ZeroXEdit
                         Theme.Fill(g, Theme.DifferenceInk, new Rectangle(ascii.X, ascii.Bottom - Theme.D(3), asciiPitch, Theme.D(2)));
                     }
                 }
-                byte value = missing ? (byte)0 : data[i];
+                byte value = missing ? (byte)0 : (byte)data[i];
                 bool printable = value >= 32 && value <= 126;
                 Theme.Text(g, missing ? "--" : value.ToString("X2"), mono, changed ? Theme.DifferenceInk : Theme.Ink, hex);
                 Theme.Text(g, missing ? "–" : printable ? ((char)value).ToString() : "·", mono,

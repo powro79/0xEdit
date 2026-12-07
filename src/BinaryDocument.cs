@@ -273,11 +273,11 @@ namespace ZeroXEdit
             internal long FirstOffset { get; private set; }
             internal int ReplacementLength { get; private set; }
 
-            internal ReplaceAllOperation(BinaryDocument document, byte[] pattern, byte[] replacement)
+            internal ReplaceAllOperation(BinaryDocument document, byte[] pattern, byte[] replacement, bool[] wildcard = null)
             {
                 this.document = document;
                 revision = document.revision;
-                search = new PatternSearch(document, pattern, 0, false);
+                search = new PatternSearch(document, pattern, 0, false, wildcard);
                 patternLength = pattern.Length;
                 ReplacementLength = replacement.Length;
                 if (ReplacementLength == 0)

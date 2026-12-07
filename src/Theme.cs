@@ -1,3 +1,5 @@
+using EditorIntegration;
+using System.Collections.Specialized;
 using System;
 using System.Configuration;
 using System.Drawing;
@@ -9,6 +11,19 @@ namespace ZeroXEdit
 {
     internal sealed class AppearanceSettings : ApplicationSettingsBase
     {
+        [UserScopedSetting, DefaultSettingValue("")]
+        public string PaletteName
+        {
+            get { return (string)this["PaletteName"]; }
+            set { this["PaletteName"] = value; }
+        }
+        [UserScopedSetting]
+        public StringCollection Recent
+        {
+            get { return (StringCollection)this["Recent"] ?? new StringCollection(); }
+            set { this["Recent"] = value; }
+        }
+
         [UserScopedSetting, DefaultSettingValue("False")]
         public bool Dark
         {
@@ -20,32 +35,39 @@ namespace ZeroXEdit
     internal static class Theme
     {
         internal static bool Dark;
+        internal static Palette Current;
+        internal static void Select(string name)
+        {
+            Current = Palette.Find(name);
+            Dark = Current == null ? name == "Dark" : Current.Dark;
+        }
+        private static Color Rgb(int rgb) { return Color.FromArgb(unchecked((int)0xFF000000) | rgb); }
         private static Color Tone(int light, int dark)
         {
             return Color.FromArgb(unchecked((int)0xFF000000) | (Dark ? dark : light));
         }
-        internal static Color Ink { get { return Tone(0x302E3B, 0xF2EDF5); } }
-        internal static Color Muted { get { return Tone(0x61596B, 0xC8BDCE); } }
-        internal static Color Faint { get { return Tone(0x736A7B, 0xAC9EB8); } }
-        internal static Color Line { get { return Tone(0xD9CFDE, 0x554C61); } }
-        internal static Color Paper { get { return Tone(0xFFFCF6, 0x25232D); } }
-        internal static Color Surface { get { return Tone(0xF5F0F7, 0x2E2B37); } }
-        internal static Color Tabs { get { return Tone(0xEBE2F3, 0x383141); } }
-        internal static Color Accent { get { return Tone(0x70538D, 0xD5BEEB); } }
-        internal static Color AccentSoft { get { return Tone(0xEBE1F4, 0x493D59); } }
-        internal static Color Selection { get { return Tone(0xD3BEE9, 0xB8A0D1); } }
-        internal static Color SelectionInk { get { return Tone(0x392B49, 0x2B2038); } }
-        internal static Color CurrentLine { get { return Tone(0xFBF0DF, 0x34303A); } }
-        internal static Color Teal { get { return Tone(0x31665E, 0xAADCCC); } }
-        internal static Color StatusBar { get { return Tone(0xDAEBE3, 0x2B3938); } }
-        internal static Color StatusInk { get { return Tone(0x345448, 0xD3EBDD); } }
+        internal static Color Ink { get { return Current != null ? Rgb(Current.Ink) : Tone(0x302E3B, 0xF2EDF5); } }
+        internal static Color Muted { get { return Current != null ? Rgb(Current.Muted) : Tone(0x61596B, 0xC8BDCE); } }
+        internal static Color Faint { get { return Current != null ? Rgb(Current.Muted) : Tone(0x736A7B, 0xAC9EB8); } }
+        internal static Color Line { get { return Current != null ? Rgb(Current.Outline) : Tone(0xD9CFDE, 0x554C61); } }
+        internal static Color Paper { get { return Current != null ? Rgb(Current.Paper) : Tone(0xFFFCF6, 0x25232D); } }
+        internal static Color Surface { get { return Current != null ? Rgb(Current.Surface) : Tone(0xF5F0F7, 0x2E2B37); } }
+        internal static Color Tabs { get { return Current != null ? Rgb(Current.Tabs) : Tone(0xEBE2F3, 0x383141); } }
+        internal static Color Accent { get { return Current != null ? Rgb(Current.Accent) : Tone(0x70538D, 0xD5BEEB); } }
+        internal static Color AccentSoft { get { return Current != null ? Rgb(Current.Surface) : Tone(0xEBE1F4, 0x493D59); } }
+        internal static Color Selection { get { return Current != null ? Rgb(Current.Selection) : Tone(0xD3BEE9, 0xB8A0D1); } }
+        internal static Color SelectionInk { get { return Current != null ? Rgb(Current.SelectionInk) : Tone(0x392B49, 0x2B2038); } }
+        internal static Color CurrentLine { get { return Current != null ? Rgb(Palette.Blend(Current.Paper, Current.Accent, 10)) : Tone(0xFBF0DF, 0x34303A); } }
+        internal static Color Teal { get { return Current != null ? Rgb(Current.Accent) : Tone(0x31665E, 0xAADCCC); } }
+        internal static Color StatusBar { get { return Current != null ? Rgb(Current.Rail) : Tone(0xDAEBE3, 0x2B3938); } }
+        internal static Color StatusInk { get { return Current != null ? Rgb(Current.RailInk) : Tone(0x345448, 0xD3EBDD); } }
         internal static Color SavedDot { get { return Tone(0x46816A, 0x9CD4B6); } }
         internal static Color ModifiedDot { get { return Tone(0xA05E38, 0xF0B995); } }
         internal static Color Difference { get { return Tone(0xF4D6DF, 0x593E4D); } }
         internal static Color DifferenceInk { get { return Tone(0x753748, 0xF4CCD7); } }
         internal static Color ErrorInk { get { return Tone(0x893E48, 0xF9B8C2); } }
-        internal static Color InspectorCard { get { return Tone(0xE8DFF3, 0x40364E); } }
-        internal static Color Chart { get { return Tone(0xA992C3, 0xB7A1CA); } }
+        internal static Color InspectorCard { get { return Current != null ? Rgb(Current.Surface) : Tone(0xE8DFF3, 0x40364E); } }
+        internal static Color Chart { get { return Current != null ? Rgb(Current.Accent) : Tone(0xA992C3, 0xB7A1CA); } }
         internal static readonly Color Brand = Color.FromArgb(195, 181, 229), BrandInk = Color.FromArgb(71, 55, 95);
         internal static readonly ToolStripRenderer MenuRenderer = new ToolStripProfessionalRenderer(new MenuColors());
         private sealed class MenuColors : ProfessionalColorTable

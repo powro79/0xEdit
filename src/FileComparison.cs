@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace ZeroXEdit
 {
     // The dialog borrows both documents. Its modal owner keeps open-tab bytes stable while comparing.
-    internal sealed class FileComparison
+    internal class FileComparison
     {
         internal readonly BinaryDocument Left, Right;
         internal readonly long Length;
@@ -13,10 +13,32 @@ namespace ZeroXEdit
         private readonly byte[] left = new byte[BlockSize], right = new byte[BlockSize];
         private readonly List<long> blockFirstRanges = new List<long>(), blockFirstOffsets = new List<long>();
         private bool previousDifferent;
-        internal long Scanned { get; private set; }
-        internal long DifferentBytes { get; private set; }
-        internal long Ranges { get; private set; }
-        internal bool Complete { get; private set; }
+        internal long Scanned { get; set; }
+        internal long DifferentBytes { get; set; }
+        internal long Ranges { get; set; }
+        internal bool Complete { get; set; }
+
+        internal virtual string ScanStatus
+        {
+            get { return "Comparing… " + (int)(100.0 * Scanned / Math.Max(1, Length)) + "%"; }
+        }
+
+        internal virtual long DisplayLength { get { return Length; } }
+
+        internal virtual long FileOffset(long cell, bool leftSide)
+        {
+            return cell < (leftSide ? Left : Right).Length ? cell : -1;
+        }
+
+        internal virtual short[] ReadCells(long first, int count, bool leftSide)
+        {
+            var doc = leftSide ? Left : Right;
+            int n = (int)Math.Min(count, Math.Max(0, DisplayLength - first));
+            byte[] data = doc.ReadBytes(Math.Min(first, doc.Length), n);
+            var cells = new short[n];
+            for (int i = 0; i < n; i++) cells[i] = i < data.Length ? (short)data[i] : (short)-1;
+            return cells;
+        }
 
         internal FileComparison(BinaryDocument leftFile, BinaryDocument rightFile)
         {
@@ -27,7 +49,7 @@ namespace ZeroXEdit
             if (Left == Right) { Scanned = Length; Complete = true; }
         }
 
-        internal void ScanBlock()
+        internal virtual void ScanBlock()
         {
             if (Complete) return;
             int n = (int)Math.Min(BlockSize, common - Scanned);
@@ -71,7 +93,7 @@ namespace ZeroXEdit
             blockFirstRanges.Add(Ranges);
             blockFirstOffsets.Add(offset);
         }
-        internal long RangeStart(long range)
+        internal virtual long RangeStart(long range)
         {
             if (range < 0 || range >= Ranges) throw new ArgumentOutOfRangeException("range");
             int block = blockFirstRanges.BinarySearch(range);
