@@ -207,10 +207,9 @@ namespace ZeroXEdit
             ApplyPalette();
             try
             {
-                var settings = new AppearanceSettings { Dark = Theme.Dark, PaletteName = name };
-                settings.Save();
+                Preferences.SaveTheme(name);
             }
-            catch (System.Configuration.ConfigurationErrorsException ex)
+            catch (Exception ex)
             {
                 Error("Could not save theme preference", ex);
             }
@@ -549,7 +548,7 @@ namespace ZeroXEdit
             while (menuItem.DropDownItems.Count > 0) menuItem.DropDownItems[0].Dispose();
             try
             {
-                foreach (string path in new AppearanceSettings().Recent)
+                foreach (string path in Preferences.RecentFiles())
                 {
                     string file = path;
                     menuItem.DropDownItems.Add(file.Replace("&", "&&"), null, delegate { OpenPaths(new[] { file }); });
@@ -559,27 +558,16 @@ namespace ZeroXEdit
                 menuItem.DropDownItems.Add("Clear history", null, delegate { UpdateRecent(null); }).Enabled = hasFiles;
                 Theme.StyleMenu(menuItem.DropDown);
             }
-            catch (System.Configuration.ConfigurationErrorsException ex) { Error("Recent files", ex); }
+            catch (Exception ex) { Error("Recent files", ex); }
         }
 
         private void UpdateRecent(string path)
         {
             try
             {
-                var settings = new AppearanceSettings();
-                var recent = settings.Recent;
-                if (path == null) recent.Clear();
-                else
-                {
-                    for (int i = recent.Count - 1; i >= 0; i--)
-                        if (string.Equals(recent[i], path, StringComparison.OrdinalIgnoreCase)) recent.RemoveAt(i);
-                    recent.Insert(0, path);
-                    while (recent.Count > 20) recent.RemoveAt(recent.Count - 1);
-                }
-                settings.Recent = recent;
-                settings.Save();
+                Preferences.UpdateRecent(path);
             }
-            catch (System.Configuration.ConfigurationErrorsException ex) { Error("Recent files", ex); }
+            catch (Exception ex) { Error("Recent files", ex); }
         }
 
         private void OpenPaths(string[] paths)

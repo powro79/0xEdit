@@ -65,7 +65,7 @@ The read-only view aligns insertions and deletions by default. Each pane shows i
 
 Saving writes the edited document to a temporary file in the destination directory and replaces the destination after flushing the new contents. Allow enough disk space for the full output. Undo history remains available after saving. Closing a modified tab prompts you to save.
 
-The theme preference is saved for your Windows user account. The bytes-per-row selector above the hex grid changes the row width for the active tab.
+`%LOCALAPPDATA%\0xEdit\settings.xml` stores the colour theme and up to 20 recent file paths for your Windows account. On first use, 0xEdit imports its previous .NET `user.config` for this executable, or the most recently updated 0xEdit profile if the executable moved. Close 0xEdit and delete `settings.xml` to restore the defaults. The bytes-per-row selector above the hex grid changes the row width for the active tab.
 
 ## Build and test
 

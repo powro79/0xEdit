@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Windows.Forms;
 
@@ -22,7 +23,8 @@ namespace ZeroXEdit
             ClientSize = new Size(Theme.D(350), Theme.D(212));
             var mark = new Panel { Bounds = Theme.Box(18, 19, 34, 34) };
             mark.Paint += (s, e) => e.Graphics.DrawIcon(icon, mark.ClientRectangle);
-            var title = new Label { Text = "0xEdit", Font = Theme.Ui(14, true), Bounds = Theme.Box(62, 12, 265, 28) };
+            string version = typeof(AboutDialog).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>().InformationalVersion;
+            var title = new Label { Text = "0xEdit " + version, Font = Theme.Ui(14, true), Bounds = Theme.Box(62, 12, 265, 28) };
             var description = new Label { Text = "Hex editor for Windows", Bounds = Theme.Box(63, 41, 265, 22),
                                           ForeColor = Theme.Muted };
             var license = new Label { Text = "Released under the MIT License.", ForeColor = Theme.Muted,

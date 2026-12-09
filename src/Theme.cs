@@ -1,7 +1,5 @@
 using EditorIntegration;
-using System.Collections.Specialized;
 using System;
-using System.Configuration;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
@@ -9,29 +7,6 @@ using System.Windows.Forms;
 
 namespace ZeroXEdit
 {
-    internal sealed class AppearanceSettings : ApplicationSettingsBase
-    {
-        [UserScopedSetting, DefaultSettingValue("")]
-        public string PaletteName
-        {
-            get { return (string)this["PaletteName"]; }
-            set { this["PaletteName"] = value; }
-        }
-        [UserScopedSetting]
-        public StringCollection Recent
-        {
-            get { return (StringCollection)this["Recent"] ?? new StringCollection(); }
-            set { this["Recent"] = value; }
-        }
-
-        [UserScopedSetting, DefaultSettingValue("False")]
-        public bool Dark
-        {
-            get { return (bool)this["Dark"]; }
-            set { this["Dark"] = value; }
-        }
-    }
-
     internal static class Theme
     {
         internal static bool Dark;

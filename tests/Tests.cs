@@ -1,4 +1,5 @@
 using System;
+using EditorIntegration;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -32,8 +33,14 @@ namespace ZeroXEdit
         [STAThread]
         private static int Main(string[] args)
         {
+            string profile = Path.Combine(Path.GetTempPath(), "0xedit-test-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(profile);
             try
             {
+                Check(Preferences.Store.FileName == Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "0xEdit", "settings.xml"), "Default per-user settings location");
+                Preferences.Store = new UserSettingsFile("0xEdit", () => Preferences.ReadLegacy(
+                    Path.Combine(profile, "current.config"), Path.Combine(profile, "ZeroXEdit")), profile);
                 if (args.Length > 0 && args[0] == "--ui")
                 {
                     Application.EnableVisualStyles();
@@ -52,6 +59,7 @@ namespace ZeroXEdit
                 Case("Aligned insertions, deletions, physical offsets and wildcard searches", NewBinaryFeatures);
                 Case("Hex parsing, offsets, and endian-sensitive data interpretation", Conversions);
                 Case("Native clipboard payload, alignment padding, and binary round trips", ClipboardPayload);
+                Case("Per-user settings, legacy profile migration and reset", () => ProfileSettings(profile));
                 return 0;
             }
             catch (Exception ex)
@@ -59,6 +67,32 @@ namespace ZeroXEdit
                 Console.Error.WriteLine(ex);
                 return 1;
             }
+            finally { Directory.Delete(profile, true); }
+        }
+
+        private static void ProfileSettings(string profile)
+        {
+            string moved = Path.Combine(profile, "ZeroXEdit", "0xEdit.exe_Url_old", "1.0.0.0");
+            Directory.CreateDirectory(moved);
+            string legacy = "<configuration><userSettings><ZeroXEdit.AppearanceSettings>" +
+                "<setting name='Dark'><value>True</value></setting>" +
+                "<setting name='Recent'><value><ArrayOfString><string>old.bin</string></ArrayOfString></value></setting>" +
+                "</ZeroXEdit.AppearanceSettings></userSettings></configuration>";
+            File.WriteAllText(Path.Combine(moved, "user.config"), legacy);
+            string current = Path.Combine(profile, "current.config");
+            string named = legacy.Replace("<setting name='Dark'>", "<setting name='PaletteName'><value>Sepia</value></setting><setting name='Dark'>");
+            File.WriteAllText(current, named);
+            Check((string)Preferences.ReadLegacy(current, Path.Combine(profile, "ZeroXEdit")).Element("theme") == "Sepia",
+                "Current installation's profile and named palette take precedence");
+            File.Delete(current);
+            Check(Preferences.LoadTheme() == "Dark" && Preferences.RecentFiles().SequenceEqual(new[] { "old.bin" }) &&
+                  File.Exists(Preferences.Store.FileName), "Moved installation imports legacy Dark and recent paths");
+            Preferences.SaveTheme("Sepia");
+            Preferences.UpdateRecent("next.bin");
+            Check(Preferences.LoadTheme() == "Sepia" && Preferences.RecentFiles().SequenceEqual(new[] { "next.bin", "old.bin" }),
+                "Updating theme and history preserves both settings");
+            File.Delete(Preferences.Store.FileName);
+            Check(Preferences.LoadTheme() == "Light" && !Preferences.RecentFiles().Any(), "Reset does not restore old history");
         }
         private static void RandomEdits()
         {
@@ -620,15 +654,19 @@ namespace ZeroXEdit
                 Check(Theme.Paper.ToArgb() == Color.FromArgb(0, 0, 170).ToArgb() &&
                       Theme.Selection.ToArgb() == Color.FromArgb(255, 255, 85).ToArgb(), "DOS Blue palette");
                 commands["Sepia"].PerformClick();
-                Check(new AppearanceSettings().PaletteName == "Sepia", "Named theme persistence");
+                Check(Preferences.LoadTheme() == "Sepia", "Named theme persistence");
                 commands["light"].PerformClick();
                 string[] destinations = null;
+                bool showsVersion = false;
                 form.BeginInvoke((MethodInvoker)delegate {
                     var about = Application.OpenForms.OfType<AboutDialog>().Single();
+                    var version = System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(AboutDialog).Assembly.Location).ProductVersion;
+                    showsVersion = about.Controls.OfType<Label>().Any(label => label.Text == "0xEdit " + version);
                     destinations = about.Controls.OfType<LinkLabel>().Select(link => (string)link.Links[0].LinkData).ToArray();
                     about.Close();
                 });
                 commands["about"].PerformClick();
+                Check(showsVersion, "About shows the executable's product version");
                 Check(destinations != null && destinations.SequenceEqual(new[] { "https://www.0xedit.com", "mailto:info@0xedit.com" }),
                       "About website and email destinations");
                 Key(form, Keys.Control | Keys.N);
@@ -643,7 +681,7 @@ namespace ZeroXEdit
                 recent.DropDownItems[0].PerformClick();
                 Check(tabs.Count == 2 && tabs[1].Document.FilePath == path, "Recent file reuses its open tab");
                 recent.DropDownItems[recent.DropDownItems.Count - 1].PerformClick();
-                Check(new AppearanceSettings().Recent.Count == 0, "Clear recent history");
+                Check(!Preferences.RecentFiles().Any(), "Clear recent history");
                 Invoke(form, "CloseTab", 1);
                 var addTab = new MouseEventArgs(MouseButtons.Left, 1, strip.Width - Theme.D(17), strip.Height / 2, 0);
                 Invoke(strip, "OnMouseDown", addTab);
@@ -667,7 +705,7 @@ namespace ZeroXEdit
                 if (args.Length > 1) CaptureWindow(form, args[1]);
                 if (args.Length > 3) CaptureComparison(form, tab, args[3]);
                 commands["dark"].PerformClick();
-                Check(commands["dark"].Checked && new AppearanceSettings().Dark && grid.BackColor == Theme.Paper &&
+                Check(commands["dark"].Checked && Preferences.LoadTheme() == "Dark" && grid.BackColor == Theme.Paper &&
                       ReferenceEquals(tab, tabs[0]), "Switch theme with a document open");
                 if (args.Length > 2) CaptureWindow(form, args[2]);
                 commands["light"].PerformClick();
