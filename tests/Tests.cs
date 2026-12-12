@@ -91,6 +91,14 @@ namespace ZeroXEdit
             Preferences.UpdateRecent("next.bin");
             Check(Preferences.LoadTheme() == "Sepia" && Preferences.RecentFiles().SequenceEqual(new[] { "next.bin", "old.bin" }),
                 "Updating theme and history preserves both settings");
+            var packaged = new UserSettingsFile("0xEdit", null, profile, "TestFamily");
+            Check(packaged.FileName == Path.Combine(profile, "Packages", "TestFamily", "LocalState", "settings.xml") &&
+                  (string)packaged.Load().Element("theme") == "Sepia", "Package imports the portable profile");
+            packaged.Update(s => { s.SetElementValue("theme", "Dark"); return s; });
+            Check(Preferences.LoadTheme() == "Sepia" && (string)packaged.Load().Element("theme") == "Dark",
+                "Package settings stay independent");
+            File.Delete(packaged.FileName);
+            Check(packaged.Load() == null, "Resetting the packaged copy does not reimport portable settings");
             File.Delete(Preferences.Store.FileName);
             Check(Preferences.LoadTheme() == "Light" && !Preferences.RecentFiles().Any(), "Reset does not restore old history");
         }

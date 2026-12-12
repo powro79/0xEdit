@@ -20,7 +20,9 @@ Use **+** on the tab strip to create a file. A dot beside a filename marks unsav
 
 **File → Recent files** remembers the 20 most recently opened paths. Choose a path to reopen it or select its existing tab. **Clear history** empties the list.
 
-**File → Explorer integration → Add or update Explorer command** adds **Edit with 0xEdit** for your Windows account. In Explorer, select one or more files, right-click, and choose the command under **Show more options** on Windows 11. Use **Remove Explorer command** to remove it, or add it again after moving the executable.
+**Portable edition.** Choose **File → Explorer integration → Add or update Explorer command** to add **Edit with 0xEdit** for your Windows account. On Windows 11, right-click one or more files and choose **Show more options** to find it. Use **Remove Explorer command** to remove it, or add it again after moving the executable.
+
+**Microsoft Store edition.** Windows registers **Edit with 0xEdit** in the main Windows 11 right-click menu when you install the package. Select one or more files to open them in the Store edition. Uninstalling the package removes its command. The portable edition’s command is independent.
 
 ## Editing
 
@@ -65,7 +67,9 @@ The read-only view aligns insertions and deletions by default. Each pane shows i
 
 Saving writes the edited document to a temporary file in the destination directory and replaces the destination after flushing the new contents. Allow enough disk space for the full output. Undo history remains available after saving. Closing a modified tab prompts you to save.
 
-`%LOCALAPPDATA%\0xEdit\settings.xml` stores the colour theme and up to 20 recent file paths for your Windows account. On first use, 0xEdit imports its previous .NET `user.config` for this executable, or the most recently updated 0xEdit profile if the executable moved. Close 0xEdit and delete `settings.xml` to restore the defaults. The bytes-per-row selector above the hex grid changes the row width for the active tab.
+The portable edition uses `%LOCALAPPDATA%\0xEdit\settings.xml` for the colour theme and up to 20 recent file paths for your Windows account. On first use, 0xEdit imports its previous .NET `user.config` for this executable, or the most recently updated 0xEdit profile if the executable moved. Close 0xEdit and delete `settings.xml` to restore the defaults. The bytes-per-row selector above the hex grid changes the row width for the active tab.
+
+The Store edition uses `%LOCALAPPDATA%\Packages\<package-family>\LocalState\settings.xml`. It imports existing portable settings, including recent paths, once. Changes in either edition then stay separate.
 
 ## Build and test
 
@@ -78,6 +82,8 @@ Run these commands from the project directory in PowerShell. The build script us
 ```
 
 The release executable is `bin\Release\0xEdit.exe`. The core tests cover randomized edits, undo history, save failures, selection export, searches, numeric conversion and native clipboard data. The large-file test exercises offsets above 4 GiB on NTFS. The UI tests exercise the Windows Forms controls in a Windows desktop session.
+
+See the [Microsoft Store guide](store/README.md) to build the MSIX, test the Windows 11 Explorer command and prepare a submission.
 
 ## Contact
 

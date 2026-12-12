@@ -141,15 +141,18 @@ namespace ZeroXEdit
             file.DropDownItems.Add(recent);
             recent.DropDownItems.Add("Clear history");
             recent.DropDownOpening += delegate { PopulateRecent(recent); };
-            var explorer = new ToolStripMenuItem("Explorer integration");
-            file.DropDownItems.Add(explorer);
-            var integration = new ExplorerCommand("0xEdit");
-            Item(explorer, "register", "Add or update Explorer command", "", () => SetExplorer(integration, true));
-            Item(explorer, "unregister", "Remove Explorer command", "", () => SetExplorer(integration, false));
-            explorer.DropDownOpening += delegate {
-                commands["register"].Enabled = !integration.PointsHere;
-                commands["unregister"].Enabled = integration.Registered;
-            };
+            if (PackageIdentity.Family == null)
+            {
+                var explorer = new ToolStripMenuItem("Explorer integration");
+                file.DropDownItems.Add(explorer);
+                var integration = new ExplorerCommand("0xEdit");
+                Item(explorer, "register", "Add or update Explorer command", "", () => SetExplorer(integration, true));
+                Item(explorer, "unregister", "Remove Explorer command", "", () => SetExplorer(integration, false));
+                explorer.DropDownOpening += delegate {
+                    commands["register"].Enabled = !integration.PointsHere;
+                    commands["unregister"].Enabled = integration.Registered;
+                };
+            }
             Item(file, "compare", "Co&mpare files…", "Ctrl+Shift+C", CompareFiles);
             Item(file, "example", "Open &example", "", OpenExample);
             Sep(file);
