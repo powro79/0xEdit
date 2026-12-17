@@ -74,6 +74,8 @@ namespace ZeroXEdit
         private readonly List<Run> runs = new List<Run>();
         private readonly List<long> rangeNumbers = new List<long>(), rangeCells = new List<long>();
         private long posA, posB, cells, suffix;
+        private int anchorX, anchorY;
+        private long matchedAhead;
         private bool different, checkingSuffix, suffixKnown;
         private Samples sampleA, sampleB;
         internal override string ScanStatus
@@ -81,6 +83,7 @@ namespace ZeroXEdit
             get
             {
                 if (checkingSuffix) return "Checking matching bytes at the end…";
+                if (matchedAhead > 0) return "Checking alignment…";
                 if (sampleA != null && (!sampleA.Complete || !sampleB.Complete))
                     return "Looking for matching blocks…";
                 return base.ScanStatus;
@@ -181,7 +184,39 @@ namespace ZeroXEdit
             Append(m - paired, false, true, true);
         }
 
-        private bool LocalAnchor(int n, int m, out long x, out long y)
+        private int CommonPrefix(int x, int y, int limit)
+        {
+            int equal = 0;
+            while (equal < limit && a.Bytes[a.Index + x + equal] == b.Bytes[b.Index + y + equal]) equal++;
+            return equal;
+        }
+
+        // In repeated padding, a shifted signature can also match at the same offset.
+        // Compare both runs one block at a time, preferring no gap on a tie.
+        private void ResolveAnchor()
+        {
+            int start = Math.Max(anchorX, anchorY);
+            long remaining = Left.Length - posA - suffix - start - matchedAhead;
+            a.At(posA + matchedAhead);
+            b.At(posB + matchedAhead);
+            int limit = (int)Math.Min(remaining, Math.Min(a.Count, b.Count) - start);
+            int aligned = CommonPrefix(start, start, limit);
+            int shifted = CommonPrefix(anchorX, anchorY, limit);
+            if (aligned == limit && shifted == limit && limit < remaining)
+            {
+                matchedAhead += limit;
+                return;
+            }
+
+            // Region needs the bytes before the chosen anchor for exact alignment.
+            if (matchedAhead > 0) { a.At(posA); b.At(posB); }
+            if (aligned >= shifted) Region(start, start);
+            else Region(anchorX, anchorY);
+            Append(matchedAhead + Math.Max(aligned, shifted), true, true, false);
+            matchedAhead = 0;
+        }
+
+        private bool LocalAnchor(int n, int m, out int x, out int y)
         {
             x = y = 0;
             if (Math.Min(n, m) < Signature) return false;
@@ -248,6 +283,7 @@ namespace ZeroXEdit
         {
             if (Complete) return;
             if (checkingSuffix) { ScanSuffix(); return; }
+            if (matchedAhead > 0) { ResolveAnchor(); return; }
             if (sampleA != null && (!sampleA.Complete || !sampleB.Complete))
             {
                 sampleA.Step(); sampleB.Step(); return;
@@ -263,12 +299,10 @@ namespace ZeroXEdit
             }
             a.At(posA); b.At(posB);
             int common = (int)Math.Min(Math.Min(left, right), Math.Min(a.Count, b.Count));
-            int equal = 0;
-            while (equal < common && a.Bytes[a.Index + equal] == b.Bytes[b.Index + equal]) equal++;
+            int equal = CommonPrefix(0, 0, common);
             if (equal > 0) { Append(equal, true, true, false); return; }
 
             int n = (int)Math.Min(Lookahead, left), m = (int)Math.Min(Lookahead, right);
-            long x, y;
             if (left <= Small && right <= Small) { Region(left, right); return; }
             if (n > Signature && m > Signature)
             {
@@ -279,11 +313,20 @@ namespace ZeroXEdit
             {
                 Append(1, true, true, true); return;
             }
-            if (LocalAnchor(n, m, out x, out y)) { Region(x, y); return; }
+            if (LocalAnchor(n, m, out anchorX, out anchorY))
+            {
+                int start = Math.Max(anchorX, anchorY);
+                if (left == right && anchorX != anchorY && a.Key(start) == b.Key(start))
+                    ResolveAnchor();
+                else
+                    Region(anchorX, anchorY);
+                return;
+            }
             if (!suffixKnown) { checkingSuffix = true; ScanSuffix(); return; }
             if (left > Lookahead || right > Lookahead)
             {
                 if (sampleA == null) { sampleA = new Samples(Left); sampleB = new Samples(Right); return; }
+                long x, y;
                 if (DistantAnchor(n, m, left, right, out x, out y)) { Region(x, y); return; }
             }
             // No common signature in this region. Preserve the overlapping search window

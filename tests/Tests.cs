@@ -56,6 +56,7 @@ namespace ZeroXEdit
                 Case("File-backed edits, saves, saved revisions, and failed writes", SaveAndReopen);
                 Case("64-bit offsets in a sparse file larger than 4 GiB", LargeFile);
                 Case("Byte comparisons, differing ranges, block boundaries, and unequal lengths", Comparisons);
+                Case("Aligned overwrites and genuine shifts in repeated padding", AlignedPadding);
                 Case("Forward, reverse, overlapping, chunk-boundary, and wrapped searches", Searches);
                 Case("Replace All across read boundaries, grouped undo, and interrupted scans", BulkReplacements);
                 Case("Aligned insertions, deletions, physical offsets and wildcard searches", NewBinaryFeatures);
@@ -423,6 +424,31 @@ namespace ZeroXEdit
                     Check(cmp.FileOffset(i, true) == (l[i] < 0 ? -1 : la++), "Left file offset");
                     Check(cmp.FileOffset(i, false) == (r[i] < 0 ? -1 : rb++), "Right file offset");
                 }
+            }
+        }
+
+        private static void AlignedPadding()
+        {
+            foreach (int length in new[] { 4096, 131072 })
+            {
+                var zeros = new byte[length];
+                var edited = (byte[])zeros.Clone();
+                for (int i = 64; i < 80; i++) edited[i] = 0xFF;
+                CheckAligned(zeros, edited, 16, 64);
+                CheckAligned(edited, zeros, 16, 64);
+
+                var inserted = edited.Concat(new byte[16]).ToArray();
+                CheckAligned(zeros, inserted, 16, 64);
+                CheckAligned(inserted, zeros, 16, 64);
+            }
+
+            // A real shift can start in padding and be cancelled by a deletion at the end.
+            foreach (int padding in new[] { 16, 65536 })
+            {
+                var original = new byte[padding].Concat(Enumerable.Range(1, 255).Select(i => (byte)i)).ToArray();
+                var shifted = new byte[] { 0xFF, 0xFF }.Concat(original.Take(original.Length - 2)).ToArray();
+                CheckAligned(original, shifted, 4, 0, original.Length);
+                CheckAligned(shifted, original, 4, 0, original.Length);
             }
         }
 
