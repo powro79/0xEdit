@@ -51,6 +51,8 @@ namespace ZeroXEdit
                     return 0;
                 }
                 Case("Randomized edit, undo, redo, and branching history", RandomEdits);
+                Case("Identical overwrites preserve the saved revision and redo history", IdenticalOverwrites);
+                Case("Unchanged and mixed wildcard replacements across a read boundary", WildcardReplacements);
                 Case("File-backed edits, saves, saved revisions, and failed writes", SaveAndReopen);
                 Case("64-bit offsets in a sparse file larger than 4 GiB", LargeFile);
                 Case("Byte comparisons, differing ranges, block boundaries, and unequal lengths", Comparisons);
@@ -142,6 +144,60 @@ namespace ZeroXEdit
                     Equal(history[rev], doc);
                     Check(doc.CanUndo == (rev != 0) && doc.CanRedo == (rev + 1 < history.Count), "History flags");
                 }
+            }
+        }
+        private static void IdenticalOverwrites()
+        {
+            var original = new byte[65540];
+            new Random(42).NextBytes(original);
+            using (var doc = BinaryDocument.Create("overwrite", original, false))
+            {
+                var bytes = doc.ReadBytes(2, 65537);
+                bytes[bytes.Length - 1] ^= 0xFF;
+                Check(doc.Replace(2, bytes.Length, bytes) && doc.Dirty, "Change in the last chunk");
+                doc.Undo();
+                foreach (int length in new[] { 256, 257, 65536, 65537 })
+                {
+                    Check(!doc.Replace(2, length, doc.ReadBytes(2, length)), "Identical overwrite of " + length + " bytes");
+                    Check(!doc.Dirty && !doc.CanUndo && doc.CanRedo, "Identical overwrite changed history");
+                }
+                doc.Redo();
+                Check(doc.ReadBytes(2, bytes.Length).SequenceEqual(bytes), "Redo restores the last chunk");
+                Check(!doc.Replace(0, doc.Length, doc.ReadBytes(0, original.Length)) && doc.Dirty,
+                      "Identical overwrite across edited pieces preserves the modified revision");
+                doc.Undo();
+                Equal(original, doc);
+            }
+        }
+        private static void WildcardReplacements()
+        {
+            bool[] mask;
+            byte[] pattern = ByteTools.ParseHexPattern("AB ??", out mask);
+            byte[] replacement = { 0xAB, 0xCD };
+            var original = new byte[65542];
+            foreach (int offset in new[] { 0, 65535, 65537, 65540 })
+                Array.Copy(replacement, 0, original, offset, replacement.Length);
+            using (var doc = BinaryDocument.Create("wildcards", original, false))
+            {
+                byte[] edit = { 0xEF, 0xAB, 0x55 };
+                doc.Replace(65536, edit.Length, edit);
+                doc.Undo();
+                var same = new BinaryDocument.ReplaceAllOperation(doc, pattern, replacement, mask);
+                while (!same.Step(1024)) { }
+                Check(same.Count == 4 && !same.HasChanges && !doc.Dirty && !doc.CanUndo && doc.CanRedo,
+                      "Unchanged matches preserve the saved revision and redo");
+
+                doc.Redo();
+                var mixed = new BinaryDocument.ReplaceAllOperation(doc, pattern, replacement, mask);
+                Check(!mixed.Step(65536) && mixed.Count == 1, "First match is unchanged");
+                while (!mixed.Step(1)) { }
+                Check(mixed.HasChanges && mixed.Count == 4 && mixed.FirstOffset == 0,
+                      "Count all matches including unchanged bytes");
+                Equal(original, doc);
+                doc.Undo();
+                Check(doc.ReadBytes(65536, edit.Length).SequenceEqual(edit), "One undo restores both wildcard bytes");
+                doc.Redo();
+                Equal(original, doc);
             }
         }
         private static void SaveAndReopen()
@@ -239,6 +295,8 @@ namespace ZeroXEdit
                     Check(doc.ReadBytes(at, 1)[0] == 15, "64-bit edit");
                     doc.Undo();
                     Check(doc.ReadBytes(at, 1)[0] == 222, "64-bit undo");
+                    Check(!doc.Replace(at - 255, 257, doc.ReadBytes(at - 255, 257)) && doc.CanRedo && !doc.Dirty,
+                          "Identical overwrite spanning 4 GiB preserves redo");
                     var search = new PatternSearch(doc, new byte[] { 222, 173 }, at - 4, false);
                     Check(search.Step(16) && search.Result == at, "64-bit search");
                     doc.Replace(3, at - 3, new byte[0]);
@@ -955,6 +1013,14 @@ namespace ZeroXEdit
             replacement.Text = "e9";
             all.PerformClick();
             Check(tab.Document.CanRedo && message.Text.Contains("identical"), "Identical bytes preserve history");
+            query.Text = "3F ??";
+            replacement.Text = "3F E9";
+            all.PerformClick();
+            Check(tab.Document.CanRedo && message.Text.Contains("already"), "Identical wildcard replacements preserve redo");
+            one.PerformClick();
+            Check(tab.Document.CanRedo && tab.Caret == 3 && message.Text.Contains("already"),
+                  "Replace advances past an unchanged wildcard match without editing");
+            query.Text = "E9";
             replacement.Clear();
             all.PerformClick();
             Equal(ByteTools.ParseHex("80 3F"), tab.Document);

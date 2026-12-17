@@ -871,6 +871,8 @@ namespace ZeroXEdit
                     StopSearch();
                     if (operation.Count == 0)
                         findMessage.Text = "No matches in this file.";
+                    else if (!operation.HasChanges)
+                        findMessage.Text = "All matches already contain the replacement bytes.";
                     else
                     {
                         grid.FinishEdit(operation.FirstOffset + operation.ReplacementLength);
@@ -891,9 +893,16 @@ namespace ZeroXEdit
                 }
                 if (newBytes != null)
                 {
-                    Tab.Document.Replace(found, patternLength, newBytes);
-                    grid.FinishEdit(found + newBytes.Length);
-                    findMessage.Text = "Replaced one match at 0x" + found.ToString("X") + ".";
+                    if (Tab.Document.Replace(found, patternLength, newBytes))
+                    {
+                        grid.FinishEdit(found + newBytes.Length);
+                        findMessage.Text = "Replaced one match at 0x" + found.ToString("X") + ".";
+                    }
+                    else
+                    {
+                        grid.Navigate(found + newBytes.Length, false);
+                        findMessage.Text = "Match at 0x" + found.ToString("X") + " already contains the replacement bytes.";
+                    }
                     return;
                 }
                 grid.SelectRange(found, found + patternLength);

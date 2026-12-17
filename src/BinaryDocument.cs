@@ -211,23 +211,45 @@ namespace ZeroXEdit
             Index();
         }
 
+        // Bound memory for large overwrites and reuse a window across nearby Replace All matches.
+        private sealed class RangeComparer
+        {
+            private readonly BinaryDocument document;
+            private readonly byte[] expected, buffer;
+            private readonly int length;
+            private long start;
+            private int valid;
+
+            internal RangeComparer(BinaryDocument document, byte[] expected, int? length = null)
+            {
+                this.document = document;
+                this.expected = expected;
+                this.length = length ?? expected.Length;
+                buffer = new byte[Math.Min(expected.Length, 65536)];
+            }
+
+            internal bool Matches(long offset)
+            {
+                for (int i = 0; i < length; i++, offset++)
+                {
+                    if (offset < start || offset - start >= valid)
+                    {
+                        start = offset;
+                        valid = document.Read(start, buffer, 0, Math.Min(buffer.Length, expected.Length - i));
+                    }
+                    if (buffer[offset - start] != expected[i])
+                        return false;
+                }
+                return true;
+            }
+        }
+
         internal bool Replace(long offset, long remove, byte[] bytes, bool finishHexByte = false)
         {
             if (offset < 0 || remove < 0 || offset > Length || remove > Length - offset)
                 throw new ArgumentOutOfRangeException("offset");
-            if (remove == bytes.Length && remove <= 256)
-            {
-                byte[] old = ReadBytes(offset, bytes.Length);
-                bool equal = true;
-                for (int i = 0; i < old.Length; i++)
-                    if (old[i] != bytes[i])
-                    {
-                        equal = false;
-                        break;
-                    }
-                if (equal)
-                    return false;
-            }
+            if (remove == bytes.Length && new RangeComparer(this, bytes).Matches(offset))
+                return false;
             var added = new List<Piece>();
             if (bytes.Length != 0)
                 added.Add(Append(bytes));
@@ -265,6 +287,7 @@ namespace ZeroXEdit
             private readonly PatternSearch search;
             private readonly int patternLength;
             private readonly Piece single, block;
+            private readonly RangeComparer comparer;
             private readonly List<Piece> added = new List<Piece>();
             private long lastEnd;
             private int pendingBytes;
@@ -272,6 +295,7 @@ namespace ZeroXEdit
             internal long Count { get; private set; }
             internal long FirstOffset { get; private set; }
             internal int ReplacementLength { get; private set; }
+            internal bool HasChanges { get; private set; }
 
             internal ReplaceAllOperation(BinaryDocument document, byte[] pattern, byte[] replacement, bool[] wildcard = null)
             {
@@ -295,6 +319,8 @@ namespace ZeroXEdit
                 }
                 block = new Piece(buffer, 0, buffer.Length);
                 single = block.Slice(0, ReplacementLength);
+                if (ReplacementLength == patternLength)
+                    comparer = new RangeComparer(document, buffer, ReplacementLength);
             }
 
             private void FlushRun()
@@ -306,13 +332,18 @@ namespace ZeroXEdit
             private void Match(long offset)
             {
                 if (Count == 0)
-                    FirstOffset = offset;
-                else if (offset > lastEnd)
+                    FirstOffset = lastEnd = offset;
+                Count++;
+                // Until a match differs, leave the original pieces in place. Once it does,
+                // keep grouping adjacent replacements into blocks as usual.
+                if (!HasChanges && comparer != null && comparer.Matches(offset))
+                    return;
+                HasChanges = true;
+                if (offset > lastEnd)
                 {
                     FlushRun();
                     document.CopyPieces(lastEnd, offset - lastEnd, added);
                 }
-                Count++;
                 lastEnd = offset + patternLength;
                 pendingBytes += ReplacementLength;
                 if (block != null && pendingBytes == block.Count)
@@ -329,7 +360,7 @@ namespace ZeroXEdit
                     throw new InvalidOperationException("The document changed during Replace All.");
                 if (!search.Step(budget, Match))
                     return false;
-                if (Count > 0)
+                if (HasChanges)
                 {
                     FlushRun();
                     long span = lastEnd - FirstOffset;
