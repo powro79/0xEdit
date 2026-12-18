@@ -156,6 +156,109 @@ namespace ZeroXEdit
         }
     }
 
+    internal sealed class FillDialog : Form
+    {
+        private readonly Timer timer = new Timer { Interval = 15 };
+        internal bool HasChanges { get; private set; }
+
+        internal FillDialog(EditorTab tab)
+        {
+            long start = tab.Start, count = tab.Selected;
+            Text = "Fill selection";
+            Font = Theme.Ui(9);
+            BackColor = Theme.Paper;
+            ForeColor = Theme.Ink;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            StartPosition = FormStartPosition.CenterParent;
+            ShowInTaskbar = MinimizeBox = MaximizeBox = false;
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(Theme.D(472), Theme.D(230));
+            var range = new Label { Text = "Selection at 0x" + tab.OffsetText + "   ·   " +
+                                    count.ToString("N0") + (count == 1 ? " byte" : " bytes"),
+                                    Bounds = Theme.Box(18, 15, 436, 22), ForeColor = Theme.Muted };
+            var prompt = new Label { Text = "Hex pattern", Font = Theme.Ui(10, true), Bounds = Theme.Box(18, 44, 436, 23) };
+            var field = new TextBox { AccessibleName = "Hex pattern", Font = Theme.Mono(11),
+                                      Bounds = Theme.Box(18, 70, 436, 28) };
+            var message = new Label { Bounds = Theme.Box(18, 102, 436, 24) };
+            var preview = new Label { Font = Theme.Mono(9), Bounds = Theme.Box(18, 132, 436, 34),
+                                      BackColor = Theme.Surface, TextAlign = ContentAlignment.MiddleCenter };
+            var fill = new Button { Text = "Fill", Bounds = Theme.Box(370, 182, 84, 30) };
+            var cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel,
+                                      Bounds = Theme.Box(280, 182, 84, 30) };
+            Controls.AddRange(new Control[] { range, prompt, field, message, preview, fill, cancel });
+            Theme.StyleInputs(this);
+            AcceptButton = fill;
+            CancelButton = cancel;
+
+            byte[] pattern = null;
+            field.TextChanged += delegate
+            {
+                try
+                {
+                    pattern = ByteTools.ParseHex(field.Text);
+                    if (pattern.Length == 0)
+                        throw new FormatException("Enter at least one hex byte.");
+                    var sample = new byte[Math.Min(count, 14)];
+                    ByteTools.CopyPattern(pattern, 0, sample, 0, sample.Length);
+                    preview.Text = "Preview   " + ByteTools.Hex(sample) + (count > sample.Length ? " …" : "");
+                    message.ForeColor = Theme.Muted;
+                    message.Text = "The pattern repeats to the end of the selection.";
+                    long tail = count % pattern.Length;
+                    if (tail != 0)
+                        message.Text = "The last copy uses only " + tail.ToString("N0") + " of " +
+                                       pattern.Length.ToString("N0") + " bytes.";
+                    fill.Enabled = true;
+                }
+                catch (FormatException ex)
+                {
+                    preview.Text = "";
+                    message.ForeColor = Theme.ErrorInk;
+                    message.Text = ex.Message;
+                    fill.Enabled = false;
+                }
+            };
+            field.Text = "00";
+            Shown += delegate { field.Focus(); field.SelectAll(); };
+
+            BinaryDocument.FillOperation operation = null;
+            Action advance = delegate
+            {
+                try
+                {
+                    if (!operation.Step(2 * 1024 * 1024))
+                    {
+                        message.Text = "Checking existing bytes…  " + (int)(100.0 * operation.Processed / count) + "%";
+                        timer.Start();
+                        return;
+                    }
+                    timer.Stop();
+                    HasChanges = operation.HasChanges;
+                    DialogResult = DialogResult.OK;
+                }
+                catch (Exception ex)
+                {
+                    timer.Stop();
+                    field.Enabled = fill.Enabled = true;
+                    message.ForeColor = Theme.ErrorInk;
+                    message.Text = ex.Message;
+                }
+            };
+            timer.Tick += delegate { advance(); };
+            fill.Click += delegate
+            {
+                operation = new BinaryDocument.FillOperation(tab.Document, start, count, pattern);
+                field.Enabled = fill.Enabled = false;
+                advance();
+            };
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) timer.Dispose();
+            base.Dispose(disposing);
+        }
+    }
+
     internal sealed class HashDialog : Form
     {
         private readonly Timer timer = new Timer();

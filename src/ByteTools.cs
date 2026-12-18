@@ -49,6 +49,26 @@ namespace ZeroXEdit
         {
             return BitConverter.ToString(data).Replace('-', ' ');
         }
+
+        // Start anywhere in a repeating pattern, then double the bytes already copied.
+        internal static void CopyPattern(byte[] pattern, long offset, byte[] target, int index, int count)
+        {
+            if (pattern.Length == 0)
+                throw new ArgumentException("Enter at least one hex byte.");
+            int phase = (int)(offset % pattern.Length);
+            int seed = Math.Min(count, pattern.Length);
+            int first = Math.Min(seed, pattern.Length - phase);
+            Buffer.BlockCopy(pattern, phase, target, index, first);
+            if (first < seed)
+                Buffer.BlockCopy(pattern, 0, target, index + first, seed - first);
+            for (int filled = seed; filled < count;)
+            {
+                int take = Math.Min(filled, count - filled);
+                Buffer.BlockCopy(target, index, target, index + filled, take);
+                filled += take;
+            }
+        }
+
         internal static string Bits(byte value)
         {
             string bits = Convert.ToString(value, 2).PadLeft(8, '0');

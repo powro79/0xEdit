@@ -4,7 +4,7 @@ using System.IO;
 
 namespace ZeroXEdit
 {
-    // Pieces refer to the open source file or to immutable ranges in append buffers.
+    // Pieces refer to the open source file, immutable buffer ranges or a repeating pattern.
     // History holds slices, so deleting or undoing a large selection does not copy it.
     internal sealed class BinaryDocument : IDisposable
     {
@@ -12,15 +12,18 @@ namespace ZeroXEdit
         {
             internal readonly byte[] Buffer;
             internal readonly long Offset, Count;
-            internal Piece(byte[] buffer, long offset, long count)
+            internal readonly bool Repeating;
+            internal Piece(byte[] buffer, long offset, long count, bool repeating = false)
             {
                 Buffer = buffer;
                 Offset = offset;
                 Count = count;
+                Repeating = repeating;
             }
             internal Piece Slice(long skip, long count)
             {
-                return new Piece(Buffer, Offset + skip, count);
+                // Keep the logical offset so splitting a fill preserves its pattern phase.
+                return new Piece(Buffer, Offset + skip, count, Repeating);
             }
         }
 
@@ -125,7 +128,9 @@ namespace ZeroXEdit
                 var piece = pieces[i];
                 long within = offset - starts[i], at = piece.Offset + within;
                 int take = (int)Math.Min(wanted - copied, piece.Count - within);
-                if (piece.Buffer != null)
+                if (piece.Repeating)
+                    ByteTools.CopyPattern(piece.Buffer, at, target, index + copied, take);
+                else if (piece.Buffer != null)
                     Buffer.BlockCopy(piece.Buffer, (int)at, target, index + copied, take);
                 else
                 {
@@ -202,9 +207,10 @@ namespace ZeroXEdit
             {
                 var left = pieces[i - 1];
                 var right = pieces[i];
-                if (left.Buffer == right.Buffer && left.Offset + left.Count == right.Offset)
+                if (left.Buffer == right.Buffer && left.Repeating == right.Repeating &&
+                    left.Offset + left.Count == right.Offset)
                 {
-                    pieces[i - 1] = new Piece(left.Buffer, left.Offset, left.Count + right.Count);
+                    pieces[i - 1] = new Piece(left.Buffer, left.Offset, left.Count + right.Count, left.Repeating);
                     pieces.RemoveAt(i);
                 }
             }
@@ -278,6 +284,69 @@ namespace ZeroXEdit
             redo.Clear();
         }
 
+        // Check for a no-op in bounded steps. At the first difference, a single piece
+        // can replace the entire selection without materializing the repeated bytes.
+        internal sealed class FillOperation
+        {
+            private readonly BinaryDocument document;
+            private readonly long revision, offset, count, toCheck;
+            private readonly byte[] pattern, buffer;
+            internal long Processed { get; private set; }
+            internal bool HasChanges { get; private set; }
+
+            internal FillOperation(BinaryDocument document, long offset, long count, byte[] pattern)
+            {
+                if (offset < 0 || offset > document.Length)
+                    throw new ArgumentOutOfRangeException("offset");
+                if (count <= 0 || count > document.Length - offset)
+                    throw new ArgumentOutOfRangeException("count");
+                if (pattern.Length == 0)
+                    throw new ArgumentException("Enter at least one hex byte.");
+                this.document = document;
+                revision = document.revision;
+                this.offset = offset;
+                this.count = count;
+                this.pattern = (byte[])pattern.Clone();
+
+                // Inside a previous fill of the same period, one cycle proves equality.
+                int index = document.Locate(offset);
+                var piece = document.pieces[index];
+                toCheck = piece.Repeating && piece.Buffer.Length == pattern.Length &&
+                          offset + count <= document.starts[index] + piece.Count
+                          ? Math.Min(count, pattern.Length) : count;
+                buffer = new byte[Math.Min(toCheck, 65536)];
+            }
+
+            internal bool Step(int budget)
+            {
+                if (HasChanges || Processed == toCheck)
+                    return true;
+                if (revision != document.revision)
+                    throw new InvalidOperationException("The document changed during Fill selection.");
+                int phase = (int)(Processed % pattern.Length);
+                while (budget > 0 && Processed < toCheck)
+                {
+                    int n = (int)Math.Min(Math.Min(budget, buffer.Length), toCheck - Processed);
+                    document.Read(offset + Processed, buffer, 0, n);
+                    for (int i = 0; i < n; i++)
+                    {
+                        if (buffer[i] != pattern[phase])
+                        {
+                            var added = new List<Piece> { new Piece(pattern, 0, count, repeating: true) };
+                            document.ApplyEdit(offset, count, added, count);
+                            HasChanges = true;
+                            return true;
+                        }
+                        if (++phase == pattern.Length)
+                            phase = 0;
+                    }
+                    Processed += n;
+                    budget -= n;
+                }
+                return Processed == toCheck;
+            }
+        }
+
         // Prepare a single splice against the original revision. Dropping an unfinished
         // operation cancels it without changing the document or its undo history.
         internal sealed class ReplaceAllOperation
@@ -310,13 +379,7 @@ namespace ZeroXEdit
                 // Adjacent matches share a repeated block, including when replacing every byte of a large file.
                 int copies = Math.Max(1, 65536 / ReplacementLength);
                 var buffer = new byte[copies * ReplacementLength];
-                Buffer.BlockCopy(replacement, 0, buffer, 0, ReplacementLength);
-                for (int filled = ReplacementLength; filled < buffer.Length;)
-                {
-                    int take = Math.Min(filled, buffer.Length - filled);
-                    Buffer.BlockCopy(buffer, 0, buffer, filled, take);
-                    filled += take;
-                }
+                ByteTools.CopyPattern(replacement, 0, buffer, 0, buffer.Length);
                 block = new Piece(buffer, 0, buffer.Length);
                 single = block.Slice(0, ReplacementLength);
                 if (ReplacementLength == patternLength)

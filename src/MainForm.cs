@@ -172,6 +172,7 @@ namespace ZeroXEdit
             Sep(edit);
             Item(edit, "all", "Select &all", "Ctrl+A", () => grid.SelectRange(0, Tab.Document.Length));
             Item(edit, "block", "Select &block…", "Ctrl+E", SelectBlock);
+            Item(edit, "fill", "&Fill selection…", "Ctrl+Shift+F", FillSelection);
             Item(edit, "mode", "&Insert mode", "Ins", () => { grid.ToggleInsert(); grid.Focus(); });
             Item(searchMenu, "find", "&Find…", "Ctrl+F", () => ShowFind(false));
             Item(searchMenu, "replace", "&Replace…", "Ctrl+H", () => ShowFind(true));
@@ -308,9 +309,10 @@ namespace ZeroXEdit
             popup.Items.Add("Copy", null, delegate { Copy(false); });
             popup.Items.Add("Paste", null, delegate { Paste(); });
             popup.Items.Add("Select all", null, delegate { grid.SelectRange(0, Tab.Document.Length); });
+            var fill = popup.Items.Add("Fill selection…", null, delegate { FillSelection(); });
             popup.Opening += delegate
             {
-                popup.Items[0].Enabled = popup.Items[1].Enabled = Tab != null && Tab.Selected > 0;
+                popup.Items[0].Enabled = popup.Items[1].Enabled = fill.Enabled = Tab != null && Tab.Selected > 0;
             };
             grid.ContextMenuStrip = popup;
         }
@@ -711,7 +713,7 @@ namespace ZeroXEdit
             commands["undo"].Enabled = doc.CanUndo;
             commands["redo"].Enabled = doc.CanRedo;
             commands["cut"].Enabled = commands["copy"].Enabled = Tab.Selected > 0;
-            commands["export"].Enabled = Tab.Selected > 0;
+            commands["export"].Enabled = commands["fill"].Enabled = Tab.Selected > 0;
             commands["block"].Enabled = doc.Length > 0;
             commands["delete"].Enabled = Tab.Selected > 0 || Tab.Caret < doc.Length;
             commands["mode"].Checked = Tab.Insert;
@@ -749,6 +751,18 @@ namespace ZeroXEdit
                 grid.SelectRange(dialog.Offset, dialog.Offset + dialog.Count);
                 grid.Focus();
             }
+        }
+        private void FillSelection()
+        {
+            if (Tab.Selected == 0)
+                return;
+            using (var dialog = new FillDialog(Tab))
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    if (dialog.HasChanges)
+                        grid.FinishSelectionEdit();
+                    grid.Focus();
+                }
         }
         private void ShowFind(bool withReplacement)
         {
@@ -988,6 +1002,9 @@ namespace ZeroXEdit
                 return true;
             case Keys.Control | Keys.E:
                 SelectBlock();
+                return true;
+            case Keys.Control | Keys.Shift | Keys.F:
+                FillSelection();
                 return true;
             case Keys.F3:
                 RunSearch(SearchAction.FindNext);

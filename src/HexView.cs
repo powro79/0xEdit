@@ -298,6 +298,12 @@ namespace ZeroXEdit
             Edited(true);
             Navigate(pos, false);
         }
+        internal void FinishSelectionEdit()
+        {
+            CancelNibble();
+            Edited(true);
+            Changed();
+        }
         internal void ToggleInsert()
         {
             CancelNibble();

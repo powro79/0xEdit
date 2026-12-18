@@ -29,6 +29,7 @@ Use **+** on the tab strip to create a file. A dot beside a filename marks unsav
 - Click a byte and type two hexadecimal digits. The first digit changes the high nibble immediately. Undo restores the entire byte after you finish the pair.
 - Press **Tab** to switch between hex and ASCII input. **Insert** toggles insert and overwrite modes. Typing at the end of a file appends bytes.
 - Drag or use **Shift** with the arrow keys to select bytes. Typing or pasting over a selection replaces the whole selection. **Edit → Select block** accepts a start offset and length in hexadecimal or decimal.
+- **Edit → Fill selection** (**Ctrl+Shift+F**) repeats a hex pattern over the selected bytes. Use the default `00` to clear a range, or enter a pattern such as `AA 55`. The preview shows `AA 55 AA 55 AA` for a five-byte selection. The fill preserves the selection and file length, even in Insert mode. **Ctrl+Z** undoes the entire fill. Press **Esc** to cancel while 0xEdit checks the existing bytes. Cancelled or identical fills leave undo and redo history intact.
 - Copy from the hex pane to get space-separated hex text, or from the ASCII pane to get text. Copies also carry the original bytes for lossless pasting between 0xEdit windows. Clipboard copies support up to 16 MiB. **File → Save selection as** streams larger selections directly to a file.
 - **Search → Find** (**Ctrl+F**) accepts hex bytes or case-sensitive text. Choose **ASCII**, **Windows-1252**, **UTF-8**, **UTF-16 LE**, **UTF-16 BE**, **UTF-32 LE**, or **UTF-32 BE** from the search format list. Hex searches accept **??** for one arbitrary byte. For example, `49 44 ?? 00` matches both `49 44 01 00` and `49 44 FF 00`. Text searches match the exact encoded bytes. Both wrap in either direction and include unsaved edits.
 - **Search → Replace** (**Ctrl+H**) uses the selected format for both fields. **Replace** changes the first match at or after the start of the selection or caret, wrapping if needed. **Replace all** changes every non-overlapping match in the active file in one undo step. A replacement can have a different byte length. Enter literal bytes in the replacement field, or leave **Replace with** empty to delete matches. Press **Esc** to cancel a scan in progress.
@@ -52,6 +53,7 @@ The read-only view aligns insertions and deletions by default. Each pane shows i
 | Undo, redo | Ctrl+Z, Ctrl+Y |
 | Cut, copy, paste | Ctrl+X, Ctrl+C, Ctrl+V |
 | Select all, select block | Ctrl+A, Ctrl+E |
+| Fill selection | Ctrl+Shift+F |
 | Find, next match, previous match | Ctrl+F, F3, Shift+F3 |
 | Replace | Ctrl+H |
 | Compare files | Ctrl+Shift+C |
@@ -63,7 +65,7 @@ The read-only view aligns insertions and deletions by default. Each pane shows i
 
 ## Files and settings
 
-0xEdit uses 64-bit offsets. A piece table references ranges in the original file and stores newly typed or pasted bytes in memory. Undo and redo reuse those ranges. The hex grid reads the visible rows, and searches scan in chunks.
+0xEdit uses 64-bit offsets. A piece table references ranges in the original file and stores newly typed or pasted bytes in memory. A fill stores one copy of the pattern regardless of the selection size. Undo and redo reuse those ranges. The hex grid reads the visible rows, and searches scan in chunks.
 
 Saving writes the edited document to a temporary file in the destination directory and replaces the destination after flushing the new contents. Allow enough disk space for the full output. Undo history remains available after saving. Closing a modified tab prompts you to save.
 
@@ -81,7 +83,7 @@ Run these commands from the project directory in PowerShell. The build script us
 .\bin\Release\0xEdit.Tests.exe --ui
 ```
 
-The release executable is `bin\Release\0xEdit.exe`. The core tests cover randomized edits, undo history, save failures, selection export, searches, numeric conversion and native clipboard data. The large-file test exercises offsets above 4 GiB on NTFS. The UI tests exercise the Windows Forms controls in a Windows desktop session.
+The release executable is `bin\Release\0xEdit.exe`. The core tests cover randomized edits, undo history, save failures, selection fills and exports, searches, numeric conversion and native clipboard data. The large-file test exercises offsets and a fill spanning more than 4 GiB on NTFS. The UI tests exercise the Windows Forms controls in a Windows desktop session.
 
 See the [Microsoft Store guide](store/README.md) to build the MSIX, test the Windows 11 Explorer command and prepare a submission.
 

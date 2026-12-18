@@ -50,8 +50,11 @@ namespace ZeroXEdit
                          () => Desktop(args));
                     return 0;
                 }
-                Case("Randomized edit, undo, redo, and branching history", RandomEdits);
+                Case("Randomized edit, undo, redo, and branching history", () => RandomEdits(false));
+                Case("Randomized fills mixed with insertions, deletions, undo and redo", () => RandomEdits(true));
                 Case("Identical overwrites preserve the saved revision and redo history", IdenticalOverwrites);
+                Case("Selection fills, partial patterns, slicing, and grouped undo", SelectionFills);
+                Case("Interrupted and identical fills, late differences, and saving across blocks", FillFile);
                 Case("Unchanged and mixed wildcard replacements across a read boundary", WildcardReplacements);
                 Case("File-backed edits, saves, saved revisions, and failed writes", SaveAndReopen);
                 Case("64-bit offsets in a sparse file larger than 4 GiB", LargeFile);
@@ -105,7 +108,7 @@ namespace ZeroXEdit
             File.Delete(Preferences.Store.FileName);
             Check(Preferences.LoadTheme() == "Light" && !Preferences.RecentFiles().Any(), "Reset does not restore old history");
         }
-        private static void RandomEdits()
+        private static void RandomEdits(bool includeFills)
         {
             var random = new Random(3719);
             var history = new List<byte[]> { new byte[50] };
@@ -130,9 +133,24 @@ namespace ZeroXEdit
                         var expected = history[rev].ToList();
                         int at = random.Next(expected.Count + 1);
                         int remove = random.Next(Math.Min(10, expected.Count - at) + 1);
-                        var add = new byte[random.Next(13)];
-                        random.NextBytes(add);
-                        bool changed = doc.Replace(at, remove, add);
+                        byte[] add;
+                        bool changed;
+                        if (includeFills && op == 4 && remove > 0)
+                        {
+                            var pattern = new byte[random.Next(1, 5)];
+                            random.NextBytes(pattern);
+                            var fill = new BinaryDocument.FillOperation(doc, at, remove, pattern);
+                            while (!fill.Step(3)) { }
+                            add = new byte[remove];
+                            for (int i = 0; i < remove; i++) add[i] = pattern[i % pattern.Length];
+                            changed = fill.HasChanges;
+                        }
+                        else
+                        {
+                            add = new byte[random.Next(13)];
+                            random.NextBytes(add);
+                            changed = doc.Replace(at, remove, add);
+                        }
                         expected.RemoveRange(at, remove);
                         expected.InsertRange(at, add);
                         if (changed)
@@ -170,6 +188,77 @@ namespace ZeroXEdit
                 Equal(original, doc);
             }
         }
+        private static void SelectionFills()
+        {
+            using (var doc = BinaryDocument.Create("fill", ByteTools.ParseHex("FE 00 01 02 03 04 05 06 07 FF"), false))
+            {
+                doc.Replace(4, 2, new byte[] { 0x88, 0x99 });
+                var before = doc.ReadBytes(0, 10);
+                var pattern = ByteTools.ParseHex("AB CD EF");
+                var fill = new BinaryDocument.FillOperation(doc, 1, 8, pattern);
+                pattern[0] = 0;
+                Check(fill.Step(1) && fill.HasChanges && fill.Step(1), "First mismatch completes a fill once");
+                var expected = ByteTools.ParseHex("FE AB CD EF AB CD EF AB CD FF");
+                Equal(expected, doc);
+                Check(doc.Undo() == 1 && doc.Dirty, "One undo keeps the preceding edit");
+                Equal(before, doc);
+                Check(doc.Redo() == 9, "Redo returns the end of the fill");
+                Equal(expected, doc);
+
+                doc.Replace(2, 1, new byte[] { 0x42, 0x43 });
+                Equal(ByteTools.ParseHex("FE AB 42 43 EF AB CD EF AB CD FF"), doc);
+                doc.Undo();
+                Equal(expected, doc);
+                var shortFill = new BinaryDocument.FillOperation(doc, 3, 2, ByteTools.ParseHex("10 20 30"));
+                Check(shortFill.Step(8) && !doc.CanRedo, "Shorter selection branches history");
+                Equal(ByteTools.ParseHex("FE AB CD 10 20 CD EF AB CD FF"), doc);
+                doc.Undo();
+                Equal(expected, doc);
+                doc.Undo();
+                Equal(before, doc);
+            }
+        }
+
+        private static void FillFile()
+        {
+            string path = Path.GetTempFileName();
+            try
+            {
+                const int count = 1048583;
+                var pattern = ByteTools.ParseHex("A1 B2 C3");
+                var expected = new byte[count + 2];
+                for (int i = 0; i < count; i++)
+                    expected[i + 1] = pattern[i % pattern.Length];
+                File.WriteAllBytes(path, expected);
+                using (var doc = BinaryDocument.Open(path))
+                {
+                    var pending = new BinaryDocument.FillOperation(doc, 1, count, pattern);
+                    Check(!pending.Step(65537) && !doc.Dirty && !doc.CanUndo, "Partial scan leaves no changes");
+                    doc.Replace(count, 1, new byte[] { 0 });
+                    bool rejected = false;
+                    try { pending.Step(1); }
+                    catch (InvalidOperationException) { rejected = true; }
+                    Check(rejected, "A stale fill cannot overwrite later edits");
+                    doc.Undo();
+                    var same = new BinaryDocument.FillOperation(doc, 1, count, pattern);
+                    while (!same.Step(70001)) { }
+                    Check(!same.HasChanges && !doc.Dirty && !doc.CanUndo && doc.CanRedo,
+                          "Identical fill preserves saved revision and redo");
+                    doc.Redo();
+                    var fill = new BinaryDocument.FillOperation(doc, 1, count, pattern);
+                    Check(!fill.Step(count - 1) && fill.Step(1) && fill.HasChanges, "Difference in last byte");
+                    Equal(expected, doc);
+                    doc.Save(path);
+                    Check(!doc.Dirty && File.ReadAllBytes(path).SequenceEqual(expected), "Fill survives chunked save");
+                    doc.Undo();
+                    Check(doc.Dirty && doc.ReadBytes(count, 1)[0] == 0, "Undo across saved fill");
+                    doc.Redo();
+                    Check(!doc.Dirty, "Redo restores saved fill");
+                }
+            }
+            finally { File.Delete(path); }
+        }
+
         private static void WildcardReplacements()
         {
             bool[] mask;
@@ -304,6 +393,18 @@ namespace ZeroXEdit
                     Equal(new byte[] { 0, 0, 0, 222, 173 }, doc);
                     doc.Undo();
                     Check(doc.Length == at + 2, "Large deletion could not be undone");
+                    var fill = new BinaryDocument.FillOperation(doc, 1, at, ByteTools.ParseHex("11 22 33"));
+                    Check(fill.Step(1) && doc.Length == at + 2 &&
+                          doc.ReadBytes(at - 4, 6).SequenceEqual(ByteTools.ParseHex("22 33 11 22 33 AD")),
+                          "Fill spans 4 GiB and preserves the byte after the selection");
+                    var same = new BinaryDocument.FillOperation(doc, 2, at - 1, ByteTools.ParseHex("22 33 11"));
+                    Check(same.Step(3) && !same.HasChanges, "Unaligned repeat checks only one cycle");
+                    doc.Replace(2, at - 5, new byte[] { 0xEE });
+                    Equal(ByteTools.ParseHex("00 11 EE 33 11 22 33 AD"), doc);
+                    doc.Undo();
+                    doc.Undo();
+                    Check(!doc.Dirty && doc.ReadBytes(at, 2).SequenceEqual(ByteTools.ParseHex("DE AD")),
+                          "Undo large fill restores file-backed bytes");
                     using (var empty = BinaryDocument.Create("empty", new byte[0], false))
                     {
                         var aligned = new AlignedComparison(empty, doc);
@@ -741,7 +842,8 @@ namespace ZeroXEdit
                 Check(tabs.Count == 0 && form.Text == "0xEdit" && !grid.Visible, "Empty startup workspace");
                 Check(strip.Top == form.MainMenuStrip.Parent.Bottom, "Document tabs directly below menu");
                 Check(commands["new"].Enabled && commands["open"].Enabled && commands["compare"].Enabled &&
-                      !commands["save"].Enabled && !commands["find"].Enabled, "Empty workspace commands");
+                      !commands["save"].Enabled && !commands["find"].Enabled && !commands["fill"].Enabled,
+                      "Empty workspace commands");
                 commands["DOS Blue"].PerformClick();
                 Check(Theme.Paper.ToArgb() == Color.FromArgb(0, 0, 170).ToArgb() &&
                       Theme.Selection.ToArgb() == Color.FromArgb(255, 255, 85).ToArgb(), "DOS Blue palette");
@@ -873,8 +975,70 @@ namespace ZeroXEdit
                      () => ReplaceFromBar(form));
                 Case("Compare dialog, pink highlights in both panes, navigation, and file lifetime",
                      () => CompareFromEditor(form));
+                Case("Fill shortcut, preview, validation, selection, cancellation, and undo",
+                     () => FillFromEditor(form));
             }
         }
+
+        private static void FillFromEditor(MainForm form)
+        {
+            var bytes = new byte[2 * 1024 * 1024 + 1];
+            bytes[bytes.Length - 1] = 0xFF;
+            var doc = BinaryDocument.Create("fill.bin", bytes, false);
+            Invoke(form, "Add", doc);
+            var tab = Field<List<EditorTab>>(form, "tabs").Last();
+            var grid = Field<HexView>(form, "grid");
+            var commands = Field<Dictionary<string, ToolStripMenuItem>>(form, "commands");
+            Check(!commands["fill"].Enabled, "Fill needs a selection");
+            grid.SelectRange(6, 1);
+            grid.ToggleInsert();
+            Check(commands["fill"].Enabled, "Fill available for reversed selection");
+            bool valid = false;
+            form.BeginInvoke((MethodInvoker)delegate {
+                var dialog = Application.OpenForms.OfType<FillDialog>().Single();
+                var field = dialog.Controls.OfType<TextBox>().Single();
+                var fill = (Button)dialog.AcceptButton;
+                valid = field.Text == "00" && fill.Enabled;
+                foreach (string invalid in new[] { " ", "F", "??", "GG" })
+                {
+                    field.Text = invalid;
+                    valid &= !fill.Enabled;
+                }
+                field.Text = "ab cd";
+                valid &= fill.Enabled && dialog.Controls.OfType<Label>().Any(l => l.Text.Contains("AB CD AB CD AB"));
+                if (valid) fill.PerformClick();
+                else dialog.Close();
+            });
+            Key(form, Keys.Control | Keys.Shift | Keys.F);
+            Check(valid && doc.Dirty && tab.Insert && tab.Anchor == 6 && tab.Caret == 1 &&
+                  doc.ReadBytes(0, 7).SequenceEqual(ByteTools.ParseHex("00 AB CD AB CD AB 00")) &&
+                  doc.Length == bytes.Length, "Fill preview and fixed-length edit in insert mode");
+            Check(commands["undo"].Enabled && Field<byte[]>(Field<Inspector>(form, "inspector"), "current")[0] == 0xAB,
+                  "Fill updates undo and the inspector");
+            Key(form, Keys.Control | Keys.Z);
+            Check(!doc.Dirty && doc.CanRedo && !commands["fill"].Enabled, "Undo fill");
+            Equal(bytes, doc);
+
+            grid.SelectRange(0, doc.Length);
+            bool pending = false;
+            form.BeginInvoke((MethodInvoker)delegate {
+                var dialog = Application.OpenForms.OfType<FillDialog>().Single();
+                ((Button)dialog.AcceptButton).PerformClick();
+                pending = Field<Timer>(dialog, "timer").Enabled;
+                ((Button)dialog.CancelButton).PerformClick();
+            });
+            commands["fill"].PerformClick();
+            Check(pending && !doc.Dirty && doc.CanRedo && tab.Selected == doc.Length, "Cancel pending fill");
+            Equal(bytes, doc);
+            form.BeginInvoke((MethodInvoker)delegate {
+                var dialog = Application.OpenForms.OfType<FillDialog>().Single();
+                ((Button)dialog.AcceptButton).PerformClick();
+            });
+            grid.ContextMenuStrip.Items.OfType<ToolStripMenuItem>().Single(i => i.Text == "Fill selection…").PerformClick();
+            Check(doc.Dirty && !doc.CanRedo && doc.ReadBytes(doc.Length - 1, 1)[0] == 0,
+                  "Context menu fill completes on a later tick");
+        }
+
         private static void CaptureWindow(Form form, string path)
         {
             using (var shot = new Bitmap(form.ClientSize.Width, form.ClientSize.Height))
