@@ -16,7 +16,13 @@ Run `0xEdit.exe` on Windows with .NET Framework 4.8. The editor opens with an em
 
 Opening files from File Explorer or PowerShell brings the running editor forward and opens each file in its own tab. If a file is already open, its tab is selected.
 
-Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes. The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Colour theme** for Light, Dark, or 24 palettes grouped under Classic, Seasons, Holidays, Places, and Elements.
+Use **+** on the tab strip to create a file. A dot beside a filename marks unsaved changes.
+
+Tabs stay on one row. When they don't all fit, hover over the row and scroll the mouse wheel up for earlier tabs or down for later tabs. The left and right arrows do the same. Scrolling keeps the current file active. Use the down arrow to pick from all open files. Hover over a filename in the list to see its full path.
+
+Drag a tab by its name and release at the vertical line to move it. Hold near either end of the visible tabs to scroll farther. Moving a tab keeps the same file active. Press **Esc** or release outside the row to cancel.
+
+The status bar shows the file state, size, offset and selection length. **HEX** or **ASCII** identifies the active pane, followed by **Insert** or **Overwrite**. Choose **View → Colour theme** for Light, Dark, or 24 palettes grouped under Classic, Seasons, Holidays, Places, and Elements.
 
 **File → Recent files** remembers the 20 most recently opened paths. Choose a path to reopen it or select its existing tab. **Clear history** empties the list.
 

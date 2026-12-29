@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace ZeroXEdit
 {
-    internal sealed class MainForm : Form
+    internal sealed class MainForm : Form, IMessageFilter
     {
         private readonly List<EditorTab> tabs = new List<EditorTab>();
         private readonly Queue<string[]> externalFiles = new Queue<string[]>();
@@ -63,6 +63,8 @@ namespace ZeroXEdit
             strip.NewTab += NewFile;
             strip.CloseTab += CloseTab;
             strip.ActivateTab += Activate;
+            strip.MoveTab += MoveTab;
+            Deactivate += delegate { strip.CancelDrag(); };
             BuildMenus();
             BuildWorkspace();
             BuildFind();
@@ -88,6 +90,7 @@ namespace ZeroXEdit
             };
             Application.EnterThreadModal += PauseSearch;
             Application.LeaveThreadModal += ResumeSearch;
+            Application.AddMessageFilter(this);
             DragEnter += delegate(object sender, DragEventArgs e)
             {
                 if (e.Data.GetDataPresent(DataFormats.FileDrop))
@@ -499,8 +502,18 @@ namespace ZeroXEdit
             inspector.RefreshDocument(Tab);
             columns.SelectedIndex = Tab.Columns == 8 ? 0 : Tab.Columns == 16 ? 1 : 2;
             ResetFind();
+            strip.RefreshTabs(active);
             RefreshUI();
             grid.Focus();
+        }
+        private void MoveTab(int from, int to)
+        {
+            var selected = Tab;
+            var moving = tabs[from];
+            tabs.RemoveAt(from);
+            tabs.Insert(to, moving);
+            active = tabs.IndexOf(selected);
+            strip.RefreshTabs(active, to);
         }
         private void Cycle(int delta)
         {
@@ -701,7 +714,7 @@ namespace ZeroXEdit
                 return;
             var doc = Tab.Document;
             Text = (doc.Dirty ? "*" : "") + doc.Name + " — 0xEdit";
-            strip.RefreshTabs(active);
+            strip.Invalidate();
             inspector.RefreshValues();
             status.AccessibleName = doc.Dirty ? "Modified" : doc.IsExample ? "Example file" :
                                     doc.FilePath == null ? "New file" : "Saved";
@@ -964,8 +977,23 @@ namespace ZeroXEdit
         {
             MessageBox.Show(this, ex.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+        // Windows can send the wheel to the focused editor instead of the hovered tab row.
+        bool IMessageFilter.PreFilterMessage(ref Message message)
+        {
+            const int WM_MOUSEWHEEL = 0x020A;
+            if (message.Msg != WM_MOUSEWHEEL || modal || !Enabled || !strip.Visible || !strip.IsHandleCreated ||
+                message.HWnd == strip.Handle)
+                return false;
+            var target = Control.FromChildHandle(message.HWnd);
+            if (target == null || target.FindForm() != this)
+                return false;
+            var screen = new Point(unchecked((int)message.LParam.ToInt64()));
+            return strip.ScrollWheel(strip.PointToClient(screen), unchecked((short)(message.WParam.ToInt64() >> 16)));
+        }
+
         protected override bool ProcessCmdKey(ref Message msg, Keys key)
         {
+            if (key == Keys.Escape && strip.CancelDrag()) return true;
             switch (key)
             {
             case Keys.Control | Keys.N:
@@ -1057,6 +1085,7 @@ namespace ZeroXEdit
             {
                 Application.EnterThreadModal -= PauseSearch;
                 Application.LeaveThreadModal -= ResumeSearch;
+                Application.RemoveMessageFilter(this);
                 searchTimer.Dispose();
                 tips.Dispose();
                 wordmark.Dispose();

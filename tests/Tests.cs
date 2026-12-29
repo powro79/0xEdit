@@ -820,6 +820,153 @@ namespace ZeroXEdit
                       name + " reports unrepresentable characters");
             }
         }
+        private static void TabOverflow(MainForm form, TabStrip strip)
+        {
+            var tabs = Field<List<EditorTab>>(form, "tabs");
+            int height = strip.Height;
+            for (int i = 0; i < 12; i++) Key(form, Keys.Control | Keys.N);
+            int end = Field<int>(strip, "first");
+            Check(end > 0 && strip.Height == height, "Many tabs stay on one row");
+            // Button centers from the right edge, before the file list and New buttons.
+            int left = 102, right = 74;
+            Action<int> click = x => Invoke(strip, "OnMouseDown",
+                new MouseEventArgs(MouseButtons.Left, 1, strip.Width - Theme.D(x), strip.Height / 2, 0));
+            click(left);
+            Check(Field<int>(strip, "first") == end - 1 && Field<int>(form, "active") == tabs.Count - 1,
+                  "Left arrow scrolls one tab without changing documents");
+            click(right);
+            click(right);
+            Check(Field<int>(strip, "first") == end, "Right arrow stops at the last tab");
+            var grid = Field<HexView>(form, "grid");
+            Action<int> wheel = delta => Invoke(strip, "OnMouseWheel",
+                new MouseEventArgs(MouseButtons.None, 0, Theme.D(35), strip.Height / 2, delta));
+            wheel(60);
+            Check(Field<int>(strip, "first") == end, "Partial wheel movement waits for a full notch");
+            wheel(60);
+            wheel(240);
+            Check(Field<int>(strip, "first") == end - 3 && Field<int>(form, "active") == tabs.Count - 1,
+                  "Wheel up scrolls earlier tabs without switching files");
+            wheel(-120);
+            Check(Field<int>(strip, "first") == end - 2, "Wheel down scrolls one tab to the right");
+            Func<Control, bool> focusedWheel = underPointer =>
+            {
+                var point = underPointer.PointToScreen(new Point(10, 10));
+                var message = Message.Create(grid.Handle, 0x020A, new IntPtr(-120 << 16),
+                                             new IntPtr((point.Y << 16) | (point.X & 0xFFFF)));
+                return ((IMessageFilter)form).PreFilterMessage(ref message);
+            };
+            Check(!focusedWheel(grid) && Field<int>(strip, "first") == end - 2, "Editor wheel stays with the editor");
+            Check(focusedWheel(strip) && Field<int>(strip, "first") == end - 1, "Tabs scroll even when the editor receives the wheel");
+            wheel(2400);
+            Check(Field<int>(strip, "first") == 0, "Wheel stops at the first tab");
+            wheel(-2400);
+            Check(Field<int>(strip, "first") == end, "Wheel stops at the last tab");
+            var size = form.Size;
+            form.Width = form.MinimumSize.Width;
+            Application.DoEvents();
+            Check(Field<int>(strip, "first") > end && strip.Height == height, "Narrowing the window keeps the last tab visible");
+            form.Size = size;
+            Application.DoEvents();
+            Key(form, Keys.Control | Keys.Tab);
+            Check(Field<int>(strip, "first") == 0, "Switching documents reveals the first tab");
+            click(left);
+            Check(Field<int>(strip, "first") == 0, "Left arrow stops at the first tab");
+            click(right);
+            grid.Navigate(0, false);
+            var tabClick = new MouseEventArgs(MouseButtons.Left, 1, Theme.D(35), strip.Height / 2, 0);
+            Invoke(strip, "OnMouseDown", tabClick);
+            Invoke(strip, "OnMouseUp", tabClick);
+            Check(Field<int>(form, "active") == 1, "Clicking a scrolled tab activates the displayed document");
+            Case("Drag tabs, keep the current edit, cancel and scroll past the edge",
+                () => DragTabs(form, strip, tabs, tabs.Count - end));
+            string directory = Path.GetDirectoryName(Preferences.Store.FileName);
+            string other = Directory.CreateDirectory(Path.Combine(directory, "other")).FullName;
+            string a = Path.Combine(directory, "A&B.bin"), b = Path.Combine(other, "A&B.bin");
+            foreach (string file in new[] { a, b })
+            {
+                File.WriteAllBytes(file, new byte[0]);
+                Invoke(form, "Add", BinaryDocument.Open(file));
+            }
+            using (var menu = (ContextMenuStrip)Invoke(strip, "CreateOpenFilesMenu"))
+            {
+                var entries = menu.Items.OfType<ToolStripMenuItem>().ToArray();
+                Check(menu.ShowItemToolTips && entries.Length == tabs.Count && string.IsNullOrEmpty(entries[0].ToolTipText),
+                      "File list enables tooltips and leaves untitled tabs without a path");
+                var duplicates = entries.Where(item => item.Text == "A&&B.bin").ToArray();
+                Check(duplicates.Length == 2 && duplicates.All(item => !item.AutoToolTip) &&
+                      duplicates[0].ToolTipText == a && duplicates[1].ToolTipText == b && duplicates[1].Checked,
+                      "Identical filenames have distinct full path tooltips");
+                duplicates[0].PerformClick();
+                Check(tabs[Field<int>(form, "active")].Document.FilePath == a, "File list selects the intended path");
+            }
+            while (tabs.Count > 1) Invoke(form, "CloseTab", tabs.Count - 1);
+            wheel(-120);
+            Check(Field<int>(strip, "first") == 0, "Closing files resets tab scroll when all fit");
+        }
+
+        private static void DragTabs(MainForm form, TabStrip strip, List<EditorTab> tabs, int visible)
+        {
+            Invoke(form, "Activate", 0);
+            var grid = Field<HexView>(form, "grid");
+            var selected = tabs[0];
+            grid.Put(new byte[] { 1, 2, 3 });
+            grid.SelectRange(1, 2);
+            int y = strip.Height / 2;
+            Func<int, int> x = i => Theme.D(4) + i * Theme.D(152);
+            Action<string, int, int> mouse = (name, px, py) => Invoke(strip, name,
+                new MouseEventArgs(MouseButtons.Left, 1, px, py, 0));
+            Action<int, int> drag = (from, gap) =>
+            {
+                mouse("OnMouseDown", x(from) + Theme.D(36), y);
+                mouse("OnMouseMove", x(gap), y);
+                mouse("OnMouseUp", x(gap), y);
+            };
+            drag(0, 3);
+            Check(tabs[2] == selected && Field<int>(form, "active") == 2 && selected.Selected == 1 &&
+                  selected.Document.Dirty, "Moving the active tab retains its document and selection");
+            var other = tabs[0];
+            drag(0, 3);
+            Check(tabs[2] == other && tabs[1] == selected && Field<int>(form, "active") == 1,
+                  "Dragging a background tab preserves the active document");
+            drag(1, 0);
+            Check(tabs[0] == selected && Field<int>(form, "active") == 0, "Drag back to the first position");
+            Key(form, Keys.Control | Keys.Z);
+            Check(!selected.Document.Dirty && selected.Document.Length == 0, "Undo still edits the moved document");
+            var order = tabs.ToArray();
+            mouse("OnMouseDown", x(0) + Theme.D(36), y);
+            mouse("OnMouseMove", x(3), y);
+            Key(form, Keys.Escape);
+            mouse("OnMouseUp", x(3), y);
+            mouse("OnMouseDown", x(0) + Theme.D(36), y);
+            mouse("OnMouseMove", x(3), y);
+            mouse("OnMouseUp", x(3), y + strip.Height);
+            Check(order.SequenceEqual(tabs) && !strip.Capture, "Escape and dropping outside cancel a drag");
+            mouse("OnMouseDown", x(0) + Theme.D(36), y);
+            mouse("OnMouseMove", x(2), y);
+            strip.Capture = false;
+            mouse("OnMouseUp", x(2), y);
+            Check(order.SequenceEqual(tabs), "Losing capture cancels the reorder");
+            mouse("OnMouseDown", x(0) + Theme.D(36), y);
+            mouse("OnMouseMove", x(visible) - 4, y);
+            var limit = System.Diagnostics.Stopwatch.StartNew();
+            while (Field<int>(strip, "first") == 0 && limit.ElapsedMilliseconds < 2000)
+            {
+                Application.DoEvents();
+                System.Threading.Thread.Sleep(5);
+            }
+            mouse("OnMouseUp", x(visible) - 4, y);
+            Check(tabs.IndexOf(selected) >= visible, "Holding at the edge scrolls to previously hidden tabs");
+            using (var menu = (ContextMenuStrip)Invoke(strip, "CreateOpenFilesMenu"))
+                Check(menu.Items.Cast<ToolStripMenuItem>().Select(item => item.Text).SequenceEqual(tabs.Select(t => t.Document.Name)),
+                      "File list follows the new order");
+            int position = Field<int>(strip, "first");
+            var closing = tabs[position];
+            mouse("OnMouseDown", x(1) - Theme.D(15), y);
+            mouse("OnMouseUp", x(1) - Theme.D(15), y);
+            Check(!tabs.Contains(closing) && tabs[Field<int>(form, "active")] == selected,
+                  "Close button still closes only the displayed tab");
+        }
+
         private static void Desktop(string[] args)
         {
             string path = Assembly.GetExecutingAssembly().Location;
@@ -881,6 +1028,7 @@ namespace ZeroXEdit
                 Invoke(strip, "OnMouseDown", addTab);
                 Check(tabs.Count == 2, "New tab at the right edge");
                 Key(form, Keys.Control | Keys.W);
+                Case("Single-row tabs, arrow and wheel scrolling, and open file paths", () => TabOverflow(form, strip));
                 commands["example"].PerformClick();
                 Invoke(form, "CloseTab", 0);
                 var tab = tabs[0];
@@ -969,6 +1117,19 @@ namespace ZeroXEdit
                 form.Size = new Size(Theme.D(790), Theme.D(540));
                 Application.DoEvents();
                 Check(!Field<Inspector>(form, "inspector").Visible && grid.Width > 0, "Compact layout");
+                var horizontal = grid.Controls.OfType<HScrollBar>().Single();
+                grid.Navigate(31, false);
+                Invoke(grid, "OnKeyDown", new KeyEventArgs(Keys.Tab));
+                int asciiScroll = horizontal.Value;
+                Check(tab.Ascii && asciiScroll > 0, "Far-right ASCII byte scrolls into view");
+                Key(form, Keys.Control | Keys.Tab);
+                Check(horizontal.Value == 0, "Other tab keeps its own horizontal position");
+                Key(form, Keys.Control | Keys.Shift | Keys.Tab);
+                Check(tab.Caret == 31 && horizontal.Value == asciiScroll, "Returning to a wide tab keeps the active byte in view");
+                horizontal.Value = asciiScroll / 2;
+                Key(form, Keys.Control | Keys.Tab);
+                Key(form, Keys.Control | Keys.Tab);
+                Check(horizontal.Value == asciiScroll / 2, "Tab switches preserve manual horizontal scrolling");
                 Case("All seven search encodings, byte order, wraparound, and unrepresentable text",
                      () => EncodedTextSearches(form));
                 Case("Replace controls, selection, encodings, deletion, validation, and cancellation",

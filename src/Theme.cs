@@ -222,6 +222,14 @@ namespace ZeroXEdit
                     line(6, 9, 12, 15);
                     line(12, 15, 18, 9);
                     break;
+                case "left":
+                    line(15, 6, 9, 12);
+                    line(9, 12, 15, 18);
+                    break;
+                case "right":
+                    line(9, 6, 15, 12);
+                    line(15, 12, 9, 18);
+                    break;
                 }
             }
             g.Restore(state);

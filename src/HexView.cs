@@ -9,7 +9,7 @@ namespace ZeroXEdit
         internal readonly BinaryDocument Document;
         internal long Caret, Anchor, FirstRow;
         internal bool Ascii, Insert;
-        internal int Columns = 16;
+        internal int Columns = 16, HorizontalOffset;
         internal EditorTab(BinaryDocument document)
         {
             Document = document;
@@ -75,6 +75,8 @@ namespace ZeroXEdit
             };
             horizontal.ValueChanged += delegate
             {
+                if (!syncing && tab != null)
+                    tab.HorizontalOffset = horizontal.Value;
                 Invalidate();
             };
         }
@@ -89,7 +91,6 @@ namespace ZeroXEdit
         {
             tab = value;
             CancelNibble();
-            horizontal.Value = 0;
             UpdateScroll();
             Invalidate();
         }
@@ -174,10 +175,8 @@ namespace ZeroXEdit
                 horizontal.Maximum = Math.Max(0, full - 1);
                 horizontal.LargeChange = Math.Min(full, w);
                 horizontal.SmallChange = Pitch;
-                if (!needsH)
-                    horizontal.Value = 0;
-                else
-                    horizontal.Value = Math.Min(horizontal.Value, Math.Max(0, full - w));
+                tab.HorizontalOffset = Math.Min(tab.HorizontalOffset, Math.Max(0, full - w));
+                horizontal.Value = tab.HorizontalOffset;
                 long max = MaxFirst;
                 tab.FirstRow = Math.Max(0, Math.Min(max, tab.FirstRow));
                 int limit = (int)Math.Min(1000000000, max);
