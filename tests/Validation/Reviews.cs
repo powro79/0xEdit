@@ -21,7 +21,7 @@ namespace ZeroXEdit.Validation
 
         // Separate sentences and array items unambiguously. Plurals are one decision
         // per logical key. Keyword lists have different lengths across markets.
-        private static Dictionary<string, string> ReviewUnits(string tag, XElement locale, XElement product)
+        private static Dictionary<string, string> ReviewUnits(string tag, XElement locale, XElement product, XElement headings)
         {
             var units = new Dictionary<string, string>(StringComparer.Ordinal);
             var catalog = Xml("localization/strings/" + tag + ".resx").Elements("data");
@@ -38,6 +38,25 @@ namespace ZeroXEdit.Validation
             var copy = ParseJson(Read("store/locales/" + tag + ".json"));
             foreach (string key in new[] { "description", "shortDescription" })
                 units.Add("listing." + key, Value(copy, key));
+            // The Philippine listing uses its own short description alongside Tagalog.
+            if (tag == "tl")
+            {
+                var market = ParseJson(Read("store/platforms/fil-PH.json"));
+                SameSet("fil-PH", market.Elements().Select(Key), new[] { "shortDescription" });
+                string shortText = Value(market, "shortDescription");
+                Plain("fil-PH/shortDescription", shortText, 1000);
+                units["listing.shortDescription"] += "\0" + shortText;
+            }
+            var labels = Field(headings, tag);
+            SameSet("policy-text/" + tag, labels.Elements().Select(Key),
+                    "date files preferences services hosting".Split(' '));
+            foreach (var label in labels.Elements())
+            {
+                string key = "listing.privacy.web." + Key(label);
+                string text = StringItem(label);
+                Plain(tag + "/" + key, text);
+                units.Add(key, text);
+            }
             int feature = 0;
             foreach (string text in Items(copy, "features"))
                 units.Add("listing.features." + (++feature), text);
@@ -130,11 +149,13 @@ namespace ZeroXEdit.Validation
             }
             var current = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
             var product = ParseJson(Read("store/product.json"));
+            var headings = ParseJson(Read("store/policy-text.json"));
+            SameSet("store/policy-text.json", headings.Elements().Select(Key), Rules.Keys);
             foreach (var locale in Xml("localization/locales.xml").Elements("locale"))
             {
                 string tag = (string)locale.Attribute("tag");
                 if (Rules.ContainsKey(tag))
-                    current.Add(tag, ReviewUnits(tag, locale, product).ToDictionary(p => p.Key, p => Digest(p.Value)));
+                    current.Add(tag, ReviewUnits(tag, locale, product, headings).ToDictionary(p => p.Key, p => Digest(p.Value)));
             }
             var english = current[English];
             var pending = new SortedDictionary<string, string>(StringComparer.Ordinal);

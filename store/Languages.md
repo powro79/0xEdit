@@ -2,7 +2,7 @@
 
 [Publication guide](Listing.md) · [Product data](product.json) · [User guides](../docs/user-guides.md) · [Release history](releases/github.json)
 
-Select a language to read its source record, including the release summaries and draft privacy text. The guide and screenshots show the same language. The six scene links use a consistent review order. In the en-US Store listing the dark image precedes the digest. The Store column lists documented codes. Pending or unlisted tags still have complete records for the website and portable edition.
+Select a language to read its source record, release summaries and privacy text. The guide and screenshots show the same language. The six scene links use a consistent review order. Microsoft can reorder screenshots while retaining their captions. The Store uses 52 language codes. Burmese remains available in the app, guides and [privacy notice](https://powro79.github.io/privacy-policies/0xedit/#my).
 
 | Language and record | App tag | Microsoft Store | Guide | Desktop screenshots |
 | --- | --- | --- | --- | --- |

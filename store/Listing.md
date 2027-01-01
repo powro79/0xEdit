@@ -6,7 +6,7 @@
 
 ## Where to edit
 
-Run `.\build.ps1 -ValidateLocalization` from the repository root after changing text, mappings, release notes or images. The [offline validation guide](../docs/localization-validation.md) explains the report and the three held Store mappings.
+Run `.\build.ps1 -ValidateLocalization` from the repository root after changing text, mappings, release notes or images. The [offline validation guide](../docs/localization-validation.md) explains the report and the Burmese Store exception.
 
 Use the [publication procedure](Publication.md) to select locales and a version, compare local or published data, inspect a preview and export drafts. The [maintenance guide](../docs/translation-maintenance.md) covers item-level review after edits.
 
@@ -67,7 +67,7 @@ Omit the tags to capture all locales. The test host uses a temporary profile, re
 
 ## Website, support and GitHub
 
-[www.0xedit.com](https://www.0xedit.com/) currently points to the [project](https://github.com/powro79/0xEdit). The repository holds the site content. It does not create or deploy a second site. Use `site` for the slogan, navigation and calls to action. Keep the localized free Windows label with the x64 and system requirements on the website. Use the corresponding guide, contact email, gallery, privacy link and version summary. No separate FAQ, support portal, Apple or Google Play product was identified for this Windows application.
+[www.0xedit.com](https://www.0xedit.com/) redirects to the [project](https://github.com/powro79/0xEdit). Keep the promotional site archived. Offline previews share the guides, captions and language selection used by the publication tools. Maintain the public notices separately.
 
 For a website language choice, resolve the exact tag first, then an explicit matching registry alias or the application’s same-script match, and finally en-US. Indicate the actual language and use the registry direction. Keep technical values left to right. No external platform imposes a listing schema or character cap on these site sources. Use the same short copy and accessible captions as the Windows listing.
 
@@ -75,9 +75,9 @@ A [GitHub release](https://docs.github.com/en/repositories/releasing-projects-on
 
 ## Privacy and licensing
 
-The [public privacy notice](https://powro79.github.io/privacy-policies/0xedit/) has English, French, Dutch and German sections. The source reviewed was revision `19161a8a57851f83765ee8f034011b51a6002ea9` of the publisher's privacy repository. Use its existing anchors only. For other languages show the English link explicitly labelled English. Do not imply that these new translations are effective or that the public notice already mentions the saved language. The [Store readiness checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist) requires a public policy URL for a desktop app.
+The [public privacy notice](https://powro79.github.io/privacy-policies/0xedit/) has 53 localized sections. Use the canonical language tag as the fragment. Preserve #en for older links. The [policy generator](policy.py) combines the localized text, real menu labels, settings paths, effective date and GitHub Pages hosting notice.
 
-The [second AI review](../localization/linguistic-review.md) covered the local drafts for all 53 locales. Native-speaker review remains pending. The [policy draft](../PRIVACY.md) and all localized notices require legal review of both editions, settings migration, language storage, retention, support contact, local requirements and effective date before publication.
+The [second AI review](../localization/linguistic-review.md) covered the original 53 drafts. The [English policy](../PRIVACY.md) and localized notices cover both editions. The [release checks](../docs/release-checks.md) document technical verification. Native-speaker and legal reviews remain separate.
 
 In each notice follow the block order in [product.json](product.json). Insert the common settings paths after preferences and the Microsoft privacy link after services. Use `site.privacy` as the heading. Resolve menu tokens from the matching resource file, replace the UI argument `{0}` with 0xEdit and join the menu path in reading order. Replace `{support}` with the product email. Keep paths and email addresses isolated in bidirectional text. No custom terms of service were found. Preserve the [MIT license](../LICENSE) unchanged. Do not insert new Store license terms without legal approval.
 

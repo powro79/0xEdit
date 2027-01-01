@@ -1,5 +1,7 @@
 # Maintaining translations
 
+The review ledger includes the [localized policy headings, date labels and hosting text](../store/policy-text.json). The Tagalog short description also tracks its [Filipino Store adaptation](../store/platforms/fil-PH.json). Verify both texts when this entry changes.
+
 Start in this checkout. See the [architecture and language matching rules](localization.md), [glossary](../localization/glossary.md), [translation conventions](../localization/translation-guide.md), [locale notes](../localization/locale-notes.md) and [listing index](../store/Languages.md). All editing and review can take place offline.
 
 ## Change only the affected text

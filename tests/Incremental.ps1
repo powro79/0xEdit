@@ -34,6 +34,18 @@ try {
     $source=Get-FixtureText $en
     $target=Get-FixtureText $fr
     $before=Get-FixtureText $ledger
+    $headings='store\policy-text.json'
+    $market='store\platforms\fil-PH.json'
+    $headingsText=Get-FixtureText $headings
+    $marketText=Get-FixtureText $market
+    Set-FixtureText $headings ($headingsText.Replace('Vos fichiers','Vos fichiers !'))
+    Set-FixtureText $market ($marketText.Replace('Ihambing','Ihambing din'))
+    $policyChanges=@(Test-Queue 2)
+    Assert-ReviewTest ($policyChanges.Count -eq 2 -and
+        ($policyChanges | Where-Object Locale -eq 'fr').Key -eq 'listing.privacy.web.files' -and
+        ($policyChanges | Where-Object Locale -eq 'tl').Key -eq 'listing.shortDescription') 'Policy headings and Filipino adaptation'
+    Set-FixtureText $headings $headingsText
+    Set-FixtureText $market $marketText
     $extra='<data name="Fixture.New" xml:space="preserve"><value>New action</value></data>'
     Set-FixtureText $en ($source.Replace('</root>',"$extra</root>"))
     $added=@(Test-Queue 1)
