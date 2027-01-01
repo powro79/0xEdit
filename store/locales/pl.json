@@ -45,6 +45,7 @@
     "1.5.0": "Wypełnij zaznaczenie skrótem Ctrl+Shift+F i cofnij jednym krokiem. Poprawiono historię i porównanie wypełnień.",
     "1.6.0": "Przeciągaj karty, by je uporządkować. Przewijaj kółkiem lub strzałkami bez zmiany pliku. Lista pokazuje ścieżki, a karty pamiętają pozycję przewijania w poziomie.",
     "1.7.0": "Wybierz jedną z 53 opcji języka i regionu lub użyj języka Windows. Dołączono przetłumaczone instrukcje.",
+    "1.7.1": "Ulepszyliśmy wybór języka i ujednoliciliśmy nazwy poleceń w menu.",
     "unreleased": ""
   },
   "privacy": {

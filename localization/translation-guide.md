@@ -30,8 +30,6 @@ Use US English as the reference. Read the control, command handler, default resp
 
 ## Review a change
 
-Follow the [incremental workflow](../docs/translation-maintenance.md) to find pending items, preserve unrelated translations and record individual decisions after review.
-
 Review the complete source sentence and the translated UI in a separate pass. Compare the app, guide, Store listing and release notes for the same action. Check the narrowest applicable window, mixed scripts, an empty selection and a long filename. If a translation needs a shorter wording, preserve the warning and adjust the layout where necessary.
 
 Record unresolved terms with the locale, source key, context, proposed wording and reviewer status. Escalate privacy, license and security wording to a qualified reviewer before publication. Keep the status of machine-assisted drafting, independent linguistic review and native review separate. Never claim a review that did not occur.

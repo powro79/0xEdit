@@ -124,7 +124,7 @@ namespace ZeroXEdit.Validation
             var lines = new List<string> {
                 "0xEdit | Localization and publication sources | " + DateTime.UtcNow.ToString("u"),
                 "Offline. External URL identity and syntax only. No dashboard or live HTTP checks.",
-                "Channel targets: 53 app, guide, website and GitHub summaries. 50 Store codes, 3 held.",
+                "Channel targets: 53 app, guide, website and GitHub summaries. 52 Store codes, 1 held.",
                 "Read " + values + " UI values, " + guides + " guides, " + listings + " publication records.",
                 "Checked " + slots + " desktop slots, " + pictures.Count + " distinct paths and " + links + " local links.",
                 reviewCount < 0 ? "Translation review incomplete. Fix source errors and retry." :

@@ -170,10 +170,10 @@
     <value>Athdhéan</value>
   </data>
   <data name="Edit.SelectAll" xml:space="preserve">
-    <value>Roghnaigh gach rud</value>
+    <value>Roghnaigh uile</value>
   </data>
   <data name="Edit.Undo" xml:space="preserve">
-    <value>Cealaigh an t-athrú</value>
+    <value>Cealaigh an beart</value>
   </data>
   <data name="Explorer.Add" xml:space="preserve">
     <value>Cuir ordú leis an Taiscéalaí nó nuashonraigh é</value>

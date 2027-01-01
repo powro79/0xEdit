@@ -13,11 +13,14 @@ namespace EditorIntegration
         {
             var locales = UiLocale.All;
             var resources = typeof(UserGuide).Assembly.GetManifestResourceNames();
-            check(resources.Contains("ZeroXEdit.LICENSE"), "Embedded 0xEdit license");
+            bool hex = typeof(UserGuide).Assembly.GetType("ZeroXEdit.MainForm") != null;
+            if (hex) check(resources.Contains("ZeroXEdit.LICENSE"), "Embedded 0xEdit license");
             string[] shortcuts = { "Ctrl+O", "Ctrl+N", "Ctrl+S", "Ctrl+Shift+S", "Ctrl+Z",
-                                   "Ctrl+Y", "Ctrl+F", "Ctrl+H", "Microsoft Store", "Tab", "Insert",
-                                   "ASCII", "Ctrl+E", "Ctrl+Shift+F", "49 44 ?? 00", "Esc", "Ctrl+G",
-                                   "SHA-256", "Ctrl+Shift+C", "Shift+F7" };
+                                   "Ctrl+Y", "Ctrl+F", "Ctrl+H", "Microsoft Store" };
+            string[] technical = hex
+                ? new[] { "Tab", "Insert", "ASCII", "Ctrl+E", "Ctrl+Shift+F", "49 44 ?? 00", "Esc",
+                          "Ctrl+G", "SHA-256", "Ctrl+Shift+C", "Shift+F7" }
+                : new[] { "Shift+F3", "Markdown", "Mermaid", "Microsoft Edge WebView2 Runtime", "HTML", "PDF", "GCM" };
             foreach (var locale in locales)
             {
                 var guide = new UserGuide(locale);
@@ -25,7 +28,7 @@ namespace EditorIntegration
                       "Embedded UI catalog " + locale.Tag);
                 check(resources.Contains("help/" + locale.Tag + ".md") &&
                       !string.IsNullOrWhiteSpace(guide.Title) &&
-                      shortcuts.All(guide.Body.Contains),
+                      shortcuts.Concat(technical).All(guide.Body.Contains),
                       "Embedded guide and command examples " + locale.Tag);
             }
             check(locales.Count == 53 && locales.Select(l => l.Tag.Split('-')[0]).Distinct().Count() == 47,
@@ -65,7 +68,7 @@ namespace EditorIntegration
             check(UiLocale.Resolve(null, "pa-Deva-IN", "zh-Latn", "uz-AF", "fr").Tag == "fr",
                   "Unsupported or ambiguous scripts do not select a different script");
             check(UiLocale.Resolve(null, "fil-PH", "tl-PH").Tag == "tl" &&
-                  UiLocale.Resolve("fil-PH", "it").Tag == "it", "Store candidates are not language aliases");
+                  UiLocale.Resolve("fil-PH", "it").Tag == "tl" && UiLocale.Resolve("en-IN").Tag == "en-GB", "Regional display languages");
 
             CheckCounts(check);
             CheckLanguageSelection(check);
@@ -103,11 +106,16 @@ namespace EditorIntegration
                 Ui.Initialize(null, "xx", "fr-BE");
                 check(Ui.Preference == null && Ui.Text.Count("Search.Matches", 2) == "2 occurrences",
                       "Automatic UI language follows the ordered Windows list");
-                Ui.Initialize("ar", "fr");
+                UiLocale persisted = null;
+                Ui.Save(UiLocale.Resolve("ar"), selected => persisted = selected);
+                check(persisted == Ui.Preference && Ui.Language.Tag == "fr",
+                      "Saving the next language preserves the active editing session");
+                Ui.Initialize(persisted.Tag, "fr");
                 check(Ui.Language.RightToLeft && Ui.Technical("0xA1") == "\u20660xA1\u2069",
                       "Technical display values remain LTR in RTL locales");
+                Ui.Save(null, selected => persisted = selected);
                 Ui.Initialize(null, "xx");
-                check(Ui.Preference == null && Ui.Language == UiLocale.Reference &&
+                check(persisted == null && Ui.Language == UiLocale.Reference &&
                       CultureInfo.CurrentCulture.Equals(region), "Automatic reset keeps the regional format");
                 foreach (var locale in UiLocale.All)
                 {

@@ -179,7 +179,7 @@
     <value>ایکسپلورر کمانڈ شامل یا تازہ کریں</value>
   </data>
   <data name="Explorer.EditWith" xml:space="preserve">
-    <value>{0} میں ترمیم کریں</value>
+    <value>{0} کے ذریعے ترمیم کریں</value>
   </data>
   <data name="Explorer.Remove" xml:space="preserve">
     <value>ایکسپلورر کمانڈ ہٹائیں</value>

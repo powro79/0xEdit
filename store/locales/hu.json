@@ -45,6 +45,7 @@
     "1.5.0": "Kitöltés a Ctrl+Shift+F billentyűkkel, visszavonás egy lépésben. Javult az előzmények kezelése és a kitöltések összevetése.",
     "1.6.0": "Húzza a lapokat a kívánt helyre. Görgővel vagy nyilakkal fájlváltás nélkül görgethet. A lista mutatja az elérési utakat. Minden lap megőrzi a vízszintes görgetési pozícióját.",
     "1.7.0": "53 nyelvi és területi beállítás vagy a Windows nyelve választható. Mindegyikhez jár útmutató.",
+    "1.7.1": "Javítottunk a nyelvválasztáson, és egységesítettük a menüpontok elnevezését.",
     "unreleased": ""
   },
   "privacy": {

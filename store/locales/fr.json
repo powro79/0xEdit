@@ -47,6 +47,7 @@
     "1.5.0": "Prévisualisez un motif avec Ctrl+Shift+F et remplissez la sélection sans changer sa taille. Une annulation suffit. Réécrire les mêmes octets préserve l’historique. La comparaison gère mieux les octets de remplissage répétés.",
     "1.6.0": "Faites glisser un onglet pour le déplacer. Maintenez-le au bord pour faire défiler la barre ou appuyez sur Esc pour annuler. La molette et les flèches font défiler les onglets sans changer de fichier. Survolez un nom dans la liste pour voir son chemin. Chaque onglet conserve sa position de défilement horizontal.",
     "1.7.0": "Choisissez l’une des 53 options de langue et de région ou utilisez la langue de Windows. Le guide est disponible dans chaque langue.",
+    "1.7.1": "La sélection de la langue a été améliorée et les libellés des menus ont été harmonisés.",
     "unreleased": ""
   },
   "privacy": {

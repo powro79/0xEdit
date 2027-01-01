@@ -1,6 +1,6 @@
 # 0xEdit privacy policy
 
-Draft for the multilingual build, pending legal review. See the [published policy](https://powro79.github.io/privacy-policies/0xedit/) for the existing editions.
+[Published privacy policy in 53 locales](https://powro79.github.io/privacy-policies/0xedit/) · Effective 2027-01-01.
 
 This policy covers the Microsoft Store and portable Windows editions of 0xEdit. You can use the editor without an account. 0xEdit has no advertising or built-in analytics and does not send your documents, recent file paths or preferences to the publisher.
 

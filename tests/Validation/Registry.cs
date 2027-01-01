@@ -37,8 +37,8 @@ namespace ZeroXEdit.Validation
             switch (tag)
             {
                 case "my": return "Unlisted";
-                case "pa-Guru": return "Review pa-IN";
-                case "tl": return "Review fil-PH";
+                case "pa-Guru": return "pa-IN";
+                case "tl": return "fil-PH";
                 case "fr": return "fr-FR";
                 case "nl": return "nl-NL";
                 case "de": return "de-DE";
@@ -71,8 +71,8 @@ namespace ZeroXEdit.Validation
                     Check("tag name script plural dir aliases listing store candidate".Split(' ').Contains(a.Name.ToString()),
                           where, "Unknown attribute " + a.Name);
                 foreach (string alias in (tag + " " + (string)e.Attribute("aliases")).Split(new[] {' '}, StringSplitOptions.RemoveEmptyEntries))
-                    Check(aliases.Add(alias) && alias.Split('-')[0] == tag.Split('-')[0] &&
-                          Regex.IsMatch(alias, @"^[a-z]{2}(?:-([A-Z]{2,3}|\d{3}|[A-Z][a-z]{3}))?$"), where, "Invalid or duplicate alias " + alias);
+                    Check(aliases.Add(alias) && (alias == "fil" && tag == "tl" || alias.Split('-')[0] == tag.Split('-')[0]) &&
+                          Regex.IsMatch(alias, @"^[a-z]{2,3}(?:-([A-Z]{2,3}|\d{3}|[A-Z][a-z]{3}))?$"), where, "Invalid or duplicate alias " + alias);
                 string expected = StoreCode(tag), status = (string)e.Attribute("store");
                 string candidate = (string)e.Attribute("candidate"), code = (string)e.Attribute("listing");
                 if (expected.Contains(" "))
@@ -89,7 +89,7 @@ namespace ZeroXEdit.Validation
                 else Check(status == null && candidate == null && (code ?? tag) == expected &&
                            codes.Add(expected), where, "Expected unique Store code " + expected);
             }
-            Check(codes.Count == 50, file, "Expected 50 distinct Store codes.");
+            Check(codes.Count == 52, file, "Expected 52 distinct Store codes.");
         }
 
         private static string[] Categories(string tag)

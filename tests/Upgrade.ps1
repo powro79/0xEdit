@@ -1,8 +1,8 @@
 # Windows PowerShell 5.1. Load only trusted, locally built 0xEdit packages.
 # Exercise the shipped profile and document code without registering either package.
 param(
-    [string]$Previous = "$PSScriptRoot\..\bin\Store\Submission\0xEdit-1.6.0.0-x64-Submission.msix",
-    [string]$Candidate = "$PSScriptRoot\..\bin\Store\Submission\0xEdit-1.7.0.0-x64-Submission.msix"
+    [string]$Previous = "$PSScriptRoot\..\bin\Store\Submission\0xEdit-1.7.0.0-x64-Submission.msix",
+    [string]$Candidate = "$PSScriptRoot\..\bin\Store\Submission\0xEdit-1.7.1.0-x64-Submission.msix"
 )
 $ErrorActionPreference = 'Stop'
 if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'Run this .NET Framework test with powershell.exe.' }
@@ -51,15 +51,15 @@ function Assert-Profile($build,$theme,$recent) {
         ($saved -join '|') -cne ($recent -join '|')) { throw "Theme or history mismatch for $theme" }
 }
 
-$old = Read-TestBuild $Previous '1.6.0'
-$new = Read-TestBuild $Candidate '1.7.0'
+$old = Read-TestBuild $Previous '1.7.0'
+$new = Read-TestBuild $Candidate '1.7.1'
 foreach ($field in 'Name','Publisher','ProcessorArchitecture') {
     if ($old.Package.Identity.$field -cne $new.Package.Identity.$field) { throw "Identity changed at $field" }
 }
 if ($old.Package.Applications.Application.Id -cne $new.Package.Applications.Application.Id) { throw 'Application ID changed' }
 $portable=[IO.File]::ReadAllBytes("$root\bin\Release\0xEdit.exe")
 if ([Convert]::ToBase64String($portable) -cne [Convert]::ToBase64String($new.Bytes)) { throw 'Portable file differs from MSIX' }
-Write-Host 'PASS  1.6.0 to 1.7.0 package identity, versions and portable payload'
+Write-Host 'PASS  1.7.0 to 1.7.1 package identity, versions and portable payload'
 
 $base=[IO.Directory]::CreateDirectory("$root\obj").FullName
 $name='upgrade-'+[guid]::NewGuid().ToString('N')
@@ -68,7 +68,7 @@ try {
     $inputFile=[IO.Path]::Combine($work,("test " + [char]0xE9 + [char]0x6F22 + '.bin'))
     $bytes=[byte[]](0..255)
     $doc=$old.Assembly.GetType('ZeroXEdit.BinaryDocument',$true)
-    $sample=$doc.GetMethod('Create',$static).Invoke($null,@('test',$bytes,$false))
+    $sample=$doc.GetMethod('Create',$static).Invoke($null,@('test',$bytes,$false,0))
     try { $doc.GetMethod('Save',$instance).Invoke($sample,@($inputFile)) }
     finally { $sample.Dispose() }
 
@@ -96,7 +96,7 @@ try {
         $before=(Get-FileHash -LiteralPath $file).Hash
         Assert-Profile $new $theme $recent
         if ($null -ne $prefs.GetMethod('LoadLanguage',$static).Invoke($null,$null) -or
-            $before -cne (Get-FileHash -LiteralPath $file).Hash) { throw 'First load changed the 1.6.0 profile' }
+            $before -cne (Get-FileHash -LiteralPath $file).Hash) { throw 'First load changed the 1.7.0 profile' }
         foreach ($lang in $langs) {
             $prefs.GetMethod('SaveLanguage',$static).Invoke($null,@($lang))
             $saved=$prefs.GetMethod('LoadLanguage',$static).Invoke($null,$null)
@@ -119,7 +119,7 @@ try {
         $doc.GetMethod('Save',$instance).Invoke($sample,@($copy))
     } finally { $sample.Dispose() }
     if ((Get-FileHash $copy).Hash -cne (Get-FileHash $inputFile).Hash) { throw 'Saved bytes differ' }
-    Write-Host 'PASS  File written by 1.6.0, opened and saved by 1.7.0, all 256 byte values preserved'
+    Write-Host 'PASS  File written by 1.7.0, opened and saved by 1.7.1, all 256 byte values preserved'
 } finally {
     $resolved=(Resolve-Path -LiteralPath $work).Path
     if ($resolved -eq (Join-Path "$root\obj" $name) -and (Split-Path -Parent $resolved) -eq $base -and

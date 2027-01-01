@@ -45,6 +45,7 @@
     "1.5.0": "Udfyld med Ctrl+Shift+F og fortryd i ét trin. Bedre historik og sammenligning af fyldbyte.",
     "1.6.0": "Træk faner på plads. Rul med hjul eller pile uden at skifte fil. Listen viser stier. Hver fane husker den vandrette rulleposition.",
     "1.7.0": "Vælg mellem 53 sprog- og områdeindstillinger eller brug sproget i Windows. Vejledning på alle sprog.",
+    "1.7.1": "Vi har forbedret sprogvalget og gjort menuteksterne mere ensartede.",
     "unreleased": ""
   },
   "privacy": {

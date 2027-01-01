@@ -527,7 +527,7 @@
     <value>Haettava arvo</value>
   </data>
   <data name="Search.With" xml:space="preserve">
-    <value>Korvaava arvo</value>
+    <value>Korvaa tällä</value>
   </data>
   <data name="Settings.Busy" xml:space="preserve">
     <value>Asetustiedosto on käytössä.</value>

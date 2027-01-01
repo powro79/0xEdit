@@ -46,6 +46,7 @@
     "1.5.0": "Nhấn Ctrl+Shift+F để xem trước mẫu và điền vào vùng chọn. Bạn có thể hoàn tác trong một bước. Cải thiện lịch sử và so sánh các đoạn lặp.",
     "1.6.0": "Kéo để sắp xếp thẻ. Dùng con lăn hoặc mũi tên để cuộn mà không đổi tệp. Danh sách hiển thị đường dẫn. Mỗi thẻ ghi nhớ vị trí cuộn ngang.",
     "1.7.0": "Chọn một trong 53 tùy chọn ngôn ngữ và khu vực hoặc dùng ngôn ngữ Windows. Có hướng dẫn cho từng ngôn ngữ.",
+    "1.7.1": "Đã cải thiện tính năng chọn ngôn ngữ và thống nhất cách đặt tên các mục trong trình đơn.",
     "unreleased": ""
   },
   "privacy": {

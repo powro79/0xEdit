@@ -527,7 +527,7 @@
     <value>தேடல் மதிப்பு</value>
   </data>
   <data name="Search.With" xml:space="preserve">
-    <value>மாற்று மதிப்பு</value>
+    <value>இதனால் மாற்று</value>
   </data>
   <data name="Settings.Busy" xml:space="preserve">
     <value>அமைப்புக் கோப்பு பயன்பாட்டில் உள்ளது.</value>

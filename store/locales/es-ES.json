@@ -46,6 +46,7 @@
     "1.5.0": "Con Ctrl+Shift+F puedes ver una vista previa del patrón y rellenar la selección sin cambiar su tamaño. Deshaz el relleno en un solo paso. Mejoras en el historial y la comparación de bytes de relleno.",
     "1.6.0": "Arrastra las pestañas para ordenarlas. Desplázate con la rueda o las flechas sin cambiar de archivo. Consulta las rutas en la lista. Cada pestaña recuerda su posición de desplazamiento horizontal.",
     "1.7.0": "Elige entre 53 opciones de idioma y región o usa el idioma de Windows. Incluye guías traducidas.",
+    "1.7.1": "Hemos mejorado la selección de idioma y unificado los nombres de las opciones de menú.",
     "unreleased": ""
   },
   "privacy": {

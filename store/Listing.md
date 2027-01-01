@@ -1,6 +1,6 @@
 # 0xEdit publication sources
 
-**0xEdit 1.7.0 · local release candidate.** These texts and screenshots describe the working tree. The last archived GitHub release is 1.6.0. No publication date has been assigned to 1.7.0. A language listed here does not imply a live storefront or an approved legal translation.
+**0xEdit 1.7.1 · 1 January 2027.** [Release checks](../docs/release-checks.md) cover the portable download, package and Store export. The archive retains previous releases.
 
 [All 53 records and galleries](Languages.md) · [English](locales/en-US.json) · [Français](locales/fr.json) · [Product data](product.json) · [Package guide](README.md)
 
@@ -13,23 +13,23 @@ Use the [publication procedure](Publication.md) to select locales and a version,
 | Source | Responsibility |
 | --- | --- |
 | [product.json](product.json) | Product identity, links, approval state, channel mappings, media order, identical images and privacy references. Paths are relative to this directory. |
-| [locales](locales) | One UTF-8 JSON file per BCP 47 tag. Short and long copy, six features, search phrases, captions keyed by scene, website copy, change summaries by version and a draft privacy notice. |
+| [locales](locales) | One UTF-8 JSON file per BCP 47 tag. Short and long copy, six features, search phrases, captions keyed by scene, website copy, change summaries by version and the privacy notice. |
 | [Registry](../localization/locales.xml) | Language names, scripts, direction and Store exceptions. A Windows alias does not create a listing. |
 | [Resources](../localization/strings) and [guides](../docs/user-guides.md) | The subtitle is the localized `About.Description`. The first heading of each guide labels the help link. Its first paragraph supplies the Windows package description. |
 | [Media](media) | Desktop PNGs and shared artwork. [Capture source](media/Captures.cs) runs in the test host. |
-| [GitHub history](releases/github.json) and [Store history](releases/store-1.5.0.json) | Original public GitHub notes for 1.0.0–1.6.0 and the four historic Store texts from the 1.5.0 export. Frozen evidence, including then-current language statements. No account data, upload URLs or raw export. |
+| [GitHub history](releases/github.json) and [Store history](releases/store-1.5.0.json) | Original public GitHub notes for 1.0.0–1.7.1 and the four historic Store texts from the 1.5.0 export. Frozen evidence, including then-current language statements. No account data, upload URLs or raw export. |
 
 Use the same localized copy across channels. Keep Windows shortcuts, byte values, filenames, product names and hashes intact. Consult the [glossary](../localization/glossary.md) and [locale notes](../localization/locale-notes.md). Preserve earlier entries when adding a version. The short localized summaries concentrate on user-visible changes. The GitHub archive retains the exact original wording, installation instructions and checksums where present. Keep the unnumbered `unreleased` draft separate from existing versions.
 
 ## Windows desktop · Microsoft Store
 
-Start with the exact `listing` attribute or the registry tag when absent. Compare codes case-insensitively and preserve the spelling in a fresh Partner Center export. The [MSIX language table](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements#supported-languages) covers 50 mapped codes. The archived 1.5.0 export contained en-US, fr-FR, nl-NL and de-DE. The other 46 still need confirmation in this product's dashboard. Retain all 53 for the app, portable download, guides and site.
+Use the [Store mapping](../localization/publication.tsv) and match the 52 language codes in Partner Center case-insensitively. Retain all 53 locales for the app, portable download, guides and notices.
 
 * `my` has no listed code. Do not assign a neighbouring language.
-* `pa-Guru` has a possible `pa-IN` mapping. Confirm script, region and account availability before using it. Keep `pa-Arab` separate.
-* `tl` is Tagalog. The supported Filipino code `fil-PH` needs editorial and platform approval before reuse.
+* Gurmukhi Punjabi maps to pa-IN. Keep pa-Arab separate.
+* Tagalog maps to fil-PH with [Filipino wording](platforms/fil-PH.json).
 
-Both review cases and the unlisted code stay out of Store language declarations and listing imports. The [package builder](Build.ps1) keeps every translation in the editor and Explorer, and tests all 53 package descriptions locally. Store builds limit the manifest and PRI descriptions to documented codes. The app’s [language fallback](../docs/localization.md) remains independent of storefront selection. The Store controls which available listing a customer sees. Never create an English duplicate under an unsupported tag.
+Only Burmese stays out of Store language declarations and listing imports. The [package builder](Build.ps1) keeps every translation in the editor and Explorer, and tests all 53 package descriptions locally. Store builds limit the manifest and PRI descriptions to documented codes. The app’s [language fallback](../docs/localization.md) remains independent of storefront selection. The Store controls which available listing a customer sees. Never create an English duplicate under an unsupported tag.
 
 ### Fields and limits
 

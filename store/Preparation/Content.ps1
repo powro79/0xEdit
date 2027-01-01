@@ -48,6 +48,9 @@ function New-StoreFields($Tag,$Copy) {
         ReleaseNotes=$Copy.releases.$Version
     }
     $n = 0
+    if ($Tag -eq 'tl') {
+        $fields.ShortDescription = (Read-Record "$store/platforms/fil-PH.json").shortDescription
+    }
     foreach ($feature in $Copy.features) { $n++; $fields["Feature$n"] = $feature }
     $n = 0
     foreach ($term in $Copy.keywords) { $n++; $fields["SearchTerm$n"] = $term }

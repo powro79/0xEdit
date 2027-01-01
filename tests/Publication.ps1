@@ -36,7 +36,7 @@ $out=& $prepare -Mode Export
 $report=Read-Record "$out\review.json"
 Assert-Review ($report.records.Count -eq 53 -and !(Test-Path "$out\INCOMPLETE")) 'Incomplete export'
 Assert-Review (!(Test-Path "$out\PartnerCenter")) 'Import without a template'
-Assert-Review (@(Get-ChildItem "$out\Store\*.json").Count -eq 50) 'Store eligibility'
+Assert-Review (@(Get-ChildItem "$out\Store\*.json").Count -eq 52) 'Store eligibility'
 Assert-Review (@(Get-ChildItem "$out\GitHub\locales\*.json").Count -eq 53) 'GitHub count'
 Assert-Review (@(Get-ChildItem "$out\Website\media\desktop" -Recurse -Filter *.png).Count -eq 307) 'Shared images'
 $release=Read-Record "$out\GitHub\release.json"
@@ -51,14 +51,12 @@ foreach ($item in $registry.locales.locale) {
     Assert-Review ($summary.summary -and $summary.summary -ceq $copy.releases.$version -and $release.body.Contains($summary.summary)) "$tag release"
     Assert-Review ($web.releaseNotes -ceq $summary.summary -and $web.subtitle -and $web.guideTitle) "$tag website"
     Assert-Review ($web.privacyDraft.paragraphs.Count -eq 8 -and ($web.privacyDraft.paragraphs -join ' ') -notmatch '\{.*?\}') "$tag privacy"
-    if (!$product.privacy.anchors.$tag) {
-        Assert-Review ($web.privacyLabel.EndsWith('(English)') -and $web.privacyUrl.EndsWith('#en')) "$tag fallback"
-    }
+    Assert-Review ($web.privacyLanguage -ceq $tag -and $web.privacyUrl.EndsWith("#$tag")) "$tag privacy anchor"
     Assert-Review (($item.dir -eq 'rtl') -eq ($web.direction -eq 'rtl')) "$tag direction"
     foreach ($asset in ($web.gallery + $web.artwork)) {
         Assert-Review ((Get-FileHash -LiteralPath "$out\Website\$($asset.path)").Hash -eq $asset.sha256) "$tag asset"
     }
-    if ($tag -in 'tl','pa-Guru','my') {
+    if ($tag -eq 'my') {
         Assert-Review ($rec.held -and !$rec.store -and !$rec.code) "$tag held"
         continue
     }
@@ -66,6 +64,7 @@ foreach ($item in $registry.locales.locale) {
     $listing=Read-Record "$out\Store\$code.json"
     Assert-Review ($listing.Title -ceq '0xEdit' -and $listing.Description -ceq $copy.description -and
         $listing.ReleaseNotes -ceq $copy.releases.$version) "$tag copy"
+    if ($tag -eq 'tl') { Assert-Review ($listing.ShortDescription -ceq (Read-Record "$store/platforms/fil-PH.json").shortDescription) "Filipino override" }
     for ($i=1;$i -le $copy.keywords.Count;$i++) {
         Assert-Review ($listing."SearchTerm$i" -ceq $copy.keywords[$i-1]) "$tag SearchTerm$i"
     }

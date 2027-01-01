@@ -46,6 +46,7 @@
     "1.5.0": "Com Ctrl+Shift+F, confira o padrão e preencha a seleção sem alterar seu tamanho. Desfaça o preenchimento em uma só etapa. Melhorias no histórico e na comparação de preenchimentos.",
     "1.6.0": "Arraste as guias para mudar a ordem. Use a roda do mouse ou as setas sem trocar de arquivo. Veja os caminhos na lista. Cada guia mantém a posição de rolagem horizontal.",
     "1.7.0": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma.",
+    "1.7.1": "Melhoramos a seleção de idioma e padronizamos os nomes das opções dos menus.",
     "unreleased": ""
   },
   "privacy": {

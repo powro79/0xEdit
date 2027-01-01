@@ -240,7 +240,7 @@ namespace ZeroXEdit
 
         internal void ChangeLanguage(UiLocale language)
         {
-            try { Preferences.SaveLanguage(language); }
+            try { Ui.Save(language, Preferences.SaveLanguage); }
             catch (Exception ex) { Error(Ui.Text["Language.Menu"], ex); return; }
 
             Ui.Start(language == null ? null : language.Tag);

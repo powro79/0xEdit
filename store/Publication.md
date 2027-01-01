@@ -1,5 +1,7 @@
 # Preparing and checking publication drafts
 
+Generate the [standalone policy](policy.py) with `python store/policy.py` from the project root. Compare the HTML and icon under `bin/Publication/policy` with the 0xedit directory of the shared privacy repository. Verify all 53 language links, the effective date, and any changes to local storage or third-party services. The product domain redirects to GitHub. Keep promotional previews offline.
+
 Use this repository's [product data](product.json), [localized records](Languages.md), [field rules](Listing.md) and [reviewed translations](../docs/translation-maintenance.md). A preview uses the local files, including any uncommitted changes. Check the working tree and record the reviewed revision before any authorized release.
 
 ## Validate and preview locally
@@ -8,7 +10,7 @@ From the repository root in PowerShell, run the following commands. The first is
 
 ~~~powershell
 .\build.ps1 -ValidateLocalization
-$preview = .\store\Prepare.ps1 -Platform All -Version 1.7.0
+$preview = .\store\Prepare.ps1 -Platform All -Version 1.7.1
 .\store\Prepare.ps1 -Platform Store -Locale 'fr,de,en-US'
 .\store\Prepare.ps1 -Platform GitHub -Version 1.6.0 -Locale ar,pa-Arab
 Get-Help .\store\Prepare.ps1 -Full
@@ -30,7 +32,7 @@ Keep the export directory together for offline review. Only the files for the in
 
 | Destination | Files and decisions |
 | --- | --- |
-| Microsoft Store | `Store` contains a text sheet and JSON per mapped code, with the six referenced pictures and captions. Use the sheets for manual entry. `my`, `pa-Guru` and `tl` remain on hold. They have full application and site content. |
+| Microsoft Store | `Store` contains a text sheet and JSON per mapped code, with the six referenced pictures and captions. Use the sheets for manual entry. Only Burmese is omitted from the Store. |
 | GitHub Releases | `GitHub` contains a single English-led `release.md`, draft metadata, `localized-notes.md` and individual summaries. Archived tags retain the original English release body, including historical asset information. A new draft includes the selected translations. A null `tag_name` is an unfinished draft. Never post that JSON as a numbered release. |
 | Website | `Website` contains the language index with aliases, JSON, guides, captions, media, licensing and marked privacy drafts. The index has no fallback if the selection excludes US English. Use the [language resolution rules](../docs/localization.md#language-resolution). The site points to GitHub. No independent web publishing service is configured. |
 

@@ -97,8 +97,8 @@ try {
     Set-FixtureText $ad ([regex]::Replace($original,$releasePattern,'$1!'))
     $notes=@(Test-Queue 2)
     Assert-ReviewTest ($notes.Count -eq 53 -and @($notes | Where-Object Key -ne "listing.releases.$current").Count -eq 0 -and
-                   @($notes | Where-Object Affected -eq 'Store+Website+GitHub').Count -eq 50 -and
-                   (($notes | Where-Object Affected -eq 'Website+GitHub').Locale -join ',') -ceq 'my,pa-Guru,tl') 'Release targets'
+                   @($notes | Where-Object Affected -eq 'Store+Website+GitHub').Count -eq 52 -and
+                   (($notes | Where-Object Affected -eq 'Website+GitHub').Locale -join ',') -ceq 'my') 'Release targets'
     Write-Host 'PASS  Release notes affect all locales and only eligible Store codes'
     if ($current -ne 'unreleased' -and !($original | ConvertFrom-Json).releases.unreleased) {
         Set-FixtureText $ad ($original.Replace('"unreleased": ""','"unreleased": "New draft"'))

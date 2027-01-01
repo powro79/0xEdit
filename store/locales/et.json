@@ -45,6 +45,7 @@
     "1.5.0": "Täida valik klahvidega Ctrl+Shift+F ja võta täitmine korraga tagasi. Täiustatud ajalugu ja täitebaitide võrdlus.",
     "1.6.0": "Lohista vahekaardid sobivasse järjekorda. Keri ratta või nooltega faili vahetamata. Loend näitab failiteid. Iga vahekaart jätab meelde horisontaalse kerimisasendi.",
     "1.7.0": "Vali 53 keele- ja piirkonnavaliku seast või kasuta Windowsi keelt. Juhend on igas keeles.",
+    "1.7.1": "Täiustasime keelevalikut ja ühtlustasime menüükäskude nimetusi.",
     "unreleased": ""
   },
   "privacy": {

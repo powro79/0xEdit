@@ -46,6 +46,7 @@
     "1.5.0": "Com Ctrl+Shift+F, pré-visualize o padrão e preencha a seleção sem alterar o tamanho. Anule o preenchimento num só passo. Melhorias no histórico e na comparação de preenchimentos.",
     "1.6.0": "Arraste os separadores para mudar a ordem. Use a roda do rato ou as setas sem trocar de ficheiro. Veja os caminhos na lista. Cada separador mantém a posição de deslocamento horizontal.",
     "1.7.0": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma.",
+    "1.7.1": "Melhorámos a seleção do idioma e uniformizámos os nomes das opções dos menus.",
     "unreleased": ""
   },
   "privacy": {

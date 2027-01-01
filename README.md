@@ -1,6 +1,8 @@
 # 0xEdit
 
-0xEdit is a hex editor for Windows. Edit bytes in hex or ASCII, inspect their numeric values, and compare two versions of a binary file.
+0xEdit is a hex editor for Windows. Edit bytes in hex or ASCII, inspect their numeric values, and compare two versions of a binary file. Version 1.7.1 includes the interface and offline guide in 53 locales across 47 languages.
+
+[Download 0xEdit 1.7.1](https://github.com/powro79/0xEdit/releases/tag/v1.7.1) · [Microsoft Store](https://apps.microsoft.com/detail/9N6KD8P8LC35) · [Privacy policy](https://powro79.github.io/privacy-policies/0xedit/) · [Release checks](docs/release-checks.md)
 
 ![0xEdit showing a PNG file in the hex editor and data inspector](store/media/desktop/en-US/header.png)
 
@@ -108,7 +110,7 @@ For ongoing work, follow the [incremental translation workflow](docs/translation
 
 You can also find these links in **Help → About 0xEdit**.
 
-- Website — [https://www.0xedit.com](https://www.0xedit.com)
+- The 0xedit.com domain redirects to this GitHub repository. The public privacy notice is hosted separately on GitHub Pages.
 - Email — [info@0xedit.com](mailto:info@0xedit.com)
 
 ## License

@@ -527,7 +527,7 @@
     <value>Otsitav väärtus</value>
   </data>
   <data name="Search.With" xml:space="preserve">
-    <value>Asendusväärtus</value>
+    <value>Asenda järgmisega</value>
   </data>
   <data name="Settings.Busy" xml:space="preserve">
     <value>Sätete fail on kasutusel.</value>

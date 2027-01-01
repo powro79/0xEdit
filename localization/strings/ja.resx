@@ -518,7 +518,7 @@
     <value>検索値</value>
   </data>
   <data name="Search.With" xml:space="preserve">
-    <value>置換後の値</value>
+    <value>置換後</value>
   </data>
   <data name="Settings.Busy" xml:space="preserve">
     <value>設定ファイルは使用中です。</value>

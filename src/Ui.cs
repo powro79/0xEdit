@@ -42,6 +42,12 @@ namespace EditorIntegration
             Text = new LocalizedText(Language);
         }
 
+        internal static void Save(UiLocale selection, Action<UiLocale> save)
+        {
+            save(selection);
+            Preference = selection;
+        }
+
         internal static string Access(string title, char key, char marker)
         {
             // Preserve the accelerator, even if the script has no Latin letters.

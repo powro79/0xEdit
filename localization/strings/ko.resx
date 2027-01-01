@@ -179,7 +179,7 @@
     <value>탐색기 명령 추가 또는 업데이트</value>
   </data>
   <data name="Explorer.EditWith" xml:space="preserve">
-    <value>{0} 앱으로 편집</value>
+    <value>{0}에서 편집</value>
   </data>
   <data name="Explorer.Remove" xml:space="preserve">
     <value>탐색기 명령 제거</value>

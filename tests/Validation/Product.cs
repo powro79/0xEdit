@@ -91,8 +91,8 @@ namespace ZeroXEdit.Validation
             Url(policy, "microsoft", "https://privacy.microsoft.com/privacystatement");
             Expect(policy, "anchorFallback", "en");
             var anchors = Field(policy, "anchors");
-            Fields(anchors, "en-US en-GB fr de nl");
-            foreach (var a in anchors.Elements()) Expect(anchors, Key(a), Key(a).Split('-')[0]);
+            SameSet("Privacy anchors", anchors.Elements().Select(Key), Rules.Keys);
+            foreach (var a in anchors.Elements()) Expect(anchors, Key(a), Key(a));
             Expect(Field(policy, "productTokens"), "support", "support");
             var menu = Field(policy, "menuTokens");
             SameSet("menu tokens", menu.Elements().Select(Key), menuKeys.Keys);

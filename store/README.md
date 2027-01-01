@@ -12,9 +12,9 @@ Use 64-bit PowerShell from the repository root. Start with the [desktop build pr
 
 This runs the core tests and compiles the Explorer handler. An isolated test host creates real Shell selections and checks the title, icon and arguments received by a stand-in editor. The SDK builds and validates the unsigned MSIX in `bin\Store\LocalTest`. This command leaves the installed apps, registry and certificate store alone.
 
-## Check migration from 1.6.0 to 1.7.0
+## Check migration from 1.7.0 to 1.7.1
 
-Keep the original 1.6.0 x64 submission package. Build the [1.7.0 submission package](#build-for-partner-center) locally and run the [upgrade test](../tests/Upgrade.ps1) before another compilation replaces the matching portable executable.
+Keep the original 1.7.0 x64 submission package. Build the [1.7.1 submission package](#build-for-partner-center) locally and run the [upgrade test](../tests/Upgrade.ps1) before another compilation replaces the matching portable executable.
 
 ```powershell
 powershell.exe -NoProfile -File .\tests\Upgrade.ps1

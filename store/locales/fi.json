@@ -45,6 +45,7 @@
     "1.5.0": "Täytä valinta painamalla Ctrl+Shift+F ja kumoa kerralla. Historiaa ja täytetavujen vertailua on parannettu.",
     "1.6.0": "Järjestä välilehdet vetämällä. Vieritä hiiren rullalla tai nuolilla vaihtamatta tiedostoa. Luettelo näyttää polut. Vaakavieritys säilyy välilehdittäin.",
     "1.7.0": "Valitse 53 kieli- ja aluevaihtoehdosta tai käytä Windowsin kieltä. Ohje on saatavilla kaikilla kielillä.",
+    "1.7.1": "Kielen valintaa on parannettu ja valikkojen tekstejä yhtenäistetty.",
     "unreleased": ""
   },
   "privacy": {
