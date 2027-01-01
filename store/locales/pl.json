@@ -44,7 +44,8 @@
     "1.4.0": "Numer wersji w informacjach. Po przeniesieniu wersji przenośnej zachowasz motyw i listę ostatnich plików.",
     "1.5.0": "Wypełnij zaznaczenie skrótem Ctrl+Shift+F i cofnij jednym krokiem. Poprawiono historię i porównanie wypełnień.",
     "1.6.0": "Przeciągaj karty, by je uporządkować. Przewijaj kółkiem lub strzałkami bez zmiany pliku. Lista pokazuje ścieżki, a karty pamiętają pozycję przewijania w poziomie.",
-    "unreleased": "Wybierz jedną z 53 opcji języka i regionu lub użyj języka Windows. Dołączono przetłumaczone instrukcje."
+    "1.7.0": "Wybierz jedną z 53 opcji języka i regionu lub użyj języka Windows. Dołączono przetłumaczone instrukcje.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Obie wersje działają bez konta, reklam i wbudowanej analityki. Edytor nie wysyła wydawcy dokumentów, ustawień ani ostatnich ścieżek.",

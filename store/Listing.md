@@ -1,6 +1,6 @@
 # 0xEdit publication sources
 
-**Multilingual draft · review required.** These texts and screenshots describe the working tree. The last archived GitHub release is 1.6.0. No version number or publication date has been assigned to the language update. A language listed here does not imply a live storefront or an approved legal translation.
+**0xEdit 1.7.0 · local release candidate.** These texts and screenshots describe the working tree. The last archived GitHub release is 1.6.0. No publication date has been assigned to 1.7.0. A language listed here does not imply a live storefront or an approved legal translation.
 
 [All 53 records and galleries](Languages.md) · [English](locales/en-US.json) · [Français](locales/fr.json) · [Product data](product.json) · [Package guide](README.md)
 

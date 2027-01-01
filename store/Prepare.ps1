@@ -7,7 +7,7 @@ the selected content and differences. The default preview uses local sources.
 Export also writes manual Store sheets, site records and GitHub Markdown for
 the requested platforms. Output is for review only. No command publishes.
 .PARAMETER Version
-An exact release key, without v. Defaults to unreleased. Tagged versions retain
+An exact release key, without v. Defaults to product.json's release. Tagged versions retain
 their archived GitHub body. Other channels use current copy and versioned notes.
 .PARAMETER Locale
 All, or canonical application tags, as an array or a comma-separated string.
@@ -46,7 +46,7 @@ https://docs.github.com/en/rest/releases/releases
 [CmdletBinding()]
 param(
     [ValidateSet('All','Store','GitHub','Website')][string]$Platform = 'All',
-    [string]$Version = 'unreleased',
+    [string]$Version,
     [string[]]$Locale = @('All'),
     [ValidateSet('Preview','Export')][string]$Mode = 'Preview',
     [string]$StoreCsv,
@@ -68,6 +68,8 @@ $store = $PSScriptRoot
 $wantStore = $Platform -in 'All','Store'
 $wantGitHub = $Platform -in 'All','GitHub'
 $wantWebsite = $Platform -in 'All','Website'
+$product = Read-Record "$store\product.json"
+if (!$PSBoundParameters.ContainsKey('Version')) { $Version = $product.release }
 if ($Version -cnotmatch '\A(?:unreleased|[0-9]+\.[0-9]+\.[0-9]+)\z') { throw 'Use an exact release key or unreleased.' }
 if (($StoreCsv -and $StoreSubmission) -or ($ReadStore -and ($StoreCsv -or $StoreSubmission))) {
     throw 'Select only one Store comparison source.'
@@ -78,9 +80,8 @@ if (($ReadGitHub -or $GitHubRelease) -and !$wantGitHub) { throw 'Select GitHub o
 if ($ConfirmStoreCode.Count -and !$StoreCsv) { throw 'New Store columns require a Partner Center CSV.' }
 if ($Previous -and !$wantWebsite) { throw 'Previous compares website data. Select Website or All.' }
 
-$product = Read-Record "$store\product.json"
 $english = Read-Record "$store\locales\$($product.fallback).json"
-if (!$english.releases.PSObject.Properties[$Version]) { throw "No release notes for $Version." }
+if ([string]::IsNullOrWhiteSpace($english.releases.$Version)) { throw "No release notes for $Version." }
 $registry = [xml][IO.File]::ReadAllText("$root\localization\locales.xml")
 $locales = @($registry.locales.locale)
 $requested = @($Locale -split ',' | ForEach-Object { $_.Trim() })
@@ -172,7 +173,7 @@ if ($wantStore -and $eligible.Count) {
     }
     else { $notes.Add('Manual Store files only. A matching Partner Center export is needed for an import CSV.') }
 }
-if ($Version -eq 'unreleased') { $notes.Add('No tag or publication date has been assigned to this language update.') }
+if ($Version -eq 'unreleased') { $notes.Add('No tag or publication date has been assigned to this draft.') }
 else { $notes.Add('Version selects release notes. The listing, website and screenshots describe the working tree.') }
 $notes.Add('Draft only. Native review and legal approval of privacy drafts are pending.')
 $stamp = [DateTime]::UtcNow

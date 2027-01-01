@@ -45,7 +45,8 @@
     "1.4.0": "Xem phiên bản trong phần giới thiệu. Khi bạn di chuyển bản chạy không cần cài đặt, chủ đề và danh sách tệp gần đây vẫn được giữ nguyên.",
     "1.5.0": "Nhấn Ctrl+Shift+F để xem trước mẫu và điền vào vùng chọn. Bạn có thể hoàn tác trong một bước. Cải thiện lịch sử và so sánh các đoạn lặp.",
     "1.6.0": "Kéo để sắp xếp thẻ. Dùng con lăn hoặc mũi tên để cuộn mà không đổi tệp. Danh sách hiển thị đường dẫn. Mỗi thẻ ghi nhớ vị trí cuộn ngang.",
-    "unreleased": "Chọn một trong 53 tùy chọn ngôn ngữ và khu vực hoặc dùng ngôn ngữ Windows. Có hướng dẫn cho từng ngôn ngữ."
+    "1.7.0": "Chọn một trong 53 tùy chọn ngôn ngữ và khu vực hoặc dùng ngôn ngữ Windows. Có hướng dẫn cho từng ngôn ngữ.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Cả hai phiên bản đều không cần tài khoản, không có quảng cáo hay công cụ phân tích sử dụng. Tài liệu, cài đặt và đường dẫn gần đây không được gửi cho nhà phát hành.",

@@ -46,7 +46,8 @@
     "1.4.0": "Die Versionsnummer steht im Infodialog. Das Farbschema und die Liste der zuletzt verwendeten Dateien bleiben beim Verschieben der portablen Anwendung erhalten.",
     "1.5.0": "Mit Ctrl+Shift+F können Sie ein Muster prüfen und die Auswahl ohne Längenänderung füllen. Ein Schritt macht alles rückgängig. Identisches Überschreiben erhält den Verlauf. Wiederholte Füllbytes werden genauer verglichen.",
     "1.6.0": "Ordnen Sie Tabs durch Ziehen neu an. Am Rand scrollt die Tableiste weiter. Esc bricht ab. Mit Mausrad oder Pfeilen scrollen Sie ohne Dateiwechsel. Beim Zeigen auf einen Listeneintrag erscheint der Pfad. Jeder Tab merkt sich die horizontale Scrollposition.",
-    "unreleased": "Wählen Sie unter 53 Sprach- und Regionsoptionen oder übernehmen Sie die Windows-Sprache. Für jede Sprache gibt es eine Anleitung."
+    "1.7.0": "Wählen Sie unter 53 Sprach- und Regionsoptionen oder übernehmen Sie die Windows-Sprache. Für jede Sprache gibt es eine Anleitung.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Microsoft Store und portable Windows-Version — Sie können 0xEdit ohne Konto nutzen. Der Editor enthält weder Werbung noch integrierte Analysewerkzeuge und übermittelt keine Dokumente, Einstellungen oder zuletzt verwendeten Dateipfade an den Herausgeber.",

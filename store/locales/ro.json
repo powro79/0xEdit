@@ -44,7 +44,8 @@
     "1.4.0": "Versiunea apare în informațiile despre program. Tema și lista de fișiere recente se păstrează când mutați executabilul portabil.",
     "1.5.0": "Cu Ctrl+Shift+F puteți previzualiza modelul și umple selecția. Puteți anula operația într-un singur pas. Am îmbunătățit istoricul și compararea octeților de umplere.",
     "1.6.0": "Trageți filele pentru a le reordona. Derulați cu rotița sau săgețile fără să schimbați fișierul. Lista arată căile, iar filele păstrează poziția de derulare orizontală.",
-    "unreleased": "Alegeți dintre 53 de opțiuni de limbă și regiune sau folosiți limba Windows. Ghidul este tradus."
+    "1.7.0": "Alegeți dintre 53 de opțiuni de limbă și regiune sau folosiți limba Windows. Ghidul este tradus.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Ambele ediții funcționează fără cont, reclame sau analiză integrată a utilizării. Documentele, preferințele și căile recente nu sunt trimise dezvoltatorului.",

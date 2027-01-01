@@ -9,6 +9,7 @@ namespace ZeroXEdit.Validation
     internal static partial class Validation
     {
         private static int listings;
+        private static bool draftEmpty;
         private static readonly Dictionary<string, string> originals = new Dictionary<string, string>();
         private static readonly Regex Token = new Regex(@"\{[a-z]+\}");
 
@@ -68,7 +69,14 @@ namespace ZeroXEdit.Validation
             Check(Value(captions, "digest").Contains("SHA-256"), file, "Missing digest algorithm.");
             var releases = Field(obj, "releases");
             SameSet(file + "/releases", releases.Elements().Select(Key), versions);
-            foreach (var e in releases.Elements()) Copy(tag, "releases." + Key(e), StringItem(e), 1500);
+            // After numbering a release the next draft is dormant in every locale.
+            if (tag == English) draftEmpty = current != "unreleased" && Value(releases, "unreleased") == "";
+            foreach (var e in releases.Elements())
+            {
+                if (Key(e) == "unreleased" && draftEmpty)
+                    Check(StringItem(e) == "", file, "Draft notes without an English reference.");
+                else Copy(tag, "releases." + Key(e), StringItem(e), 1500);
+            }
             Check(Value(releases, "1.0.0").Contains("SHA-256") && Value(releases, "1.3.0").Contains("??")
                   && Value(releases, "1.5.0").Contains("Ctrl+Shift+F"), file, "Missing protected release tokens.");
 

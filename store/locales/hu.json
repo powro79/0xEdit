@@ -44,7 +44,8 @@
     "1.4.0": "Verziószám a névjegyben. A hordozható kiadás áthelyezésekor a téma és a legutóbbi fájlok listája is megmarad.",
     "1.5.0": "Kitöltés a Ctrl+Shift+F billentyűkkel, visszavonás egy lépésben. Javult az előzmények kezelése és a kitöltések összevetése.",
     "1.6.0": "Húzza a lapokat a kívánt helyre. Görgővel vagy nyilakkal fájlváltás nélkül görgethet. A lista mutatja az elérési utakat. Minden lap megőrzi a vízszintes görgetési pozícióját.",
-    "unreleased": "53 nyelvi és területi beállítás vagy a Windows nyelve választható. Mindegyikhez jár útmutató."
+    "1.7.0": "53 nyelvi és területi beállítás vagy a Windows nyelve választható. Mindegyikhez jár útmutató.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Egyik kiadás sem kér fiókot, és nincs reklám vagy beépített használatelemzés. A kiadó nem kap dokumentumokat, beállításokat vagy fájlútvonalakat.",

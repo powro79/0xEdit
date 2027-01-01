@@ -45,7 +45,8 @@
     "1.4.0": "A versão aparece em Acerca de 0xEdit. Ao mover o executável portátil, mantém o tema e a lista de ficheiros recentes.",
     "1.5.0": "Com Ctrl+Shift+F, pré-visualize o padrão e preencha a seleção sem alterar o tamanho. Anule o preenchimento num só passo. Melhorias no histórico e na comparação de preenchimentos.",
     "1.6.0": "Arraste os separadores para mudar a ordem. Use a roda do rato ou as setas sem trocar de ficheiro. Veja os caminhos na lista. Cada separador mantém a posição de deslocamento horizontal.",
-    "unreleased": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma."
+    "1.7.0": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "As edições portátil e da Microsoft Store dispensam conta e não incluem anúncios nem ferramentas de análise de uso. O 0xEdit não envia documentos, preferências ou caminhos recentes ao programador.",

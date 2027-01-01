@@ -44,7 +44,8 @@
     "1.4.0": "Hakkında bölümünde sürüm numarası görünür. Taşınabilir sürümü başka bir konuma taşıdığınızda tema ve son dosyalar listesi korunur.",
     "1.5.0": "Ctrl+Shift+F ile deseni önizleyip seçimi doldurun. Dolguyu tek adımda geri alabilirsiniz. Geçmiş ve dolgu karşılaştırması iyileştirildi.",
     "1.6.0": "Sekmeleri sürükleyerek sıralayın. Dosya değiştirmeden tekerlek veya oklarla kaydırın. Listede yollar görünür. Her sekme yatay kaydırma konumunu hatırlar.",
-    "unreleased": "53 dil ve bölge seçeneğinden birini veya Windows dilini kullanın. Her dil için kılavuz vardır."
+    "1.7.0": "53 dil ve bölge seçeneğinden birini veya Windows dilini kullanın. Her dil için kılavuz vardır.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Her iki sürüm de hesap, reklam ve kullanım analizi olmadan çalışır. Belgeler, tercihler ve son dosya yolları yayımcıya gönderilmez.",

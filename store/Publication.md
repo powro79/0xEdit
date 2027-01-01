@@ -8,7 +8,7 @@ From the repository root in PowerShell, run the following commands. The first is
 
 ~~~powershell
 .\build.ps1 -ValidateLocalization
-$preview = .\store\Prepare.ps1 -Platform All -Version unreleased
+$preview = .\store\Prepare.ps1 -Platform All -Version 1.7.0
 .\store\Prepare.ps1 -Platform Store -Locale 'fr,de,en-US'
 .\store\Prepare.ps1 -Platform GitHub -Version 1.6.0 -Locale ar,pa-Arab
 Get-Help .\store\Prepare.ps1 -Full
@@ -16,7 +16,7 @@ Get-Help .\store\Prepare.ps1 -Full
 
 Open `index.html` in the returned directory under `bin\Publication`. Switch between locales, platforms and differences. The preview loads local images from this checkout. See `review.json` for machine-readable fields, warnings and comparison sources. Each run creates a fresh directory. Discard interrupted runs marked `INCOMPLETE`. Files from earlier runs remain snapshots.
 
-Select `All`, `Store`, `GitHub` or `Website`. Use canonical application tags, including `fr` rather than its Store mapping `fr-FR`. Omitting `Locale` selects all 53. Select a release key exactly as stored in the localized JSON, without a leading `v`. `unreleased` is a draft with no tag or publication date. A historical version changes the selected notes. Website and Store descriptions and pictures remain those of the current checkout.
+Select `All`, `Store`, `GitHub` or `Website`. Use canonical application tags such as `fr` for the Store mapping `fr-FR`. Omitting `Locale` selects all 53. Omitting `Version` selects the release in [product.json](product.json). Specify a version without a leading `v`. A historical version changes the selected notes. Website and Store descriptions and pictures remain those of the current checkout.
 
 ## Export and inspect the differences
 
@@ -63,7 +63,7 @@ For Microsoft, supply a short-lived access token through the process environment
 
 ## Version and publication procedure
 
-1. Edit the working summary under `unreleased` in every affected record. Once a version is approved, add that exact version to every locale, set the current `release` in `product.json`, retain the pending key for the next cycle and align the executable and package versions. The validator checks the archive and current version. Preserve all earlier entries and frozen evidence.
+1. Draft new summaries under `unreleased` in every locale. Once a version is approved for preparation, move each summary to that exact version and keep `unreleased` as an empty string in all locales until the next draft. An empty draft cannot be exported. A new English draft requires all 52 translations. Set `release` in `product.json` and align the executable and both manifests. Record the numbered notes and retirement of the previous draft in the [review queue](../docs/translation-maintenance.md). Preserve earlier entries and frozen evidence.
 2. Run the [incremental review](../docs/translation-maintenance.md), independent linguistic review, technical and desktop suites. Review claims, native wording, privacy and capability disclosures with the responsible people. Compare fresh platform data with the exact source revision and exported files. Resolve each difference deliberately in source or leave it on hold. Regenerate and compare again after any changes.
 3. Obtain explicit authorization for the target, version and operations. Keep publishing separate from validation and export. No script here creates or edits an online listing. Commit, push, Store import, release creation and publication are distinct actions.
 4. Only with authorization, use the [Store package procedure](README.md#build-for-partner-center) for the approved submission package. Review **Import folder** or enter the fields manually. Import itself changes the submission. Check logos, pricing, availability, markets, declarations, language coverage and certification notes before sending. Wait for the actual outcome. Submission or certification alone is insufficient evidence of publication.

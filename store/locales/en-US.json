@@ -46,7 +46,8 @@
     "1.4.0": "About shows the version. Moving the portable editor preserves your theme and list of recent files.",
     "1.5.0": "Preview a pattern with Ctrl+Shift+F and fill without resizing. Undo the fill in one step. Identical writes preserve history and comparisons handle repeated padding more accurately.",
     "1.6.0": "Drag tabs to reorder them. Pause at either edge to scroll or press Esc to cancel. Scroll the row with the wheel or arrows without switching files. The list shows full paths on hover. Each tab remembers its horizontal scroll position.",
-    "unreleased": "Choose from 53 language and regional options or use the Windows display language. The editor includes a guide in each language."
+    "1.7.0": "Choose from 53 language and regional options or use the Windows display language. The editor includes a guide in each language.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Microsoft Store and portable Windows editions — Use 0xEdit without an account. There are no ads or built-in analytics. The editor does not send documents, preferences or recent file paths to the publisher.",

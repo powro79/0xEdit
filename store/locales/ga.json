@@ -44,7 +44,8 @@
     "1.4.0": "Uimhir an leagain san eolas faoin aip. Nuair a bhogann tú an leagan iniompartha, coinnítear an téama agus liosta na gcomhad le déanaí.",
     "1.5.0": "Líon le Ctrl+Shift+F agus cealaigh in aon chéim. Feabhsuithe ar an stair agus ar chomparáid líonta.",
     "1.6.0": "Tarraing cluaisíní chun iad a atheagrú. Scrollaigh leis an roth nó leis na saigheada gan aistriú go comhad eile. Taispeántar cosáin sa liosta. Coinníonn gach cluaisín a shuíomh scrollaithe chothrománaigh.",
-    "unreleased": "Roghnaigh as 53 rogha teanga agus réigiúin nó lean Windows. Tá treoir i ngach teanga."
+    "1.7.0": "Roghnaigh as 53 rogha teanga agus réigiúin nó lean Windows. Tá treoir i ngach teanga.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Oibríonn an dá eagrán gan chuntas, fógraí ná anailís úsáide. Ní sheoltar doiciméid, sainroghanna ná cosáin le déanaí chuig an bhfoilsitheoir.",

@@ -2,7 +2,7 @@
   "name": "0xEdit",
   "publisher": "Andre Powroznik",
   "status": "draft",
-  "release": "unreleased",
+  "release": "1.7.0",
   "registry": "../localization/locales.xml",
   "locales": "locales/{tag}.json",
   "fallback": "en-US",

@@ -44,7 +44,8 @@
     "1.4.0": "Broj verzije u podacima o programu. Kad premjestite prijenosno izdanje, zadržavaju se tema i popis nedavnih datoteka.",
     "1.5.0": "Ispunite odabir tipkama Ctrl+Shift+F i poništite jednim korakom. Poboljšana povijest i usporedba ispuna.",
     "1.6.0": "Povucite kartice za promjenu redoslijeda. Pomičite ih kotačićem ili strelicama bez promjene datoteke. Popis prikazuje putanje, a kartice pamte položaj vodoravnog klizača.",
-    "unreleased": "Odaberite jednu od 53 jezične i regionalne mogućnosti ili jezik sustava Windows. Vodič je preveden."
+    "1.7.0": "Odaberite jednu od 53 jezične i regionalne mogućnosti ili jezik sustava Windows. Vodič je preveden.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Oba izdanja rade bez računa, oglasa ili analize upotrebe. Dokumenti, postavke i nedavne putanje ne šalju se izdavaču.",

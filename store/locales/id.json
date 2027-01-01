@@ -44,7 +44,8 @@
     "1.4.0": "Nomor versi di informasi aplikasi. Tema dan daftar berkas terbaru tetap tersimpan saat Anda memindahkan edisi portabel.",
     "1.5.0": "Gunakan Ctrl+Shift+F untuk melihat pratinjau dan mengisi bagian terpilih. Urungkan pengisian dalam satu langkah. Riwayat dan perbandingan pola isian diperbaiki.",
     "1.6.0": "Seret tab untuk mengatur urutannya. Gulir dengan roda tetikus atau panah tanpa berpindah berkas. Daftar menampilkan jalur dan tiap tab mengingat posisi gulir horizontal.",
-    "unreleased": "Pilih dari 53 opsi bahasa dan wilayah atau gunakan bahasa Windows. Panduan tersedia dalam tiap bahasa."
+    "1.7.0": "Pilih dari 53 opsi bahasa dan wilayah atau gunakan bahasa Windows. Panduan tersedia dalam tiap bahasa.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Kedua edisi berjalan tanpa akun, iklan, atau analitik penggunaan. Dokumen, preferensi, dan jalur terbaru tidak dikirim ke penerbit.",

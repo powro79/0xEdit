@@ -46,6 +46,7 @@ namespace ZeroXEdit.Validation
                 foreach (var field in Field(copy, group).Elements())
                 {
                     string text = StringItem(field);
+                    if (group == "releases" && Key(field) == "unreleased" && text.Length == 0) continue;
                     if (group == "privacy")
                     {
                         foreach (var menu in menuKeys.OrderBy(m => m.Key, StringComparer.Ordinal))

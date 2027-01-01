@@ -46,7 +46,8 @@
     "1.4.0": "Het versienummer staat onder Over 0xEdit. Het thema en de lijst met recente bestanden blijven behouden als je de draagbare editor verplaatst.",
     "1.5.0": "Bekijk met Ctrl+Shift+F hoe een patroon de selectie vult zonder de lengte te veranderen. Maak dit in één keer ongedaan. Identieke bytes overschrijven wist de geschiedenis niet meer. De vergelijking verwerkt herhaalde opvulbytes beter.",
     "1.6.0": "Versleep tabbladen, houd ze aan de rand om te scrollen of annuleer met Esc. Blader met het muiswiel of de pijlen zonder van bestand te wisselen. Wijs een naam in de lijst aan voor het volledige pad. Elk tabblad onthoudt de horizontale schuifpositie.",
-    "unreleased": "Kies uit 53 taal- en regio-opties of gebruik de taal van Windows. De handleiding is in elke taal beschikbaar."
+    "1.7.0": "Kies uit 53 taal- en regio-opties of gebruik de taal van Windows. De handleiding is in elke taal beschikbaar.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Microsoft Store-versie en draagbare versie voor Windows — Je kunt 0xEdit zonder account gebruiken. De editor bevat geen advertenties of ingebouwde analysetools en stuurt geen documenten, voorkeuren of recente bestandspaden naar de uitgever.",

@@ -44,7 +44,8 @@
     "1.4.0": "Dastur haqidagi maʼlumotda versiya koʻrinadi. Koʻchma nashrni boshqa joyga koʻchirsangiz ham, rang mavzusi va oxirgi fayllar roʻyxati saqlanadi.",
     "1.5.0": "Ctrl+Shift+F bilan toʻldiring va bir qadamda bekor qiling. Tarix va takroriy baytlar taqqoslanishi yaxshilandi.",
     "1.6.0": "Varaqlarni sudrab tartiblang. Faylni almashtirmasdan gʻildirak yoki strelkalar bilan aylantiring. Roʻyxat yoʻllarni koʻrsatadi. Har bir varaq gorizontal aylantirish holatini eslab qoladi.",
-    "unreleased": "53 ta til va hudud variantidan birini yoki Windows tilini tanlang. Har bir tilda qoʻllanma bor."
+    "1.7.0": "53 ta til va hudud variantidan birini yoki Windows tilini tanlang. Har bir tilda qoʻllanma bor.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Har ikkala nashrda ham hisob qaydnomasi talab qilinmaydi. Reklama va foydalanish tahlili yoʻq. Hujjatlar, sozlamalar va oxirgi fayl yoʻllari noshirga yuborilmaydi.",

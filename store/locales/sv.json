@@ -44,7 +44,8 @@
     "1.4.0": "Versionsnummer under Om. Temat och listan över senaste filer finns kvar när du flyttar den portabla utgåvan.",
     "1.5.0": "Fyll med Ctrl+Shift+F och ångra i ett steg. Bättre historik och jämförelse av utfyllnad.",
     "1.6.0": "Dra flikar för att ändra ordningen. Rulla med hjul eller pilar utan att byta fil. Listan visar sökvägar. Varje flik minns hur långt du har rullat i sidled.",
-    "unreleased": "Välj bland 53 språk- och regionalternativ eller använd Windows-språket. Guider ingår på alla språk."
+    "1.7.0": "Välj bland 53 språk- och regionalternativ eller använd Windows-språket. Guider ingår på alla språk.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Den portabla utgåvan och Store-utgåvan saknar reklam och inbyggd användningsanalys. Inget konto krävs. Dokument, inställningar och senaste sökvägar skickas inte till utgivaren.",

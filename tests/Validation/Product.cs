@@ -13,6 +13,7 @@ namespace ZeroXEdit.Validation
         private const string Policy = "https://powro79.github.io/privacy-policies/0xedit/";
         private static readonly string[] Scenes = "header compare fill search digest dark".Split(' ');
         private static readonly HashSet<string> versions = new HashSet<string> { "unreleased" };
+        private static string current;
         private static readonly Dictionary<string, string> shares = new Dictionary<string, string>();
         private static readonly Dictionary<string, string> menuKeys = new Dictionary<string, string> {
             { "explorer", "Explorer.EditWith" }, { "recent", "Menu.File File.Recent" },
@@ -39,7 +40,7 @@ namespace ZeroXEdit.Validation
             Expect(p, "license", "../LICENSE");
             Expect(p, "fallback", English);
             Check(Read("LICENSE").Length > 0, "license", "Missing license text.");
-            string current = Value(p, "release");
+            current = Value(p, "release");
             Check(current == "unreleased" || Regex.IsMatch(current, @"^\d+\.\d+\.\d+$"), "release", "Invalid version.");
             versions.Add(current);
 
@@ -161,8 +162,20 @@ namespace ZeroXEdit.Validation
             }
             for (int i = 0; i <= 6; i++)
                 Check(tags.Contains("v1." + i + ".0"), "GitHub", "Missing historical release 1." + i + ".0");
-            string build = Regex.Match(Read("src/Program.cs"), "AssemblyInformationalVersion\\(\"([^\"]+)\"").Groups[1].Value;
+            string program = Read("src/Program.cs");
+            string build = Regex.Match(program, "AssemblyInformationalVersion\\(\"([^\"]+)\"").Groups[1].Value;
             Check(versions.Contains(build), "src/Program.cs", "No release record for build " + build);
+            Check(current == "unreleased" || current == build, "store/product.json", "Release and build differ.");
+            string fileVersion = build + ".0";
+            Check(program.Contains("AssemblyFileVersion(\"" + fileVersion + "\")"),
+                  "src/Program.cs", "File version must be " + fileVersion);
+            foreach (var manifest in new[] { "app.manifest", "store/AppxManifest.xml" })
+            {
+                bool desktop = manifest == "app.manifest";
+                var identity = Xml(manifest).Elements().Single(e => e.Name.LocalName == (desktop ? "assemblyIdentity" : "Identity"));
+                Check((string)identity.Attribute(desktop ? "version" : "Version") == fileVersion,
+                      manifest, "Manifest version must be " + fileVersion);
+            }
             var snapshot = ParseJson(Read("store/releases/store-1.5.0.json"));
             Fields(snapshot, "en-US fr-FR nl-NL de-DE");
             foreach (var row in snapshot.Elements())

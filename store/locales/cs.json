@@ -44,7 +44,8 @@
     "1.4.0": "Číslo verze v informacích o programu. Při přesunu přenosné verze se zachová motiv a seznam nedávných souborů.",
     "1.5.0": "Vyplňte výběr pomocí Ctrl+Shift+F a vraťte změnu jedním krokem. Vylepšená historie a porovnání výplní.",
     "1.6.0": "Přetažením uspořádejte karty. Kolečkem nebo šipkami posouvejte řádek bez přepnutí souboru. Seznam ukazuje cesty a karty si pamatují polohu vodorovného posuvníku.",
-    "unreleased": "Vyberte jednu z 53 jazykových a místních variant nebo jazyk Windows. Součástí je přeložená příručka."
+    "1.7.0": "Vyberte jednu z 53 jazykových a místních variant nebo jazyk Windows. Součástí je přeložená příručka.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Obě vydání fungují bez účtu, reklam a sledování využití. Dokumenty, předvolby ani nedávné cesty se vydavateli neposílají.",

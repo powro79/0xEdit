@@ -92,12 +92,20 @@ try {
     Write-Host 'PASS  Plural group, localized privacy dependencies and shared images'
     $ad='store\locales\en-US.json'
     $original=Get-FixtureText $ad
-    Set-FixtureText $ad ([regex]::Replace($original,'("unreleased"\s*:\s*"[^"]+)','$1!'))
+    $current=(Get-FixtureText 'store\product.json' | ConvertFrom-Json).release
+    $releasePattern='("' + [regex]::Escape($current) + '"\s*:\s*"[^"]+)'
+    Set-FixtureText $ad ([regex]::Replace($original,$releasePattern,'$1!'))
     $notes=@(Test-Queue 2)
-    Assert-ReviewTest ($notes.Count -eq 53 -and @($notes | Where-Object Key -ne listing.releases.unreleased).Count -eq 0 -and
+    Assert-ReviewTest ($notes.Count -eq 53 -and @($notes | Where-Object Key -ne "listing.releases.$current").Count -eq 0 -and
                    @($notes | Where-Object Affected -eq 'Store+Website+GitHub').Count -eq 50 -and
                    (($notes | Where-Object Affected -eq 'Website+GitHub').Locale -join ',') -ceq 'my,pa-Guru,tl') 'Release targets'
     Write-Host 'PASS  Release notes affect all locales and only eligible Store codes'
+    if ($current -ne 'unreleased' -and !($original | ConvertFrom-Json).releases.unreleased) {
+        Set-FixtureText $ad ($original.Replace('"unreleased": ""','"unreleased": "New draft"'))
+        $draft=@(Test-Queue 1)
+        Assert-ReviewTest ($draft.Count -eq 53 -and @($draft | Where-Object State -eq missing).Count -eq 52) 'Incomplete next draft'
+        Write-Host 'PASS  Starting the next draft requires a new review in every locale'
+    }
     Set-FixtureText $ad ([regex]::Replace($original,'("slogan"\s*:\s*"[^"]+)','$1!'))
     $copy=@(Test-Queue 2)
     Assert-ReviewTest ($copy.Count -eq 53 -and @($copy | Where-Object Affected -ne Website).Count -eq 0) 'Website impact'

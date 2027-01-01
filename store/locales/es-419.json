@@ -45,7 +45,8 @@
     "1.4.0": "El cuadro de información muestra la versión. El tema y la lista de archivos recientes se conservan al mover el ejecutable.",
     "1.5.0": "Con Ctrl+Shift+F puedes ver una vista previa del patrón y rellenar la selección sin cambiar su tamaño. Deshaz el relleno en un solo paso. Mejoras en el historial y la comparación de bytes de relleno.",
     "1.6.0": "Arrastra las pestañas para ordenarlas. Desplázate con la rueda o las flechas sin cambiar de archivo. Consulta las rutas en la lista. Cada pestaña recuerda su posición de desplazamiento horizontal.",
-    "unreleased": "Elige entre 53 opciones de idioma y región o usa el idioma de Windows. Incluye guías traducidas."
+    "1.7.0": "Elige entre 53 opciones de idioma y región o usa el idioma de Windows. Incluye guías traducidas.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Las ediciones portátil y de Microsoft Store funcionan sin cuenta, publicidad ni analítica integrada. 0xEdit no envía al desarrollador tus documentos, preferencias ni rutas recientes.",

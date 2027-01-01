@@ -44,7 +44,8 @@
     "1.4.0": "Številka različice v podatkih o programu. Ko premaknete prenosno izdajo, se ohranita tema in seznam nedavnih datotek.",
     "1.5.0": "Zapolnite izbor s Ctrl+Shift+F in razveljavite v enem koraku. Izboljšana zgodovina in primerjava polnil.",
     "1.6.0": "Povlecite zavihke v želeni vrstni red. Pomikajte se s kolescem ali puščicami brez menjave datoteke. Seznam kaže poti. Vsak zavihek si zapomni položaj vodoravnega drsnika.",
-    "unreleased": "Izberite med 53 jezikovnimi in območnimi možnostmi ali uporabite jezik sistema Windows. Vodnik je preveden."
+    "1.7.0": "Izberite med 53 jezikovnimi in območnimi možnostmi ali uporabite jezik sistema Windows. Vodnik je preveden.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Obe izdaji delujeta brez računa, oglasov in analitike uporabe. Dokumenti, nastavitve in nedavne poti se ne pošiljajo izdajatelju.",

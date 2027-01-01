@@ -44,7 +44,8 @@
     "1.4.0": "Versioon teabeaknas. Kaasaskantava versiooni teisaldamisel säilivad kujundus ja viimatiste failide loend.",
     "1.5.0": "Täida valik klahvidega Ctrl+Shift+F ja võta täitmine korraga tagasi. Täiustatud ajalugu ja täitebaitide võrdlus.",
     "1.6.0": "Lohista vahekaardid sobivasse järjekorda. Keri ratta või nooltega faili vahetamata. Loend näitab failiteid. Iga vahekaart jätab meelde horisontaalse kerimisasendi.",
-    "unreleased": "Vali 53 keele- ja piirkonnavaliku seast või kasuta Windowsi keelt. Juhend on igas keeles."
+    "1.7.0": "Vali 53 keele- ja piirkonnavaliku seast või kasuta Windowsi keelt. Juhend on igas keeles.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Kumbki väljaanne ei vaja kontot ega sisalda reklaame või kasutusanalüüsi. Dokumente, sätteid ja failiteid ei saadeta väljaandjale.",

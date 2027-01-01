@@ -44,7 +44,8 @@
     "1.4.0": "Makikita ang bersiyon sa impormasyon ng app. Kapag inilipat mo ang portable na edisyon, mananatili ang tema at listahan ng mga kamakailang file.",
     "1.5.0": "Punan gamit ang Ctrl+Shift+F at bawiin sa isang hakbang. Pinahusay ang kasaysayan at paghahambing ng paulit-ulit na byte.",
     "1.6.0": "I-drag ang mga tab para ayusin ang pagkakasunod. Gamitin ang gulong o mga arrow nang hindi nagpapalit ng file. Makikita sa listahan ang mga path at naaalala ng bawat tab kung gaano kalayo ang pag-scroll pahalang.",
-    "unreleased": "Pumili sa 53 opsiyon sa wika at rehiyon o gamitin ang wika ng Windows. May gabay sa bawat wika."
+    "1.7.0": "Pumili sa 53 opsiyon sa wika at rehiyon o gamitin ang wika ng Windows. May gabay sa bawat wika.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Hindi kailangan ng account sa alinmang edisyon. Walang patalastas o pagsusuri ng paggamit. Hindi ipinadadala sa tagapaglathala ang mga dokumento, setting o kamakailang path.",

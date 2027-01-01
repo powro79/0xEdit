@@ -17,13 +17,16 @@ function Assert-Rejection([scriptblock]$action,$reason) {
 $product=Read-Record "$store\product.json"
 $ms=$product.microsoftStore
 $gh=$product.github
-$version='unreleased'
+$version=$product.release
 $images=@{}
 $notes=[Collections.Generic.List[string]]::new()
 $changes=[Collections.Generic.List[object]]::new()
 $registry=[xml][IO.File]::ReadAllText("$root\localization\locales.xml")
 $prepare="$store\Prepare.ps1"
 Assert-Rejection { & $prepare -Version '0.0.0' } 'No release notes'
+if (!(Read-Record "$store\locales\en-US.json").releases.unreleased) {
+    Assert-Rejection { & $prepare -Version 'unreleased' } 'No release notes'
+}
 Assert-Rejection { & $prepare -Locale 'fr-FR' } 'Unknown application locale'
 Assert-Rejection { & $prepare -Locale 'fr,FR' } 'each locale once'
 Assert-Rejection { & $prepare -ReadStore -StoreCsv invalid } 'one Store comparison'
@@ -37,14 +40,15 @@ Assert-Review (@(Get-ChildItem "$out\Store\*.json").Count -eq 50) 'Store eligibi
 Assert-Review (@(Get-ChildItem "$out\GitHub\locales\*.json").Count -eq 53) 'GitHub count'
 Assert-Review (@(Get-ChildItem "$out\Website\media\desktop" -Recurse -Filter *.png).Count -eq 307) 'Shared images'
 $release=Read-Record "$out\GitHub\release.json"
-Assert-Review ($release.draft -and !$release.tag_name) 'Unexpected GitHub tag or state'
+$expectedTag=if ($version -ne 'unreleased') { "v$version" }
+Assert-Review ($report.version -ceq $version -and $release.draft -and $release.tag_name -ceq $expectedTag) 'Unexpected GitHub tag or state'
 foreach ($item in $registry.locales.locale) {
     $tag=$item.tag
     $rec=$report.records | Where-Object tag -CEQ $tag
     $copy=Read-Record "$store\locales\$tag.json"
     $web=Read-Record "$out\Website\$tag.json"
     $summary=Read-Record "$out\GitHub\locales\$tag.json"
-    Assert-Review ($summary.summary -ceq $copy.releases.unreleased -and $release.body.Contains($summary.summary)) "$tag release"
+    Assert-Review ($summary.summary -and $summary.summary -ceq $copy.releases.$version -and $release.body.Contains($summary.summary)) "$tag release"
     Assert-Review ($web.releaseNotes -ceq $summary.summary -and $web.subtitle -and $web.guideTitle) "$tag website"
     Assert-Review ($web.privacyDraft.paragraphs.Count -eq 8 -and ($web.privacyDraft.paragraphs -join ' ') -notmatch '\{.*?\}') "$tag privacy"
     if (!$product.privacy.anchors.$tag) {
@@ -61,7 +65,7 @@ foreach ($item in $registry.locales.locale) {
     $code=if ($item.listing) { $item.listing } else { $tag }
     $listing=Read-Record "$out\Store\$code.json"
     Assert-Review ($listing.Title -ceq '0xEdit' -and $listing.Description -ceq $copy.description -and
-        $listing.ReleaseNotes -ceq $copy.releases.unreleased) "$tag copy"
+        $listing.ReleaseNotes -ceq $copy.releases.$version) "$tag copy"
     for ($i=1;$i -le $copy.keywords.Count;$i++) {
         Assert-Review ($listing."SearchTerm$i" -ceq $copy.keywords[$i-1]) "$tag SearchTerm$i"
     }

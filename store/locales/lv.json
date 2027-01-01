@@ -44,7 +44,8 @@
     "1.4.0": "Informācijas logā redzama versija. Pārvietojot pārnēsājamo versiju, saglabājas dizains un neseno failu saraksts.",
     "1.5.0": "Ar Ctrl+Shift+F priekšskatiet paraugu un aizpildiet atlasi. Atsauciet aizpildīšanu vienā darbībā. Uzlabota vēsture un aizpildījuma salīdzināšana.",
     "1.6.0": "Pārkārtojiet cilnes, tās velkot. Ritiniet ar ritenīti vai bultiņām, nemainot failu. Sarakstā redzami ceļi. Katra cilne atceras horizontālās ritināšanas pozīciju.",
-    "unreleased": "Izvēlieties kādu no 53 valodas un reģiona opcijām vai lietojiet Windows valodu. Katrā valodā pieejama pamācība."
+    "1.7.0": "Izvēlieties kādu no 53 valodas un reģiona opcijām vai lietojiet Windows valodu. Katrā valodā pieejama pamācība.",
+    "unreleased": ""
   },
   "privacy": {
     "scope": "Abas versijas darbojas bez konta, reklāmām un lietojuma analīzes. Izdevējam netiek sūtīti dokumenti, iestatījumi vai nesenie ceļi.",

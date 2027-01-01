@@ -12,6 +12,16 @@ Use 64-bit PowerShell from the repository root. Start with the [desktop build pr
 
 This runs the core tests and compiles the Explorer handler. An isolated test host creates real Shell selections and checks the title, icon and arguments received by a stand-in editor. The SDK builds and validates the unsigned MSIX in `bin\Store\LocalTest`. This command leaves the installed apps, registry and certificate store alone.
 
+## Check migration from 1.6.0 to 1.7.0
+
+Keep the original 1.6.0 x64 submission package. Build the [1.7.0 submission package](#build-for-partner-center) locally and run the [upgrade test](../tests/Upgrade.ps1) before another compilation replaces the matching portable executable.
+
+```powershell
+powershell.exe -NoProfile -File .\tests\Upgrade.ps1
+```
+
+The test uses Windows PowerShell 5.1 and loads both editors from the trusted local MSIX files in `bin\Store\Submission`. It checks package identity, compares the new executable with the portable file, and runs both versions against temporary portable and packaged profiles. It verifies the theme, file history, automatic language selection, all 53 preferences and a binary file round trip. It leaves registered packages and real user profiles untouched. Windows installation and updating still need a separate deployment test.
+
 ## Check the installed experience
 
 Use a Windows 11 x64 test account or VM with Developer Mode enabled. In a Visual Studio Developer PowerShell where `MakeAppx.exe` is on PATH, unpack the local test MSIX into a fresh folder and [register the unpacked manifest](https://learn.microsoft.com/en-us/powershell/module/appx/add-appxpackage?view=windows-11#-register). Keep the folder in place while registered.

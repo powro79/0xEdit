@@ -9,8 +9,8 @@ using System.Windows.Forms;
 [assembly:AssemblyProduct("0xEdit")]
 [assembly:AssemblyCopyright("Copyright (c) 2026 0xEdit contributors. MIT License.")]
 [assembly:AssemblyVersion("1.0.0.0")]
-[assembly:AssemblyFileVersion("1.6.0.0")]
-[assembly:AssemblyInformationalVersion("1.6.0")]
+[assembly:AssemblyFileVersion("1.7.0.0")]
+[assembly:AssemblyInformationalVersion("1.7.0")]
 
 namespace ZeroXEdit
 {
