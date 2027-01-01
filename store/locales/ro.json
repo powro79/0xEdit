@@ -1,0 +1,56 @@
+{
+  "locale": "ro",
+  "site": {
+    "slogan": "Citiți printre octeți.",
+    "download": "Obțineți din Microsoft Store",
+    "features": "Funcții",
+    "news": "Noutăți",
+    "source": "Cod sursă",
+    "contact": "Contact",
+    "privacy": "Politica de confidențialitate",
+    "explore": "Descoperiți editorul",
+    "free": "Gratuit pentru Windows 10 și 11"
+  },
+  "shortDescription": "Comparați două fișiere binare alăturate, treceți de la o diferență la alta și editați octeți în hexazecimal sau ASCII.",
+  "description": "Unde apare prima diferență? Deschideți ambele fișiere în 0xEdit. Editorul ține cont de octeții adăugați sau șterși, astfel încât porțiunile identice rămân alăturate. Cu F7 treceți la diferența următoare.\n\nExaminați antetul imaginii PNG incluse. Căutați o secvență chiar dacă nu cunoașteți toți octeții și verificați modelul repetitiv înainte de a umple selecția.",
+  "features": [
+    "Inserați sau suprascrieți octeți în hexazecimal sau ASCII.",
+    "Comparați și modificările nesalvate.",
+    "Căutați text sau introduceți ?? pentru orice octet.",
+    "Umpleți selecția fără a modifica lungimea fișierului.",
+    "Citiți numere întregi și numere în virgulă mobilă în ambele ordini ale octeților.",
+    "Calculați SHA-256 pentru selecție sau întregul fișier."
+  ],
+  "keywords": [
+    "editor hexazecimal",
+    "editor binar",
+    "comparare fișiere",
+    "căutare octeți",
+    "editor hex"
+  ],
+  "captions": {
+    "header": "Antet PNG în hexazecimal și ASCII.",
+    "compare": "Diferențele dintre două fișiere.",
+    "fill": "Previzualizarea modelului AA 55.",
+    "search": "Octeții cuvântului Aurora.",
+    "digest": "SHA-256 pentru întregul fișier.",
+    "dark": "Distribuția octeților în modul întunecat."
+  },
+  "releases": {
+    "1.0.0": "Editare hexazecimală și ASCII, căutare, comparare și SHA-256.",
+    "1.1.0": "Fereastră compactă și teme luminoase și întunecate.",
+    "1.2.0": "Deschideți fișiere din Explorer sau din linia de comandă în fereastra activă.",
+    "1.3.0": "Comparare cu aliniere, metacaracterul ??, fișiere recente și 24 de palete.",
+    "1.4.0": "Versiunea apare în informațiile despre program. Tema și lista de fișiere recente se păstrează când mutați executabilul portabil.",
+    "1.5.0": "Cu Ctrl+Shift+F puteți previzualiza modelul și umple selecția. Puteți anula operația într-un singur pas. Am îmbunătățit istoricul și compararea octeților de umplere.",
+    "1.6.0": "Trageți filele pentru a le reordona. Derulați cu rotița sau săgețile fără să schimbați fișierul. Lista arată căile, iar filele păstrează poziția de derulare orizontală.",
+    "unreleased": "Alegeți dintre 53 de opțiuni de limbă și regiune sau folosiți limba Windows. Ghidul este tradus."
+  },
+  "privacy": {
+    "scope": "Ambele ediții funcționează fără cont, reclame sau analiză integrată a utilizării. Documentele, preferințele și căile recente nu sunt trimise dezvoltatorului.",
+    "files": "Editorul citește fișierele selectate. Explorer transmite căile alese. Căutarea, compararea și calculul valorilor hash au loc local. La salvare poate apărea un fișier temporar în folderul destinație. Rețeaua și sincronizarea depind de furnizor. Alte aplicații, istoricul și sincronizarea pot accesa clipboardul.",
+    "preferences": "Permisiunile Windows protejează un XML lizibil cu limba, tema și cel mult 20 de căi, care pot include numele de utilizator. Ediția portabilă poate importa setări .NET, iar ediția Store poate importa o dată setările și istoricul celei portabile.",
+    "control": "Copiile rămân separate. Goliți lista din {recent} → {clear}. Pentru resetare, închideți editorul și ștergeți fișierul de setări corespunzător. Documentele rămân intacte.",
+    "services": "Actualizările și diagnosticarea Windows și Store respectă setările și politica Microsoft. Linkurile din {about} deschid browserul sau poșta. Destinatarul de la {support} vede adresa și mesajul. Nu trimiteți date sensibile."
+  }
+}

@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -10,11 +11,11 @@ namespace ZeroXEdit
     internal sealed class CompareDialog : Form
     {
         private readonly ComboBox left = new ComboBox(), right = new ComboBox();
-        private readonly CheckBox aligned = new CheckBox { Text = "Align insertions and deletions", Checked = true,
+        private readonly CheckBox aligned = new CheckBox { Text = Ui.Text["Compare.Align"], Checked = true,
             AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(12, 0, 0, 4) };
         private readonly ComparisonGrid grid = new ComparisonGrid { Dock = DockStyle.Fill };
         private readonly Label summary = new Label(), detail = new Label(), swatch = new Label();
-        private readonly Button previous = new Button { Text = "Previous" }, next = new Button { Text = "Next" };
+        private readonly Button previous = new Button { Text = Ui.Text["Common.Previous"] }, next = new Button { Text = Ui.Text["Common.Next"] };
         private readonly Timer timer = new Timer { Interval = 15 };
         private readonly ToolTip tips = new ToolTip();
         private readonly List<BinaryDocument> diskFiles = new List<BinaryDocument>();
@@ -23,7 +24,7 @@ namespace ZeroXEdit
 
         internal CompareDialog(IList<EditorTab> tabs, int active)
         {
-            Text = "Compare files — 0xEdit";
+            Text = Ui.Text["Compare.Title"] + " — 0xEdit";
             Font = Theme.Ui(9);
             BackColor = Theme.Paper;
             AutoScaleMode = AutoScaleMode.None;
@@ -38,34 +39,49 @@ namespace ZeroXEdit
             };
             pickers.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             pickers.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            pickers.Controls.Add(Picker("Left file", left), 0, 0);
-            pickers.Controls.Add(Picker("Right file", right), 1, 0);
+            pickers.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            pickers.Controls.Add(Picker(Ui.Text["Compare.Left"], left), 0, 0);
+            pickers.Controls.Add(Picker(Ui.Text["Compare.Right"], right), 1, 0);
 
             var footer = new Panel { Dock = DockStyle.Bottom, Height = Theme.D(56), BackColor = Theme.Surface };
-            var close = new Button { Text = "Close", DialogResult = DialogResult.Cancel };
+            var close = new Button { Text = Ui.Text["Common.Close"], DialogResult = DialogResult.Cancel };
             CancelButton = close;
-            summary.AutoEllipsis = detail.AutoEllipsis = true;
+            summary.UseMnemonic = detail.UseMnemonic = false;
             detail.ForeColor = Theme.Muted;
             swatch.BackColor = ComparisonGrid.Pink;
             swatch.Bounds = Theme.Box(12, 14, 11, 11);
-            tips.SetToolTip(swatch, "Different bytes");
-            tips.SetToolTip(previous, "Previous difference (Shift+F7)");
-            tips.SetToolTip(next, "Next difference (F7)");
+            tips.SetToolTip(swatch, Ui.Text["Compare.Difference"]);
+            tips.SetToolTip(previous, Ui.Text["Compare.Previous"]);
+            tips.SetToolTip(next, Ui.Text["Compare.Next"]);
             previous.Click += delegate { MoveRange(-1); };
             next.Click += delegate { MoveRange(1); };
             footer.Controls.AddRange(new Control[] { swatch, summary, detail, previous, next, close });
-            footer.Resize += delegate {
-                int x = footer.Width - Theme.D(257);
-                previous.SetBounds(x, Theme.D(13), Theme.D(82), Theme.D(30));
-                next.SetBounds(x + Theme.D(88), Theme.D(13), Theme.D(68), Theme.D(30));
-                close.SetBounds(x + Theme.D(171), Theme.D(13), Theme.D(74), Theme.D(30));
-                summary.SetBounds(Theme.D(31), Theme.D(8), Math.Max(1, x - Theme.D(41)), Theme.D(20));
-                detail.SetBounds(Theme.D(31), Theme.D(28), summary.Width, Theme.D(20));
+            EventHandler layout = delegate {
+                int gap = Theme.D(6), h = Theme.D(30);
+                int a = Theme.ButtonWidth(previous, 82), b = Theme.ButtonWidth(next, 68), c = Theme.ButtonWidth(close, 74);
+                int x = ClientSize.Width - a - b - c - 2 * gap - Theme.D(21);
+                int width = Math.Max(1, x - Theme.D(41));
+                int line = Theme.D(20);
+                Func<Label, int> height = label => Math.Max(line, TextRenderer.MeasureText(label.Text, label.Font,
+                    new Size(width, int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height);
+                summary.SetBounds(Theme.D(31), Theme.D(8), width, height(summary));
+                detail.SetBounds(summary.Left, summary.Bottom, width, height(detail));
+                footer.Height = detail.Bottom + Theme.D(8);
+                int y = (footer.Height - h) / 2;
+                previous.SetBounds(x, y, a, h);
+                next.SetBounds(previous.Right + gap, y, b, h);
+                close.SetBounds(next.Right + Theme.D(15), y, c, h);
             };
+            // Resize the docked row outside its own layout pass, including when
+            // returning from a narrow window to a single line of detail.
+            ClientSizeChanged += layout;
+            summary.TextChanged += layout;
+            detail.TextChanged += layout;
             Controls.Add(grid);
             Controls.Add(footer);
             Controls.Add(aligned);
             Controls.Add(pickers);
+            layout(this, EventArgs.Empty);
             aligned.CheckedChanged += delegate { CompareSelection(); };
 
             foreach (var tab in tabs) AddChoice(tab.Document, false);
@@ -89,26 +105,30 @@ namespace ZeroXEdit
             selector.AccessibleName = name;
             selector.DropDownStyle = ComboBoxStyle.DropDownList;
             selector.DisplayMember = "Key";
-            var browse = new Button { Text = "Browse…", AccessibleName = "Browse for " + name.ToLowerInvariant() };
+            bool isLeft = selector == left;
+            var browse = new Button { Text = Ui.Text["Common.Browse"],
+                AccessibleName = Ui.Text[isLeft ? "Compare.LeftBrowse" : "Compare.RightBrowse"] };
             browse.Click += delegate {
-                using (var dialog = new OpenFileDialog { Title = "Choose " + name.ToLowerInvariant(),
-                            Filter = "All files (*.*)|*.*", RestoreDirectory = true })
+                using (var dialog = new OpenFileDialog { Title = Ui.Text[isLeft ? "Compare.ChooseLeft" : "Compare.ChooseRight"],
+                            Filter = Ui.Text["File.All"] + " (*.*)|*.*", RestoreDirectory = true })
                 {
                     if (dialog.ShowDialog(this) != DialogResult.OK) return;
                     try { OpenPath(selector, dialog.FileName); }
-                    catch (Exception ex) { MessageBox.Show(this, ex.Message, "Open comparison file", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                    catch (Exception ex) { MessageBox.Show(this, ex.Message, Ui.Text["Compare.Open"], MessageBoxButtons.OK, MessageBoxIcon.Warning); }
                 }
             };
             panel.Controls.AddRange(new Control[] { label, selector, browse });
             panel.Resize += delegate {
-                selector.SetBounds(Theme.D(12), Theme.D(28), Math.Max(1, panel.Width - Theme.D(109)), selector.PreferredHeight);
-                browse.SetBounds(panel.Width - Theme.D(90), Theme.D(25), Theme.D(78), Theme.D(29));
+                int margin = Theme.D(12), width = Theme.ButtonWidth(browse, 78);
+                label.Width = Math.Max(1, panel.Width - 2 * margin);
+                browse.SetBounds(panel.Width - margin - width, Theme.D(25), width, Theme.D(29));
+                selector.SetBounds(margin, Theme.D(28), Math.Max(1, browse.Left - margin - Theme.D(7)), selector.PreferredHeight);
             };
             return panel;
         }
         private void AddChoice(BinaryDocument doc, bool disk)
         {
-            string label = doc.Name + (doc.Dirty ? " *" : "") + (disk ? " (disk)" : " (open tab)");
+            string label = Ui.Text.Format(disk ? "Compare.Disk" : "Compare.Tab", Theme.Technical(doc.Name) + (doc.Dirty ? " *" : ""));
             if (doc.FilePath != null) label += "  —  " + Path.GetDirectoryName(doc.FilePath);
             var choice = new KeyValuePair<string, BinaryDocument>(label, doc);
             left.Items.Add(choice);
@@ -173,7 +193,7 @@ namespace ZeroXEdit
             comparison = null;
             grid.Bind(null);
             UpdateStatus();
-            summary.Text = "Could not read the comparison files.";
+            summary.Text = Ui.Text["Compare.Read"];
             detail.Text = ex.Message;
         }
         private void UpdateStatus()
@@ -183,17 +203,17 @@ namespace ZeroXEdit
             next.Enabled = comparison != null && range >= 0 && (range + 1 < comparison.Ranges || comparison.Complete);
             if (comparison == null) { summary.Text = detail.Text = ""; return; }
             long count = comparison.DifferentBytes;
-            string difference = count.ToString("N0") + (count == 1 ? " differing byte" : " differing bytes") +
-                                " in " + comparison.Ranges.ToString("N0") + (comparison.Ranges == 1 ? " range" : " ranges");
+            string difference = Ui.Text.Format("Compare.Count", count, comparison.Ranges);
             if (!comparison.Complete)
                 summary.Text = comparison.ScanStatus + "  ·  " + difference;
             else
-                summary.Text = count == 0 ? "Files are identical." : difference;
-            detail.Text = range < 0 ? "" : "Range " + (range + 1).ToString("N0") + "  ·  Left " + OffsetLabel(true) + "  ·  Right " + OffsetLabel(false);
+                summary.Text = count == 0 ? Ui.Text["Compare.Identical"] : difference;
+            detail.Text = range < 0 ? "" : Ui.Text.Format("Compare.Range", range + 1,
+                Theme.Technical(OffsetLabel(true)), Theme.Technical(OffsetLabel(false)));
             bool gap = range >= 0 && (comparison.FileOffset(grid.HighlightOffset, true) < 0 ||
                                       comparison.FileOffset(grid.HighlightOffset, false) < 0);
             if (gap || comparison.Left.Length != comparison.Right.Length)
-                detail.Text += (range < 0 ? "" : "  ·  ") + "-- marks a missing byte";
+                detail.Text += (range < 0 ? "" : "  ·  ") + Ui.Text["Compare.Gap"];
         }
         private string OffsetLabel(bool leftSide)
         {

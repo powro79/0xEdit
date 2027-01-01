@@ -19,6 +19,17 @@
     <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Configuration"/>
     <Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/><Reference Include="System.Xml"/><Reference Include="System.Xml.Linq"/>
     <Compile Include="src\*.cs"/>
+    <EmbeddedResource Include="docs\help\*.md">
+      <WithCulture>false</WithCulture>
+      <LogicalName>help/%(Filename).md</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="localization\locales.xml">
+      <LogicalName>localization/locales.xml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="localization\strings\*.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>localization/%(Filename).resources</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="assets\aurora.png"><LogicalName>ZeroXEdit.aurora.png</LogicalName></EmbeddedResource>
     <EmbeddedResource Include="LICENSE"><LogicalName>ZeroXEdit.LICENSE</LogicalName></EmbeddedResource>
     <None Include="app.manifest"/><None Include="assets\0xEdit.ico"/>

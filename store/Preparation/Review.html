@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>0xEdit · Relecture des fiches</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f8;color:#29253a;font:15px/1.53 "Segoe UI",sans-serif}main,header>div{max-width:1220px;margin:auto;padding:0 4%}
+header{background:#272338;color:white}header>div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{padding-block:15px}header strong{font-size:21px}header span{color:#d8cee9}header a{color:white;margin-inline-start:auto}
+header i{background:#d6c6fb;color:#29253a;border-radius:8px;font:bold 16px/34px Consolas;text-align:center;width:34px}
+main{padding-block:28px}.row{justify-content:space-between}h1{font-size:clamp(23px,3vw,32px);line-height:1.2;margin:5px 0 8px}h2{font-size:21px;margin:0 0 14px}h3{margin:15px 0 5px}
+p{margin:6px 0 14px}small,.hint{color:#645e76}small{font-size:14px}select,button{font:inherit;color:inherit;cursor:pointer}select{max-width:100%;border:1px solid #bdb8cc;background:white;padding:9px 13px;border-radius:8px;display:block;margin-top:4px}label{max-width:100%;font-weight:600}
+nav{margin:22px 0 18px;gap:4px;border-bottom:1px solid #ccc8d7}button{padding:10px 15px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600}button:hover{background:#ede8f8}button[aria-pressed=true]{color:#64419e;border-color:#7450ac}
+article,details{background:#fff;border:1px solid #e0dce8;border-radius:12px;padding:20px;margin-top:14px;min-width:0}summary{cursor:pointer;font-weight:600}details>div{margin-top:13px}#summary{font-variant-numeric:tabular-nums}
+#flag{color:#78440d;background:#fff0d6;padding:6px 14px;border-radius:16px;font-weight:600}#content{overflow-wrap:anywhere}#content p{white-space:pre-wrap;unicode-bidi:isolate}#base{margin:10px 0}
+#files a{color:#553984;margin-right:18px;font-weight:600}#files{display:flex;flex-wrap:wrap;gap:6px}#content .cell{min-width:0}
+.grid,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}img{width:100%;border-radius:8px;border:1px solid #e3e1e9}figcaption{font-size:14px;padding-block:4px}.cell{padding:14px;background:#f4f3f6;border-radius:8px}.cell+div{background:#eef7f3}
+code{font:14px Consolas,monospace;color:#62428b}.entry{padding-block:12px;border-top:1px solid #eeeaf1}.entry:first-of-type{border:0}.entry p{margin-bottom:0}
+@media(max-width:750px){.grid,.gallery{grid-template-columns:1fr}header span{display:none}header a{font-size:13px}article,details{padding:14px}button{padding:8px}}
+</style>
+<header><div><i>&lt;/&gt;</i><strong>0xEdit</strong><span>Relecture des fiches</span><a href="localization-report.txt">Validations</a><a href="review.json" style="margin:0">JSON</a></div></header>
+<main>
+<div class="row"><div><small id="meta"></small><h1>Contenus de publication</h1><div id="summary"></div></div>
+<label>Localisation<select id="locale"></select></label><span id="flag">Brouillon local</span></div>
+<nav id="tabs"></nav>
+<div class="hint" id="base"></div><div id="files"></div><section id="content"></section>
+<details><summary>Sources et points de contrôle</summary><div id="notes"></div></details>
+</main>
+<script type="application/json" id="data">__REVIEW__</script>
+<script>
+const byId=id=>document.getElementById(id), d=JSON.parse(byId('data').textContent), l=byId('locale'), content=byId('content')
+const create=(parent,tag,text,cls)=>{const e=document.createElement(tag); if(text!=null)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+const labels={Store:'Microsoft Store',GitHub:'GitHub Releases',Website:'Site web',changes:'Écarts'}
+const states={'inspect image':'Image à vérifier',unknown:'Référence indisponible',absent:'Absent de la source',changed:'Texte ou valeur modifiés',retained:'Valeur conservée','previous only':'Uniquement dans la référence'}
+const channels=Object.keys(labels).filter(k=>k==='changes'||d.baselines[k]), entries=d.records
+const held=entries.filter(x=>x.held).length
+function source(key){
+ const s=d.baselines[key]||''
+ if(key==='Website')return s.startsWith('Local review')?'Comparaison avec la prévisualisation '+s.slice(13):'Le site redirige vers GitHub. Aucun export web de référence fourni.'
+ if(key==='Store'){
+  if(s.startsWith('Local Store archive'))return 'Archive locale du Store 1.5.0 · quatre fiches texte · état en ligne non vérifié'
+  if(s.startsWith('Microsoft Store API'))return 'API Microsoft Store · dernière soumission publiée'
+  if(s.startsWith('Partner Center CSV'))return 'Export CSV Partner Center · valeurs par défaut incluses'
+  return 'Réponse de l’API Store fournie localement · publication non vérifiée'
+ }
+ return s.replace('Local GitHub API response','Réponse locale de l’API GitHub').replace('Local archive','Archive locale').replace('GitHub public API','API publique de GitHub')
+}
+byId('meta').textContent=d.version+'   /   '+d.mode+'   /   '+d.createdUtc
+const plural=n=>n===1?'':'s'
+byId('summary').textContent=entries.length+' localisation'+plural(entries.length)+(d.baselines.Store?' · '+(entries.length-held)+' admissible'+plural(entries.length-held)+' au Store · '+held+' en attente':'')
+for(const x of entries)l.add(new Option(x.tag+' · '+x.name+(x.held?'  ⏸':''),x.tag))
+for(const k of Object.keys(d.baselines))create(byId('notes'),'p',labels[k]+' — '+source(k))
+for(const v of d.warnings)create(byId('notes'),'p',v)
+if(d.columns)create(byId('notes'),'p','Colonnes CSV sélectionnées · '+d.columns.join(', '))
+let active=channels[0]
+function go(channel){location.hash=l.value+'/'+channel}
+for(const k of channels){const b=create(byId('tabs'),'button',labels[k]);b.dataset.key=k;b.onclick=()=>go(k)}
+l.onchange=()=>go(active)
+const panel=title=>{const a=create(content,'article');create(a,'h2',title);return a}
+function part(parent,x,text){const p=create(parent,'p',text);p.dir=x.dir;p.lang=x.tag;return p}
+function field(parent,x,name,value){const a=create(parent,'div',null,'entry');create(a,'code',name);part(a,x,value)}
+function gallery(parent,shots,x,area){
+ const grid=create(parent,'div',null,'gallery');grid.dir=x.dir
+ for(const s of shots){
+  const fig=create(grid,'figure'),a=create(fig,'a'),img=create(a,'img')
+  a.href=(d.mode==='Export'?area+'/':'../../../store/')+s.path;a.target='_blank';a.rel='noopener'
+  img.src=a.href;img.alt=s.caption;create(fig,'figcaption',s.caption).lang=x.tag
+ }
+}
+function render(){
+ const [tag,k]=location.hash.slice(1).split('/')
+ l.value=entries.some(x=>x.tag===tag)?tag:(entries.some(x=>x.tag==='fr')?'fr':entries[0].tag)
+ active=channels.includes(k)?k:channels[0]
+ const x=entries[l.selectedIndex], changes=d.changes.filter(c=>c.tag===x.tag||c.tag==='*')
+ for(const b of byId('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.key===active))
+ const files=byId('files');files.replaceChildren()
+ const link=(name,url)=>{const a=create(files,'a',name);a.href=url;a.target='_blank';a.rel='noopener'}
+ if(d.mode==='Export'){
+  if(active==='Store'&&x.code){
+   link('Fiche texte','Store/'+x.code+'.txt');link('Champs JSON','Store/'+x.code+'.json')
+   if(x.inCsv)link('CSV à contrôler','PartnerCenter/listings.csv')
+  }
+  if(active==='Website'){link('Fiche web','Website/'+x.tag+'.json');link('Langues','Website/languages.json')}
+  if(active==='GitHub'){link('Notes Markdown','GitHub/release.md');link('Résumés multilingues','GitHub/localized-notes.md')}
+ }
+ byId('base').textContent=active==='changes'?'Les valeurs conservées et les images à vérifier sont signalées séparément.':source(active)
+ content.replaceChildren()
+ if(active==='Store'){
+  if(x.held){create(panel('Import suspendu · '+x.tag),'p',x.held==='Unlisted'?'Aucun code Store documenté.':'Correspondance à confirmer · '+x.held.slice(7));return}
+  if(x.inCsv===false)create(files,'span','Fiche manuelle uniquement · colonne absente du CSV')
+  const a=panel('0xEdit · '+x.code),shots=[]
+  for(const [key,val] of Object.entries(x.store)){
+   if(/^DesktopScreenshot\d+$/.test(key))shots.push({path:val,caption:x.store[key.replace('Screenshot','ScreenshotCaption')]})
+   else if(!key.startsWith('DesktopScreenshotCaption'))field(a,x,key,val)
+  }
+  gallery(panel('Captures et légendes'),shots,x,'Store')
+ }else if(active==='Website'){
+  const w=x.website,a=panel(w.name+' · '+w.subtitle);a.dir=x.dir;a.lang=x.tag
+  create(a,'h3',w.site.slogan);part(a,x,w.shortDescription);part(a,x,w.description)
+  create(a,'h3',w.site.features);const ul=create(a,'ul');for(const t of w.features)create(ul,'li',t)
+  create(a,'h3',w.site.news);part(a,x,w.releaseNotes);part(a,x,w.site.free);create(a,'code',w.requirements)
+  gallery(panel(w.site.explore),w.gallery,x,'Website')
+  const b=panel(w.guideTitle);part(b,x,w.guide);field(b,x,w.site.contact,w.contact);field(b,x,w.privacyLabel,w.privacyUrl)
+  const legal=panel('Brouillon juridique · '+w.privacyDraft.title)
+  for(const t of w.privacyDraft.paragraphs)part(legal,x,t).dir='auto'
+  const extra=panel('Navigation et métadonnées');part(extra,x,JSON.stringify({...w.site,sourceUrl:w.source,downloadUrl:w.download,keywords:w.keywords},null,2))
+ }else if(active==='GitHub'){
+  part(panel('Résumé · '+x.tag),x,x.summary)
+  const a=panel(d.github.name);create(a,'code',(d.github.tag||'Tag non attribué')+' · '+d.github.asset);create(a,'p',d.github.body)
+ }else{
+  if(x.held)create(panel('Microsoft Store · '+x.tag),'p','Comparaison suspendue pour cette localisation.')
+  if(d.baselines.Website?.startsWith('No previous'))create(content,'small',source('Website'))
+  if(!changes.length&&!x.held){
+   const compared=d.baselines.GitHub||d.baselines.Store||d.baselines.Website?.startsWith('Local review')
+   create(panel(compared?'Aucun écart relevé dans les champs comparés':'Comparaison indisponible'),'p','Consultez les sources ci-dessous pour vérifier la couverture.')
+  }
+  for(const c of changes){
+   const a=panel(c.channel+' · '+c.field);create(a,'small',(states[c.state]||c.state)+' · '+source(c.channel.split(' ')[0]))
+   if(c.before==null && c.after==null)continue
+   const grid=create(a,'div',null,'grid')
+   for(const [heading,val] of [['Référence',c.before],['Projet',c.after]]){
+    const block=create(grid,'div',null,'cell');create(block,'b',heading);create(block,'p',val==null?'—':val).dir='auto'
+   }
+  }
+ }
+}
+window.onhashchange=render;render()
+</script></html>

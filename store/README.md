@@ -36,7 +36,7 @@ Get-AppxPackage -Name 'LocalTest.ZeroXEdit' | Remove-AppxPackage
 
 ## Prepare the privacy policy
 
-Review the [privacy policy](../PRIVACY.md) and publish it at a public URL. For example, after it is on the public main branch, check `https://github.com/powro79/0xEdit/blob/main/PRIVACY.md` while signed out. Enter the working URL in Partner Center. [Microsoft Store policy 10.5](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies#105-personal-information) requires a policy for desktop apps.
+Check the [current public notice](https://powro79.github.io/privacy-policies/0xedit/) while signed out. Keep the existing URL until the [policy draft](../PRIVACY.md) and [localized notices](Listing.md#privacy-and-licensing) have received legal and publication approval. [Microsoft Store policy 10.5](https://learn.microsoft.com/en-us/windows/apps/publish/store-policies#105-personal-information) requires a policy for desktop apps.
 
 ## Build for Partner Center
 
@@ -60,6 +60,6 @@ For a different product or publisher, replace `-Submission` with all three argum
 
 If the reserved name differs from **0xEdit**, also pass `-DisplayName '<reserved name>'`. The script sets the version from the executable's four-part file version. Increase it for each Store update and keep the last component zero. The same build can target ARM64 with `-Architecture arm64` and the ARM64 MSVC tools. Omit `-Test` when cross-compiling and test on ARM64 before distributing it.
 
-Upload the matching `*-Submission.msix` from `bin\Store\Submission`. Keep `LocalTest` for development only. Microsoft signs the Store package. A separate setup executable and a paid signing certificate are unnecessary for this channel.
+Follow the [review and authorization procedure](Publication.md) before changing any online listing. Only after explicit authorization, upload the matching `*-Submission.msix` from `bin\Store\Submission`. Keep `LocalTest` for development only. Microsoft signs the Store package. A separate setup executable and a paid signing certificate are unnecessary for this channel.
 
-Use the [listing draft and certification notes](Listing.md). Review pricing, markets, age ratings, support and privacy disclosures in Partner Center. Run the Windows App Certification Kit against the installed build and review [Microsoft's readiness checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist) before submitting.
+Use the [publication sources and certification notes](Listing.md) and [locale index](Languages.md). The editor and Explorer retain all 53 translations. Local packages declare 53 languages. Store packages declare 50, excluding codes flagged for review or unavailable in the registry. Review pricing, markets, age ratings, support and privacy disclosures in Partner Center. Run the Windows App Certification Kit against the installed build and review [Microsoft's readiness checklist](https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist) before submitting.

@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.ComponentModel;
 using System.IO;
@@ -39,10 +40,10 @@ namespace ZeroXEdit
         internal static byte[] ReadPayload(IntPtr memory, ulong allocated)
         {
             if (allocated < 4)
-                throw new FormatException("Incomplete binary clipboard data.");
+                throw new FormatException(Ui.Text["Clipboard.Incomplete"]);
             int length = Marshal.ReadInt32(memory);
             if (length < 0 || length > Limit || (ulong)length > allocated - 4)
-                throw new FormatException("Invalid binary clipboard length.");
+                throw new FormatException(Ui.Text["Clipboard.Invalid"]);
             var bytes = new byte[length];
             Marshal.Copy(IntPtr.Add(memory, 4), bytes, 0, length);
             return bytes;
@@ -71,7 +72,7 @@ namespace ZeroXEdit
                 return ByteTools.ParseHex(text);
             foreach (char ch in text)
                 if (ch > 127)
-                    throw new FormatException("The ASCII pane accepts characters from 0 to 127.");
+                    throw new FormatException(Ui.Text["Clipboard.Ascii"]);
             return Encoding.ASCII.GetBytes(text);
         }
         internal static byte[] ReadHandle(IntPtr handle)

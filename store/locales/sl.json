@@ -1,0 +1,56 @@
+{
+  "locale": "sl",
+  "site": {
+    "slogan": "Berite med bajti.",
+    "download": "Prenesite iz trgovine Microsoft Store",
+    "features": "Funkcije",
+    "news": "Novosti",
+    "source": "Izvorna koda",
+    "contact": "Stik",
+    "privacy": "Pravilnik o zasebnosti",
+    "explore": "Raziščite urejevalnik",
+    "free": "Brezplačno za Windows 10 in 11"
+  },
+  "shortDescription": "Primerjajte dvojiški datoteki drugo ob drugi, skačite med razlikami in urejajte bajte v šestnajstiškem prikazu ali ASCII.",
+  "description": "Kje se datoteki začneta razlikovati? Odprite obe v programu 0xEdit. Primerjava upošteva vstavljene in izbrisane bajte, zato enaki deli ostanejo drug ob drugem. S tipko F7 skočite na naslednjo razliko.\n\nPreglejte glavo vzorčne datoteke PNG. Poiščite zaporedje tudi z neznanimi bajti in si pred zapolnitvijo izbora oglejte ponavljajoči se vzorec.",
+  "features": [
+    "Vstavljajte ali prepisujte bajte v šestnajstiškem prikazu ali ASCII.",
+    "Primerjajte tudi neshranjene spremembe.",
+    "Poiščite besedilo ali uporabite ?? za poljuben bajt.",
+    "Zapolnite izbor brez spremembe velikosti datoteke.",
+    "Preberite cela števila in števila s plavajočo vejico v obeh vrstnih redih bajtov.",
+    "Izračunajte SHA-256 izbora ali datoteke."
+  ],
+  "keywords": [
+    "šestnajstiški urejevalnik",
+    "binarni urejevalnik",
+    "primerjava datotek",
+    "iskanje bajtov",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Glava PNG in prikaz ASCII.",
+    "compare": "Razlike med datotekama.",
+    "fill": "Predogled vzorca AA 55.",
+    "search": "Bajti besede Aurora.",
+    "digest": "Zgoščena vrednost SHA-256 datoteke.",
+    "dark": "Porazdelitev bajtov v temnem načinu."
+  },
+  "releases": {
+    "1.0.0": "Urejanje bajtov, iskanje, primerjava in SHA-256.",
+    "1.1.0": "Manjše okno ter svetle in temne teme.",
+    "1.2.0": "Odprite datoteke iz Raziskovalca ali ukazne vrstice v istem oknu.",
+    "1.3.0": "Poravnana primerjava, nadomestni znak ??, nedavne datoteke in 24 palet.",
+    "1.4.0": "Številka različice v podatkih o programu. Ko premaknete prenosno izdajo, se ohranita tema in seznam nedavnih datotek.",
+    "1.5.0": "Zapolnite izbor s Ctrl+Shift+F in razveljavite v enem koraku. Izboljšana zgodovina in primerjava polnil.",
+    "1.6.0": "Povlecite zavihke v želeni vrstni red. Pomikajte se s kolescem ali puščicami brez menjave datoteke. Seznam kaže poti. Vsak zavihek si zapomni položaj vodoravnega drsnika.",
+    "unreleased": "Izberite med 53 jezikovnimi in območnimi možnostmi ali uporabite jezik sistema Windows. Vodnik je preveden."
+  },
+  "privacy": {
+    "scope": "Obe izdaji delujeta brez računa, oglasov in analitike uporabe. Dokumenti, nastavitve in nedavne poti se ne pošiljajo izdajatelju.",
+    "files": "Urejevalnik bere izbrane datoteke. Raziskovalec posreduje izbrane poti. Iskanje, primerjava in zgoščevanje potekajo lokalno. V ciljni mapi lahko nastane začasna datoteka. Za omrežje in sinhronizacijo veljajo nastavitve ponudnika. Do odložišča lahko dostopajo druge aplikacije, zgodovina in sinhronizacija.",
+    "preferences": "Dovoljenja sistema Windows ščitijo berljiv XML z jezikom, temo in do 20 potmi, ki lahko vsebujejo uporabniško ime. Prenosna izdaja lahko uvozi nastavitve .NET, izdaja iz trgovine pa enkrat njene nastavitve in zgodovino.",
+    "control": "Kopiji sta ločeni. Počistite seznam prek {recent} → {clear}. Za ponastavitev zaprite urejevalnik in izbrišite ustrezno datoteko nastavitev. Dokumenti ostanejo nespremenjeni.",
+    "services": "Za posodobitve in diagnostiko sistema Windows in trgovine veljajo nastavitve in Microsoftov pravilnik. Povezave v {about} odprejo brskalnik ali pošto. Prejemnik na {support} vidi naslov in sporočilo. Izpustite občutljive podatke."
+  }
+}

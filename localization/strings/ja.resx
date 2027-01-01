@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windows 用バイナリエディター</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII ペインには文字コードが 0～127 の文字を入力できます。</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>クリップボードのバイナリデータが不完全です。</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>クリップボードのバイナリデータの長さが無効です。</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>クリップボードにコピーできるのは最大 16 MiB です。</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>バイトを貼り付け</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>クリップボード</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>{0} について</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>埋める</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>MIT ライセンスで公開されています。</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>ウェブサイト</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>バイトを左右に並べて比較</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>挿入と削除の位置を合わせる</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>位置合わせを確認中…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>一致するブロックを検索中…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>移動中に比較対象のバイトが変更されました。</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>比較するファイルを 2 つ選択してください。</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>左のファイルを選択</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>右のファイルを選択</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>異なるバイト数：{0:N0} · 範囲数：{1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>異なるバイト</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0}（ディスク）</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- はバイトの欠落を示します</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>ファイルは同一です。</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>左のファイル</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>左のファイルを参照</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>比較範囲がありません。</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>次の差分 (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>比較するファイルを開く</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>前の差分 (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>範囲 {0:N0} · 左 {1} · 右 {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>比較するファイルを読み込めません。</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>右のファイル</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>右のファイルを参照</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>末尾の一致するバイトを確認中…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0}（開いているタブ）</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>ファイルを比較</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>比較中…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>選択範囲を埋めている間に文書が変更されました。</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>結果が文書の最大長を超えています。</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>すべての一致箇所を置換している間に文書が変更されました。</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>切り取り</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>挿入モード</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>貼り付け</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>やり直し</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>エクスプローラーのコマンドを追加または更新</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>{0} で編集</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>エクスプローラーのコマンドを削除</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>すべてのファイル</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>ファイルが変更されました</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>履歴を消去</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>別のタブで開いています。そのタブを閉じるか、別の名前を選んでください。</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>サンプルを開く</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>エクスプローラーとの統合</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>新規作成</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>エディターで開いていないファイルを選んでください。</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>開く…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>バイナリファイルを開く</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>ファイルを開く</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>ディスク上のファイルが変更されました。このタブのバイト列で置き換えますか？</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>最近使ったファイル</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>名前を付けて保存…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>バイナリファイルを保存</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>{0} への変更を保存しますか？</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>ファイルを保存</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>選択範囲を保存</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>選択範囲に名前を付けて保存…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>選択したバイトを保存</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>無題 {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>16 進数と ASCII のエディター</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>ブロックを選択</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>ブロックは 1 バイト以上で、ファイル内に収まる必要があります。</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>ブロック長（バイト）</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} バイト</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>16 進バイト列</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>SHA-256 を計算…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>既存のバイトを確認中…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>10 進数</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 ダイジェスト</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>16 進数字の 0～9 と A～F を使用してください。</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>ファイルを開くか (Ctrl+O)、ここにドロップしてください。</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>ファイルの末尾</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>ファイル全体</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>ファイルオフセット</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>選択範囲を埋める</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>オフセットに移動</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>計算中…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>オフセット (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>16 進数</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>データインスペクター</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>最後の繰り返しでは {1:N0} バイトのうち {0:N0} バイトしか入りません。</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>長さ（バイト）</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>ワイルドカードマスクが無効です。</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>オフセット</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>0 から {0} までのオフセットを入力してください。</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>1 バイトにつき 16 進数字を 2 桁入力してください。</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>16 進パターン</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>基数</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>選択範囲の末尾までパターンが繰り返されます。</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>16 進数で 1 バイト以上入力してください。</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>1 行のバイト数</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>選択中：{0:N0} バイト</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>選択開始位置：{0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} バイト/行</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>開始オフセット</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>16 進表示</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>1 バイト全体に 16 進数字 2 桁または ?? を使用してください。</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>1 バイトにつき 16 進数字 2 桁または ?? を入力してください。</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>ビッグエンディアン</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>データインスペクターを閉じる</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>現在のバイト</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>バイト分布</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>先頭 {0:N0} バイト</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>リトルエンディアン</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>バイト順</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Windows の言語を使用</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>ファイルを開く要求が無効です。</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>起動中のエディターがファイルを開く要求を受け付けませんでした。</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>すべて置換</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>すべての一致箇所が既に置換後のバイト列と同じです。</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>一致位置：{0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>{0} でテキストを入力してください。検索では大文字と小文字を区別します。</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>検索を閉じる</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>検索を閉じる (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>空の値で置換すると、一致したバイト列が削除されます。</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>検索文字列に {0} で表現できない文字が含まれています。</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>すべての一致箇所を検索中… Esc でキャンセル。</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>検索形式</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>16 進数で入力してください。任意の 1 バイトには ?? を使います（例：49 44 ?? 00）。</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>一致したバイト列を削除するには、空欄のまま置換してください。</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>検索値と置換値が同じです。</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>検索値が無効です。</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>置換値が無効です。</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>一致 {0:N0} 件</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>次を検索</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>次の一致箇所</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>このファイルに一致する箇所はありません。</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>置換オプションを表示</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>前を検索</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>前の一致箇所</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>置換</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>置換文字列に {0} で表現できない文字が含まれています。</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} 件置換</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>{0} の一致箇所を 1 件置換しました。</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>置換値</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>検索する値を入力してください。</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>{0} の一致箇所には既に置換後のバイトが含まれています。</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>検索中…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>検索値</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>置換後の値</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>設定ファイルは使用中です。</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>サンプルファイル</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>挿入</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>変更あり</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>上書き</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>保存済み</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>開いているすべてのファイル</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>タブを閉じる</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>タブを左にスクロール</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>新しいファイル</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>次のタブ</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>開いているファイル</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>前のタブ</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>タブを右にスクロール</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>風</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>秋</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>白黒</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>クリスマス</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>街</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>クラシック</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>田園</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS ブルー</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>砂漠</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>土</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>イースター</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>四元素</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>火</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>森</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>緑色蛍光体</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>ハロウィーン</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>行事</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>真夜中</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>山</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>新年</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>バレンタインデー</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>テーマ設定を保存できません</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>海</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>季節</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>セピア</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>春</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>夏</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>配色テーマ</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>水</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>冬</value>
+  </data>
+</root>

@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Δεκαεξαδικός επεξεργαστής για Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Το τμήμα ASCII δέχεται χαρακτήρες με κωδικούς από 0 έως 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Ελλιπή δυαδικά δεδομένα στο πρόχειρο.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Μη έγκυρο μήκος δυαδικών δεδομένων στο πρόχειρο.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Επιλέξτε έως 16 MiB για αντιγραφή στο πρόχειρο.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Επικόλληση byte</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Πρόχειρο</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Σχετικά με το {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Αναζήτηση…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Ηλεκτρονικό ταχυδρομείο</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Γέμισμα</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Μετάβαση</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Διανέμεται με άδεια MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Προηγούμενο</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Επιλογή</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Ιστότοπος</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Παράλληλη σύγκριση byte</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Στοίχιση εισαγωγών και διαγραφών</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Έλεγχος στοίχισης…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Αναζήτηση κοινών μπλοκ…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Τα συγκρινόμενα byte άλλαξαν κατά την πλοήγηση.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Επιλέξτε δύο αρχεία για σύγκριση.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Επιλέξτε το αριστερό αρχείο</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Επιλέξτε το δεξί αρχείο</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Διαφορετικά byte: {0:N0} · Περιοχές: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Διαφορετικά byte</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (δίσκος)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>Το -- δηλώνει byte που λείπει</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Τα αρχεία είναι πανομοιότυπα.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Αριστερό αρχείο</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Αναζήτηση αριστερού αρχείου</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Λείπει η περιοχή σύγκρισης.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Επόμενη διαφορά (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Άνοιγμα αρχείου για σύγκριση</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Προηγούμενη διαφορά (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Περιοχή {0:N0} · Αριστερά {1} · Δεξιά {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Αδύνατη η ανάγνωση των αρχείων για σύγκριση.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Δεξί αρχείο</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Αναζήτηση δεξιού αρχείου</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Έλεγχος κοινών byte στο τέλος…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (ανοιχτή καρτέλα)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Σύγκριση αρχείων</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Σύγκριση…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Το έγγραφο άλλαξε κατά το γέμισμα της επιλογής.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Το αποτέλεσμα υπερβαίνει το μέγιστο μήκος εγγράφου.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Το έγγραφο άλλαξε κατά την αντικατάσταση όλων των αντιστοιχιών.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Αποκοπή</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Λειτουργία εισαγωγής</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Επικόλληση</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Επιλογή όλων</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Αναίρεση</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Προσθήκη ή ενημέρωση εντολής στην Εξερεύνηση</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Επεξεργασία με {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Κατάργηση εντολής από την Εξερεύνηση</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Όλα τα αρχεία</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Το αρχείο άλλαξε</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Εκκαθάριση ιστορικού</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Το αρχείο είναι ανοιχτό σε άλλη καρτέλα. Κλείστε την ή επιλέξτε άλλο όνομα.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Άνοιγμα παραδείγματος</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Ενσωμάτωση στην Εξερεύνηση αρχείων</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Νέο</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Επιλέξτε αρχείο που δεν είναι ανοιχτό στον επεξεργαστή.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Άνοιγμα…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Άνοιγμα δυαδικού αρχείου</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Άνοιγμα αρχείου</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Το αρχείο στον δίσκο άλλαξε. Να αντικατασταθεί με τα byte αυτής της καρτέλας;</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Πρόσφατα αρχεία</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Αποθήκευση ως…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Αποθήκευση δυαδικού αρχείου</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Να αποθηκευτούν οι αλλαγές στο {0};</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Αποθήκευση αρχείου</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Αποθήκευση επιλογής</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Αποθήκευση επιλογής ως…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Αποθήκευση επιλεγμένων byte</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Χωρίς τίτλο {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Επεξεργαστής δεκαεξαδικών και ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Επιλογή μπλοκ</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Το μπλοκ πρέπει να περιέχει τουλάχιστον ένα byte και να χωρά στο αρχείο.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Μήκος μπλοκ σε byte</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} byte</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} byte</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Δεκαεξαδικά byte</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Υπολογισμός SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Έλεγχος υπαρχόντων byte…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Δεκαδική</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Τιμή κατακερματισμού SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Χρησιμοποιήστε δεκαεξαδικά ψηφία 0–9 και A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Ανοίξτε ένα αρχείο (Ctrl+O) ή σύρετέ το εδώ.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Τέλος αρχείου</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Ολόκληρο αρχείο</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Μετατόπιση αρχείου</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Γέμισμα επιλογής</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Μετάβαση σε μετατόπιση</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Υπολογισμός…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>ΘΕΣΗ (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Δεκαεξαδική</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Επιθεώρηση δεδομένων</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Byte στην τελευταία επανάληψη: {0:N0} από {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Μήκος σε byte</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Μη έγκυρη μάσκα χαρακτήρων μπαλαντέρ.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Μετατόπιση</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Εισαγάγετε μετατόπιση από 0 έως {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Εισαγάγετε δύο δεκαεξαδικά ψηφία ανά byte.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Δεκαεξαδικό μοτίβο</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Προεπισκόπηση</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Βάση αρίθμησης</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Το μοτίβο επαναλαμβάνεται μέχρι το τέλος της επιλογής.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Εισαγάγετε τουλάχιστον ένα δεκαεξαδικό byte.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Byte ανά γραμμή</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Επιλογή: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Επιλογή στη θέση {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / γραμμή</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Αρχική μετατόπιση</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Δεκαεξαδική προβολή</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Χρησιμοποιήστε δύο δεκαεξαδικά ψηφία ή ?? για ολόκληρο byte.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Εισαγάγετε δύο δεκαεξαδικά ψηφία ή ?? ανά byte.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Πρώτα το πιο σημαντικό byte</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Κλείσιμο επιθεώρησης δεδομένων</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>ΤΡΕΧΟΝ BYTE</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Κατανομή byte</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Πρώτα {0:N0} byte</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Πρώτα το λιγότερο σημαντικό byte</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Σειρά byte</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Χρήση της γλώσσας των Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Αρχείο</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Βοήθεια</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Αναζήτηση</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Προβολή</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Μη έγκυρο αίτημα ανοίγματος.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Το πρόγραμμα που εκτελείται δεν δέχτηκε το αίτημα ανοίγματος.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Αντικατάσταση όλων</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Όλες οι αντιστοιχίες περιέχουν ήδη τα byte αντικατάστασης.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Αντιστοιχία στη θέση {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Εισαγάγετε κείμενο με κωδικοποίηση {0}. Η αναζήτηση διακρίνει πεζά και κεφαλαία.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Κλείσιμο αναζήτησης</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Κλείσιμο αναζήτησης (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Η αντικατάσταση με κενή τιμή διαγράφει τα byte που βρέθηκαν.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Το κείμενο αναζήτησης περιέχει χαρακτήρα που δεν υποστηρίζει η κωδικοποίηση {0}.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Εύρεση</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Εύρεση όλων των αντιστοιχιών… Esc για ακύρωση.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Μορφή αναζήτησης</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Εισαγάγετε δεκαεξαδικά byte. Χρησιμοποιήστε ?? για οποιοδήποτε byte, π.χ. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Αφήστε κενό για διαγραφή των byte που ταιριάζουν.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Η τιμή αναζήτησης και η τιμή αντικατάστασης είναι ίδιες.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Μη έγκυρη τιμή αναζήτησης.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Μη έγκυρη τιμή αντικατάστασης.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} αντιστοιχία</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} αντιστοιχίες</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Εύρεση επόμενου</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Επόμενη αντιστοιχία</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Δεν βρέθηκαν αντιστοιχίες στο αρχείο.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Εμφάνιση επιλογών αντικατάστασης</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Εύρεση προηγούμενου</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Προηγούμενη αντιστοιχία</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Αντικατάσταση</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Το κείμενο αντικατάστασης περιέχει χαρακτήρα που δεν υποστηρίζει η κωδικοποίηση {0}.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} αντικατάσταση</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} αντικαταστάσεις</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Αντικαταστάθηκε μία αντιστοιχία στη θέση {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Τιμή αντικατάστασης</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Εισαγάγετε τιμή αναζήτησης.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Η αντιστοιχία στη θέση {0} περιέχει ήδη τα byte αντικατάστασης.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Αναζήτηση…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Τιμή αναζήτησης</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Αντικατάσταση με</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Το αρχείο ρυθμίσεων χρησιμοποιείται.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Αρχείο παραδείγματος</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Εισαγωγή</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Τροποποιήθηκε</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Αντικατάσταση</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Αποθηκεύτηκε</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Όλα τα ανοιχτά αρχεία</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Κλείσιμο καρτέλας</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Κύλιση καρτελών αριστερά</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Νέο αρχείο</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Επόμενη καρτέλα</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Ανοιχτά αρχεία</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Προηγούμενη καρτέλα</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Κύλιση καρτελών δεξιά</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Αέρας</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Φθινόπωρο</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Ασπρόμαυρο</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Χριστούγεννα</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Πόλη</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Κλασικά</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Εξοχή</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Μπλε DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Σκούρο</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Έρημος</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Γη</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Πάσχα</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Στοιχεία</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Φωτιά</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Δάσος</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Πράσινος φώσφορος</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Χαλοουίν</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Γιορτές</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Φωτεινό</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Μεσάνυχτα</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Βουνό</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Πρωτοχρονιά</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Τοποθεσίες</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Άγιος Βαλεντίνος</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Αδύνατη η αποθήκευση του επιλεγμένου θέματος</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Θάλασσα</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Εποχές</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Σέπια</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Άνοιξη</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Καλοκαίρι</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Θέμα χρωμάτων</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Νερό</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Χειμώνας</value>
+  </data>
+</root>

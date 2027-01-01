@@ -1,0 +1,175 @@
+{
+  "name": "0xEdit",
+  "publisher": "Andre Powroznik",
+  "status": "draft",
+  "release": "unreleased",
+  "registry": "../localization/locales.xml",
+  "locales": "locales/{tag}.json",
+  "fallback": "en-US",
+  "guide": "../docs/help/{tag}.md",
+  "resources": "../localization/strings/{tag}.resx",
+  "subtitle": "About.Description",
+  "support": "info@0xedit.com",
+  "license": "../LICENSE",
+  "microsoftStore": {
+    "productId": "9N6KD8P8LC35",
+    "url": "https://apps.microsoft.com/detail/9n6kd8p8lc35",
+    "delivery": "MSIX",
+    "device": "Windows.Desktop",
+    "architecture": "x64",
+    "minimumOS": "10.0.19041.0",
+    "category": "Developer tools",
+    "language": {
+      "overrideAttribute": "listing",
+      "defaultAttribute": "tag"
+    },
+    "excludeStoreStatus": [
+      "review",
+      "unlisted"
+    ],
+    "fields": {
+      "Title": "name",
+      "Description": "description",
+      "ShortDescription": "shortDescription",
+      "Feature{n}": "features",
+      "SearchTerm{n}": "keywords",
+      "ReleaseNotes": "releases[version]",
+      "DesktopScreenshot{n}": "desktop.images[scene]",
+      "DesktopScreenshotCaption{n}": "captions[scene]"
+    },
+    "orderOverrides": {
+      "en-US": [
+        "header",
+        "compare",
+        "fill",
+        "search",
+        "dark",
+        "digest"
+      ]
+    },
+    "tile": "media/icon.png",
+    "history": {
+      "snapshot": "releases/store-1.5.0.json",
+      "preserveFields": {
+        "StoreLogo720x1080": "website.artwork.poster",
+        "StoreLogo1080x1080": "website.artwork.square",
+        "OverrideLogosForWin10": false
+      }
+    },
+    "tileUsage": "review-before-changing-existing-logos"
+  },
+  "github": {
+    "url": "https://github.com/powro79/0xEdit",
+    "releases": "https://github.com/powro79/0xEdit/releases",
+    "originals": "releases/github.json",
+    "tag": "v{version}",
+    "asset": "0xEdit.exe",
+    "runtime": ".NET Framework 4.8",
+    "body": "releases[version]"
+  },
+  "website": {
+    "url": "https://www.0xedit.com/",
+    "route": "GitHub redirect",
+    "language": "tag",
+    "navigation": "site",
+    "content": [
+      "name",
+      "subtitle",
+      "shortDescription",
+      "description",
+      "features",
+      "captions",
+      "releases",
+      "guide",
+      "support",
+      "privacy"
+    ],
+    "artwork": {
+      "square": "media/square.png",
+      "poster": "media/poster.png"
+    },
+    "support": {
+      "guide": "guide",
+      "label": "site.contact",
+      "email": "support"
+    }
+  },
+  "desktop": {
+    "format": "PNG",
+    "width": 1550,
+    "height": 1000,
+    "images": "media/desktop/{tag}/{scene}.png",
+    "order": [
+      "header",
+      "compare",
+      "fill",
+      "search",
+      "digest",
+      "dark"
+    ],
+    "samePixelsAs": {
+      "en-GB": {
+        "*": "en-US"
+      },
+      "es-419": {
+        "header": "es-ES",
+        "fill": "es-ES",
+        "search": "es-ES",
+        "digest": "es-ES",
+        "dark": "es-ES"
+      }
+    }
+  },
+  "privacy": {
+    "status": "legal-review-required",
+    "publicUrl": "https://powro79.github.io/privacy-policies/0xedit/",
+    "anchors": {
+      "en-US": "en",
+      "en-GB": "en",
+      "fr": "fr",
+      "nl": "nl",
+      "de": "de"
+    },
+    "microsoft": "https://privacy.microsoft.com/privacystatement",
+    "editions": {
+      "0xEdit.exe": "%LOCALAPPDATA%\\0xEdit\\settings.xml",
+      "Microsoft Store": "%LOCALAPPDATA%\\Packages\\<package-family>\\LocalState\\settings.xml"
+    },
+    "blocks": [
+      "scope",
+      "files",
+      "preferences",
+      "editions",
+      "control",
+      "services",
+      "microsoft"
+    ],
+    "menuTokens": {
+      "explorer": [
+        "Explorer.EditWith"
+      ],
+      "recent": [
+        "Menu.File",
+        "File.Recent"
+      ],
+      "clear": [
+        "File.ClearHistory"
+      ],
+      "about": [
+        "Menu.Help",
+        "Common.About"
+      ]
+    },
+    "productTokens": {
+      "support": "support"
+    },
+    "anchorFallback": "en"
+  },
+  "review": {
+    "drafting": "offline",
+    "linguistic": "second-ai-pass-complete",
+    "linguisticReport": "../localization/linguistic-review.md",
+    "native": "pending",
+    "publication": "not-approved"
+  }
+}

@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 
@@ -82,10 +83,10 @@ namespace ZeroXEdit
         {
             get
             {
-                if (checkingSuffix) return "Checking matching bytes at the end…";
-                if (matchedAhead > 0) return "Checking alignment…";
+                if (checkingSuffix) return Ui.Text["Compare.Suffix"];
+                if (matchedAhead > 0) return Ui.Text["Compare.AlignCheck"];
                 if (sampleA != null && (!sampleA.Complete || !sampleB.Complete))
-                    return "Looking for matching blocks…";
+                    return Ui.Text["Compare.Blocks"];
                 return base.ScanStatus;
             }
         }
@@ -395,7 +396,7 @@ namespace ZeroXEdit
                 if (changed && !previous && ++ordinal == number) return start + i;
                 previous = changed;
             }
-            throw new InvalidOperationException("Missing comparison range.");
+            throw new InvalidOperationException(Ui.Text["Compare.Missing"]);
         }
     }
 }

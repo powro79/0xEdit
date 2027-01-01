@@ -1,0 +1,57 @@
+{
+  "locale": "es-ES",
+  "site": {
+    "slogan": "Lee entre bytes.",
+    "download": "Obtener en Microsoft Store",
+    "features": "Funciones",
+    "news": "Novedades",
+    "source": "Código fuente",
+    "contact": "Contacto",
+    "privacy": "Política de privacidad",
+    "explore": "Explora el editor",
+    "free": "Gratis para Windows 10 y 11"
+  },
+  "shortDescription": "Compara archivos binarios, edita bytes en hexadecimal o ASCII y consulta su valor numérico.",
+  "description": "¿En qué byte empiezan a diferir dos archivos? Abre ambos en 0xEdit. El editor alinea las inserciones y eliminaciones para que puedas seguir los bytes que coinciden. Pulsa F7 para saltar al siguiente cambio.\n\nPrueba con el PNG de ejemplo. Lee la cabecera, busca una secuencia aunque desconozcas algún byte y comprueba cómo quedaría un patrón repetido antes de rellenar la selección.",
+  "features": [
+    "Inserta o sobrescribe bytes en hexadecimal o ASCII.",
+    "Compara archivos incluso antes de guardar los cambios.",
+    "Busca texto o usa ?? como comodín de un byte.",
+    "Previsualiza el relleno sin cambiar el tamaño del archivo.",
+    "Interpreta enteros y números de coma flotante en ambos órdenes de bytes.",
+    "Calcula el SHA-256 de la selección o de todo el archivo."
+  ],
+  "keywords": [
+    "editor hexadecimal",
+    "editor binario",
+    "comparar archivos",
+    "visor de bytes",
+    "búsqueda hexadecimal",
+    "diff binario"
+  ],
+  "captions": {
+    "header": "Cabecera PNG en hexadecimal y ASCII.",
+    "compare": "Diferencias entre dos versiones del archivo.",
+    "fill": "Vista previa del patrón AA 55.",
+    "search": "Bytes que forman «Aurora».",
+    "digest": "SHA-256 del archivo completo.",
+    "dark": "Distribución de bytes en modo oscuro."
+  },
+  "releases": {
+    "1.0.0": "Edición hexadecimal y ASCII, búsqueda, comparación y SHA-256.",
+    "1.1.0": "Ventana compacta y temas claros y oscuros.",
+    "1.2.0": "Abre varios archivos desde el Explorador o la línea de comandos en la ventana activa.",
+    "1.3.0": "Comparación alineada, comodín ??, archivos recientes y 24 paletas.",
+    "1.4.0": "El cuadro de información muestra la versión. El tema y la lista de archivos recientes se conservan al mover el ejecutable.",
+    "1.5.0": "Con Ctrl+Shift+F puedes ver una vista previa del patrón y rellenar la selección sin cambiar su tamaño. Deshaz el relleno en un solo paso. Mejoras en el historial y la comparación de bytes de relleno.",
+    "1.6.0": "Arrastra las pestañas para ordenarlas. Desplázate con la rueda o las flechas sin cambiar de archivo. Consulta las rutas en la lista. Cada pestaña recuerda su posición de desplazamiento horizontal.",
+    "unreleased": "Elige entre 53 opciones de idioma y región o usa el idioma de Windows. Incluye guías traducidas."
+  },
+  "privacy": {
+    "scope": "Las ediciones portátil y de Microsoft Store funcionan sin cuenta, publicidad ni analítica integrada. 0xEdit no envía al desarrollador tus documentos, ajustes ni rutas recientes.",
+    "files": "0xEdit lee los archivos que eliges. El Explorador le pasa las rutas seleccionadas. La búsqueda, la comparación y el cálculo de hashes se realizan en tu ordenador. Al guardar puede crearse un archivo temporal junto al destino. Las unidades de red y la sincronización dependen del proveedor. Otras aplicaciones, el historial y la sincronización pueden acceder al portapapeles.",
+    "preferences": "Windows protege mediante permisos un XML legible con el idioma, el tema y hasta 20 rutas recientes, que pueden incluir tu nombre de usuario. La edición portátil puede importar ajustes de .NET y la de Store puede importar una vez los ajustes y el historial de la portátil.",
+    "control": "Cada edición conserva su copia. Borra la lista en {recent} → {clear}. Para restablecer los ajustes, cierra el editor y elimina el archivo de configuración correspondiente. Tus documentos se conservan.",
+    "services": "Microsoft gestiona las actualizaciones y el diagnóstico de Windows y Store según su política y tus ajustes. Los enlaces de {about} abren el navegador o el correo. Si escribes a {support}, el destinatario recibe tu dirección y tu mensaje. No envíes datos sensibles."
+  }
+}

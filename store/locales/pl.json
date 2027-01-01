@@ -1,0 +1,56 @@
+{
+  "locale": "pl",
+  "site": {
+    "slogan": "Czytaj między bajtami.",
+    "download": "Pobierz z Microsoft Store",
+    "features": "Funkcje",
+    "news": "Nowości",
+    "source": "Kod źródłowy",
+    "contact": "Kontakt",
+    "privacy": "Polityka prywatności",
+    "explore": "Poznaj edytor",
+    "free": "Bezpłatnie dla Windows 10 i 11"
+  },
+  "shortDescription": "Porównuj pliki binarne obok siebie, przechodź między różnicami i edytuj bajty w trybie szesnastkowym lub ASCII.",
+  "description": "Gdzie zaczynają się różnice? Otwórz oba pliki w 0xEdit. Edytor uwzględnia wstawione i usunięte bajty, więc zgodne fragmenty nadal widać obok siebie. Naciśnij F7, aby przejść dalej.\n\nSprawdź nagłówek przykładowego pliku PNG. Znajdź ciąg, nawet jeśli nie znasz wszystkich bajtów, i sprawdź podgląd wzorca przed wypełnieniem zaznaczenia.",
+  "features": [
+    "Wstawiaj lub nadpisuj bajty w trybie szesnastkowym lub ASCII.",
+    "Porównuj także niezapisane zmiany.",
+    "Szukaj tekstu lub wpisz ?? zamiast dowolnego bajtu.",
+    "Wypełniaj zaznaczenie bez zmiany rozmiaru pliku.",
+    "Odczytuj liczby całkowite i zmiennoprzecinkowe w obu kolejnościach bajtów.",
+    "Obliczaj SHA-256 zaznaczenia lub całego pliku."
+  ],
+  "keywords": [
+    "edytor szesnastkowy",
+    "edytor binarny",
+    "porównywanie plików",
+    "edytor hex",
+    "wyszukiwanie bajtów"
+  ],
+  "captions": {
+    "header": "Nagłówek PNG w trybie hex i ASCII.",
+    "compare": "Różnice między plikami.",
+    "fill": "Podgląd wzorca AA 55.",
+    "search": "Bajty słowa Aurora.",
+    "digest": "Skrót SHA-256 pliku.",
+    "dark": "Rozkład bajtów w trybie ciemnym."
+  },
+  "releases": {
+    "1.0.0": "Edycja hex i ASCII, wyszukiwanie, porównywanie i SHA-256.",
+    "1.1.0": "Zwarte okno oraz jasne i ciemne motywy.",
+    "1.2.0": "Otwieraj pliki z Eksploratora lub wiersza polecenia w działającym edytorze.",
+    "1.3.0": "Wyrównywanie różnic, symbol ??, ostatnie pliki i 24 palety.",
+    "1.4.0": "Numer wersji w informacjach. Po przeniesieniu wersji przenośnej zachowasz motyw i listę ostatnich plików.",
+    "1.5.0": "Wypełnij zaznaczenie skrótem Ctrl+Shift+F i cofnij jednym krokiem. Poprawiono historię i porównanie wypełnień.",
+    "1.6.0": "Przeciągaj karty, by je uporządkować. Przewijaj kółkiem lub strzałkami bez zmiany pliku. Lista pokazuje ścieżki, a karty pamiętają pozycję przewijania w poziomie.",
+    "unreleased": "Wybierz jedną z 53 opcji języka i regionu lub użyj języka Windows. Dołączono przetłumaczone instrukcje."
+  },
+  "privacy": {
+    "scope": "Obie wersje działają bez konta, reklam i wbudowanej analityki. Edytor nie wysyła wydawcy dokumentów, ustawień ani ostatnich ścieżek.",
+    "files": "Edytor odczytuje wybrane pliki. Eksplorator przekazuje wybrane ścieżki. Wyszukiwanie, porównanie i obliczanie skrótów odbywają się lokalnie. Podczas zapisu w folderze docelowym może powstać plik tymczasowy. Sieć i synchronizacja zależą od dostawcy. Inne aplikacje, historia i synchronizacja mogą mieć dostęp do schowka.",
+    "preferences": "Uprawnienia Windows chronią czytelny plik XML z językiem, motywem i maksymalnie 20 ścieżkami, które mogą zawierać nazwę użytkownika. Wersja przenośna może wczytać ustawienia .NET, a wersja ze sklepu jednorazowo jej ustawienia i historię.",
+    "control": "Kopie są oddzielne. Wyczyść listę przez {recent} → {clear}. Aby zresetować ustawienia, zamknij edytor i usuń odpowiedni plik ustawień. Dokumenty pozostaną bez zmian.",
+    "services": "Aktualizacje i diagnostyka Windows i Store podlegają ustawieniom i zasadom firmy Microsoft. Łącza w {about} otwierają przeglądarkę lub pocztę. Odbiorca pod adresem {support} widzi adres i treść wiadomości. Pomiń dane wrażliwe."
+  }
+}

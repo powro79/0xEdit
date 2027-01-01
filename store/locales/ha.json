@@ -1,0 +1,56 @@
+{
+  "locale": "ha",
+  "site": {
+    "slogan": "Gano bambanci har a baiti ɗaya.",
+    "download": "Samo daga Microsoft Store",
+    "features": "Fasaloli",
+    "news": "Sabbin abubuwa",
+    "source": "Lambar tushe",
+    "contact": "Tuntuɓa",
+    "privacy": "Manufar sirri",
+    "explore": "San editan",
+    "free": "Kyauta don Windows 10 da 11"
+  },
+  "shortDescription": "Kwatanta fayilolin binari biyu gefe da gefe, tsallaka tsakanin bambance-bambance, ka gyara baitoci da hex ko ASCII.",
+  "description": "A ina fayiloli biyu suka fara bambanta? Buɗe su a 0xEdit. Ko da an saka ko an goge wasu baitoci, sassan da suka yi daidai za su zauna kusa da juna. Danna F7 don zuwa bambanci na gaba.\n\nDuba kan fayil ɗin PNG na misali. Nemi jerin baitoci ko da ba ka san su duka ba. Kalli yadda tsarin zai maimaitu kafin ka cika zaɓin.",
+  "features": [
+    "Saka baitoci ko rubuta a kansu da hex ko ASCII.",
+    "Kwatanta har da canje-canjen da ba a adana ba.",
+    "Nemi rubutu ko yi amfani da ?? a madadin kowane baiti guda.",
+    "Cika zaɓi ba tare da canza girman fayil ba.",
+    "Karanta cikakkun lambobi da na digo mai motsi a duka tsarin baitoci biyu.",
+    "Lissafta SHA-256 na zaɓi ko duk fayil ɗin."
+  ],
+  "keywords": [
+    "editan hex",
+    "fayil na binari",
+    "kwatanta fayiloli",
+    "neman baitoci",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Kan PNG a hex da ASCII.",
+    "compare": "Bambance-bambancen fayiloli biyu.",
+    "fill": "Duban tsarin AA 55 kafin cikawa.",
+    "search": "Baitocin kalmar Aurora.",
+    "digest": "SHA-256 na dukan fayil ɗin.",
+    "dark": "Rarrabuwar baitoci a yanayin duhu."
+  },
+  "releases": {
+    "1.0.0": "Gyaran baitoci, bincike, kwatantawa da SHA-256.",
+    "1.1.0": "Ƙaramar taga da jigogi masu haske da duhu.",
+    "1.2.0": "Buɗe fayiloli da dama daga Explorer ko layin umarni a tagar da ke buɗe.",
+    "1.3.0": "Daidaita sassa yayin kwatantawa, alamar ??, fayilolin baya-bayan nan da rukunan launi 24.",
+    "1.4.0": "Ana nuna lambar sigar a bayanan manhaja. Idan ka matsar da sigar tafi-da-gidanka, jigon launi da jerin fayilolin baya-bayan nan suna nan.",
+    "1.5.0": "Cika da Ctrl+Shift+F ka kuma soke a mataki ɗaya. An inganta tarihi da kwatanta baitocin cikawa.",
+    "1.6.0": "Ja shafuka don tsara su. Gungura da dabaran linzamin kwamfuta ko kibiyoyi ba tare da sauya fayil ba. Jeri yana nuna hanyoyi. Kowane shafi yana tuna inda ka tsaya yayin gungurawa a kwance.",
+    "unreleased": "Zaɓi ɗaya daga zaɓuɓɓukan harshe da yanki 53 ko bi Windows. Akwai jagora a kowane harshe."
+  },
+  "privacy": {
+    "scope": "Duk nau’ukan biyu suna aiki ba tare da asusu, talla ko nazarin amfani ba. Ba a tura takardu, saituna ko hanyoyin fayilolin baya-bayan nan ga mai wallafawa.",
+    "files": "Explorer yana ba editan hanyoyin da aka zaɓa. Bincike, kwatantawa da lissafin hash suna gudana a kwamfutar. Ana iya ƙirƙirar fayil na ɗan lokaci a wurin ajiya. Cibiyar sadarwa da daidaita bayanai sun danganta da mai ba da sabis. Wasu manhajoji, tarihi da daidaitawa na iya samun abin da aka kwafa.",
+    "preferences": "Izinin Windows yana kare XML mai karantuwa da ke ɗauke da harshe, jigo da hanyoyi har 20 waɗanda za su iya ƙunsar sunan mai amfani. Nau’in tafi-da-gidanka na iya shigo da saitunan .NET, na Store kuma ya shigo da saitunansa da tarihinsa sau ɗaya.",
+    "control": "Kowace siga tana da kwafinta dabam. Share jeri ta {recent} → {clear}. Don mayar da saituna yadda suke, rufe editan ka share fayil ɗin saitunan da ya dace. Takardu suna nan.",
+    "services": "Sabuntawa da binciken matsalolin Windows da Store suna bin saituna da manufar Microsoft. Hanyoyi a {about} suna buɗe burauza ko imel. Mai karɓa a {support} yana ganin adireshinka da saƙonka. Kada ka tura bayanan sirri."
+  }
+}

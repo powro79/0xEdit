@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -43,7 +44,13 @@ namespace ZeroXEdit
         private DateTime savedWriteTime;
         internal long Length { get; private set; }
         internal string FilePath { get; private set; }
-        internal string Name { get; private set; }
+        private string name;
+        private int untitledNumber;
+        internal string Name
+        {
+            get { return untitledNumber > 0 && FilePath == null ? Ui.Text.Format("File.Untitled", untitledNumber) : name; }
+            private set { name = value; }
+        }
         internal bool IsExample { get; private set; }
         internal bool Dirty
         {
@@ -68,10 +75,11 @@ namespace ZeroXEdit
         {
             Name = name;
         }
-        internal static BinaryDocument Create(string name, byte[] data, bool example)
+        internal static BinaryDocument Create(string name, byte[] data, bool example, int untitled = 0)
         {
             var document = new BinaryDocument(name);
             document.IsExample = example;
+            document.untitledNumber = untitled;
             if (data.Length > 0)
                 document.pieces.Add(new Piece((byte[])data.Clone(), 0, data.Length));
             document.Index();
@@ -268,7 +276,7 @@ namespace ZeroXEdit
         private void ApplyEdit(long offset, long remove, List<Piece> added, long addedCount, bool amend = false)
         {
             if (addedCount > long.MaxValue - (Length - remove))
-                throw new OverflowException("The result exceeds the maximum document length.");
+                throw new OverflowException(Ui.Text["Document.Max"]);
             var edit = amend ? undo.Peek() : new Edit {
                 Offset = offset, Removed = new List<Piece>(), RemovedCount = remove, Before = revision
             };
@@ -301,7 +309,7 @@ namespace ZeroXEdit
                 if (count <= 0 || count > document.Length - offset)
                     throw new ArgumentOutOfRangeException("count");
                 if (pattern.Length == 0)
-                    throw new ArgumentException("Enter at least one hex byte.");
+                    throw new ArgumentException(Ui.Text["Hex.Required"]);
                 this.document = document;
                 revision = document.revision;
                 this.offset = offset;
@@ -322,7 +330,7 @@ namespace ZeroXEdit
                 if (HasChanges || Processed == toCheck)
                     return true;
                 if (revision != document.revision)
-                    throw new InvalidOperationException("The document changed during Fill selection.");
+                    throw new InvalidOperationException(Ui.Text["Document.FillChanged"]);
                 int phase = (int)(Processed % pattern.Length);
                 while (budget > 0 && Processed < toCheck)
                 {
@@ -420,7 +428,7 @@ namespace ZeroXEdit
                 if (complete)
                     return true;
                 if (revision != document.revision)
-                    throw new InvalidOperationException("The document changed during Replace All.");
+                    throw new InvalidOperationException(Ui.Text["Document.ReplaceChanged"]);
                 if (!search.Step(budget, Match))
                     return false;
                 if (HasChanges)

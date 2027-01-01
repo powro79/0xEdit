@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Heksadecimālais redaktors sistēmai Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII rūtī var ievadīt rakstzīmes ar kodiem no 0 līdz 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Starpliktuvē ir nepilnīgi binārie dati.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Nederīgs bināro datu garums starpliktuvē.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Kopēšanai starpliktuvē atlasiet ne vairāk kā 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Ielīmēt baitus</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Starpliktuve</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Par {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Pārlūkot…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Atcelt</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-pasts</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Aizpildīt</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Pāriet uz</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Izplatīts saskaņā ar MIT licenci.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Nākamais</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Iepriekšējais</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Atlasīt</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Tīmekļvietne</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Baitu salīdzinājums blakus</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Līdzināt ievietotos un dzēstos datus</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Pārbauda līdzinājumu…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Meklē sakrītošus blokus…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Pārvietošanās laikā salīdzinātie baiti mainījās.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Izvēlieties divus salīdzināmos failus.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Izvēlieties kreiso failu</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Izvēlieties labo failu</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Atšķirīgie baiti: {0:N0} · Diapazoni: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Atšķirīgie baiti</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (diskā)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>Ar -- apzīmē trūkstošu baitu</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Faili ir identiski.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Kreisais fails</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Meklēt kreiso failu</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Trūkst salīdzināšanas diapazona.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Nākamā atšķirība (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Atvērt failu salīdzināšanai</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Iepriekšējā atšķirība (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Diapazons {0:N0} · Pa kreisi {1} · Pa labi {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Neizdevās nolasīt salīdzināmos failus.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Labais fails</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Meklēt labo failu</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Pārbauda vienādos baitus beigās…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (atvērta cilne)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Salīdzināt failus</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Salīdzina…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Atlases aizpildīšanas laikā dokuments mainījās.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Rezultāts pārsniedz dokumenta maksimālo garumu.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Visu atbilstību aizstāšanas laikā dokuments mainījās.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopēt</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Izgriezt</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Dzēst</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Ievietošanas režīms</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Ielīmēt</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Atcelt atsaukšanu</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Atlasīt visu</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Atsaukt</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Pievienot vai atjaunināt failu pārlūka komandu</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Rediģēt ar {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Noņemt failu pārlūka komandu</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Visi faili</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Fails mainījies</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Notīrīt vēsturi</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Šis fails ir atvērts citā cilnē. Aizveriet šo cilni vai izvēlieties citu nosaukumu.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Atvērt piemēru</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Iziet</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Integrācija ar failu pārlūku</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Jauns</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Izvēlieties failu, kas nav atvērts redaktorā.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Atvērt…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Atvērt bināro failu</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Atvērt failu</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Fails diskā ir mainījies. Vai aizstāt to ar šīs cilnes baitiem?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Nesenie faili</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Saglabāt</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Saglabāt kā…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Saglabāt bināro failu</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Vai saglabāt izmaiņas failā {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Saglabāt failu</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Saglabāt atlasi</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Saglabāt atlasi kā…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Saglabāt atlasītos baitus</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Bez nosaukuma {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Heksadecimālo datu un ASCII redaktors</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Atlasīt bloku</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Blokā jābūt vismaz vienam baitam, un blokam jāietilpst failā.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Bloka garums baitos</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} baits</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} baiti</value>
+  </data>
+  <data name="Hex.Bytes.zero" xml:space="preserve">
+    <value>{0:N0} baitu</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Heksadecimālie baiti</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Aprēķināt SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Pārbauda esošos baitus…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Decimālā</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 jaucējvērtība</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Izmantojiet heksadecimālos ciparus 0–9 un A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Atveriet failu (Ctrl+O) vai ievelciet to šeit.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Faila beigas</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Viss fails</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Nobīde failā</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Aizpildīt atlasi</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Pāriet uz nobīdi</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Aprēķina…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>NOBĪDE (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Heksadecimālā</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Datu inspektors</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Pēdējā atkārtojumā ietilpst tikai {0:N0} no {1:N0} baitiem.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Garums baitos</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Nederīga aizstājējzīmju maska.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Nobīde</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Ievadiet nobīdi no 0 līdz {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Katram baitam ievadiet divus heksadecimālos ciparus.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Heksadecimāls paraugs</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Priekšskatījums</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Skaitīšanas sistēmas bāze</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Paraugs atkārtojas līdz atlases beigām.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Ievadiet vismaz vienu baitu heksadecimālā formā.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Baitu skaits rindā</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Atlasīts: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Atlase pozīcijā {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / rindā</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Sākuma nobīde</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Heksadecimālais skats</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Veselam baitam izmantojiet divus heksadecimālos ciparus vai ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Katram baitam ievadiet divus heksadecimālos ciparus vai ??.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Nozīmīgākais baits pirmais</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Aizvērt datu inspektoru</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>PAŠREIZĒJAIS BAITS</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Baitu sadalījums</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Pirmie baiti: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Vismazāk nozīmīgais baits pirmais</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Baitu secība</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Valoda</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Izmantot Windows valodu</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Rediģēt</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Fails</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Palīdzība</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Meklēt</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Skats</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Nederīgs atvēršanas pieprasījums.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Palaistais redaktors nepieņēma atvēršanas pieprasījumu.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Aizstāt visu</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Visās atbilstībās jau ir aizstājējbaiti.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Atbilstība pozīcijā {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Ievadiet tekstu kodējumā {0}. Lielie un mazie burti tiek atšķirti.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Aizvērt meklēšanu</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Aizvērt meklēšanu (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Aizstājot ar tukšu vērtību, tiek dzēsti atrastie baiti.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Meklējamajā tekstā ir rakstzīme, kuru nevar kodēt ar {0}.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Atrast</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Meklē visas atbilstības… Nospiediet Esc, lai atceltu.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Meklēšanas formāts</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Ievadiet baitus heksadecimālā formā. Jebkuram baitam izmantojiet ??, piemēram, 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Atstājiet tukšu, lai dzēstu atbilstošos baitus.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Meklējamā un aizstāšanas vērtība ir vienādas.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Nederīga meklējamā vērtība.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Nederīga aizstāšanas vērtība.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} atbilstība</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} atbilstības</value>
+  </data>
+  <data name="Search.Matches.zero" xml:space="preserve">
+    <value>{0:N0} atbilstību</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Atrast nākamo</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Nākamā atbilstība</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Šajā failā nav atbilstību.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Rādīt aizstāšanas opcijas</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Atrast iepriekšējo</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Iepriekšējā atbilstība</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Aizstāt</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Aizstājējtekstā ir rakstzīme, kuru nevar kodēt ar {0}.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} aizstāšana</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} aizstāšanas</value>
+  </data>
+  <data name="Search.Replaced.zero" xml:space="preserve">
+    <value>{0:N0} aizstāšanu</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Aizstāta viena atbilstība pozīcijā {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Aizstāšanas vērtība</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Ievadiet meklējamo vērtību.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Atbilstībā pozīcijā {0} jau ir aizstājējbaiti.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Meklē…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Meklējamā vērtība</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Aizstāt ar</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Iestatījumu fails ir aizņemts.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Piemēra fails</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Ievietot</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Mainīts</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Pārrakstīt</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Saglabāts</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Visi atvērtie faili</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Aizvērt cilni</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Ritināt cilnes pa kreisi</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Jauns fails</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Nākamā cilne</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Atvērtie faili</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Iepriekšējā cilne</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Ritināt cilnes pa labi</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Gaiss</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Rudens</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Melnbalts</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Ziemassvētki</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Pilsēta</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klasisks</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Lauki</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS zilais</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Tumšs</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Tuksnesis</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Zeme</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Lieldienas</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Stihijas</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Uguns</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Mežs</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Zaļais fosfors</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Helovīns</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Svētki</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Gaišs</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Pusnakts</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Kalns</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Jaunais gads</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Vietas</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Valentīndiena</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Neizdevās saglabāt dizaina izvēli</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Jūra</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Gadalaiki</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sēpija</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Pavasaris</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Vasara</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Krāsu dizains</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Ūdens</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Ziema</value>
+  </data>
+</root>

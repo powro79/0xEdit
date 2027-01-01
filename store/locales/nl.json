@@ -1,0 +1,58 @@
+{
+  "locale": "nl",
+  "site": {
+    "slogan": "Lees tussen de bytes.",
+    "download": "Downloaden uit de Microsoft Store",
+    "features": "Functies",
+    "news": "Wat is er nieuw?",
+    "source": "Broncode",
+    "contact": "Contact",
+    "privacy": "Privacybeleid",
+    "explore": "Ontdek de editor",
+    "free": "Gratis voor Windows 10 en 11"
+  },
+  "shortDescription": "Vergelijk binaire bestanden naast elkaar, bewerk bytes in hex of ASCII en bekijk de bijbehorende getalwaarden.",
+  "description": "Waar beginnen twee bestanden van elkaar te verschillen? Open ze in 0xEdit en spring van de ene wijziging naar de volgende. De editor houdt rekening met ingevoegde en verwijderde bytes, zodat gelijke delen naast elkaar blijven staan.\n\nBewerk een waarde in hex of ASCII en bekijk die als geheel getal of zwevendekommagetal in het inspectievenster. Zoek een reeks bytes met jokertekens of bekijk eerst hoe een herhaald patroon de selectie zal vullen.\n\nVerken de kop van het meegeleverde PNG-bestand of open een groot bestand zonder het volledig in het geheugen te laden. Je hebt geen account nodig.",
+  "features": [
+    "Voeg bytes in of overschrijf ze in hex of ASCII.",
+    "Vergelijk twee bestanden naast elkaar, ook met niet-opgeslagen wijzigingen.",
+    "Zoek tekst of een reeks bytes met jokertekens.",
+    "Bekijk een voorbeeld en vul de selectie met een herhaald hexpatroon.",
+    "Lees gehele getallen en zwevendekommagetallen in beide bytevolgordes.",
+    "Bereken de SHA-256-hash van de selectie of het hele bestand."
+  ],
+  "keywords": [
+    "hex-editor",
+    "binaire editor",
+    "hexadecimaal",
+    "bestanden vergelijken",
+    "byteviewer",
+    "binaire vergelijking",
+    "hex zoeken"
+  ],
+  "captions": {
+    "header": "Bekijk de kop van een PNG-bestand in hex en ASCII.",
+    "compare": "Vergelijk bestanden en ga van verschil naar verschil.",
+    "fill": "Bekijk het herhaalde patroon voordat je de selectie vult.",
+    "search": "Zoek een reeks bytes en bekijk de ASCII-tekst.",
+    "digest": "Bereken de SHA-256-hash van het bestand.",
+    "dark": "Bekijk de bytewaarden en hun verdeling in de donkere modus."
+  },
+  "releases": {
+    "1.0.0": "Bewerk bytes in hex of ASCII, zoek, vergelijk bestanden en bereken SHA-256.",
+    "1.1.0": "Compacter venster, lichte en donkere pastelthema’s en de bewerkingsmodus in de statusbalk.",
+    "1.2.0": "Open meerdere bestanden vanuit Verkenner of de opdrachtregel in het actieve venster.",
+    "1.3.0": "Lijn ingevoegde en verwijderde bytes uit, zoek met ??, open recente bestanden en kies uit 24 paletten.",
+    "1.4.0": "Het versienummer staat onder Over 0xEdit. Het thema en de lijst met recente bestanden blijven behouden als je de draagbare editor verplaatst.",
+    "1.5.0": "Bekijk met Ctrl+Shift+F hoe een patroon de selectie vult zonder de lengte te veranderen. Maak dit in één keer ongedaan. Identieke bytes overschrijven wist de geschiedenis niet meer. De vergelijking verwerkt herhaalde opvulbytes beter.",
+    "1.6.0": "Versleep tabbladen, houd ze aan de rand om te scrollen of annuleer met Esc. Blader met het muiswiel of de pijlen zonder van bestand te wisselen. Wijs een naam in de lijst aan voor het volledige pad. Elk tabblad onthoudt de horizontale schuifpositie.",
+    "unreleased": "Kies uit 53 taal- en regio-opties of gebruik de taal van Windows. De handleiding is in elke taal beschikbaar."
+  },
+  "privacy": {
+    "scope": "Microsoft Store-versie en draagbare versie voor Windows — Je kunt 0xEdit zonder account gebruiken. De editor bevat geen advertenties of ingebouwde analysetools en stuurt geen documenten, voorkeuren of recente bestandspaden naar de uitgever.",
+    "files": "De editor leest de bestanden die je kiest om te bewerken, vergelijken of analyseren. Het zoeken naar bytes, het vergelijken en het berekenen van hashes gebeuren op je computer. Met ‘{explorer}’ geeft Windows Verkenner de geselecteerde paden door aan de editor op je computer. Je kiest zelf waar je bestanden opslaat. Bij het opslaan kan er naast het doelbestand een tijdelijk bestand ontstaan. Voor netwerkschijven en gesynchroniseerde mappen gelden de instellingen van de server of synchronisatiedienst. Andere apps, de klembordgeschiedenis of synchronisatie kunnen toegang hebben tot gegevens die je naar het Windows-klembord kopieert.",
+    "preferences": "In je Windows-profiel bewaart de editor de taal, het kleurthema en maximaal 20 recente bestandspaden. Die kunnen je gebruikersnaam bevatten. Windows beschermt het leesbare XML-bestand met account- en bestandsrechten. De draagbare versie kan instellingen uit een eerder .NET-gebruikersprofiel importeren.",
+    "control": "De Store-versie kan de instellingen en de lijst met recente bestanden eenmalig uit de draagbare versie importeren. Daarna heeft elke versie haar eigen kopie. Ga in elke versie naar {recent} en kies {clear} om de lijst te wissen. Sluit de editor en verwijder het bijbehorende instellingenbestand om de voorkeuren terug te zetten. Je documenten blijven behouden.",
+    "services": "Windows en de Microsoft Store beheren hun eigen updates en diagnostische gegevens volgens je instellingen en de privacyverklaring van Microsoft. Links in {about} openen je browser of e-mailapp. Mail vragen of verzoeken naar {support}. De ontvanger krijgt je e-mailadres en de gegevens die je meestuurt. Stuur geen gevoelige documentinhoud mee."
+  }
+}

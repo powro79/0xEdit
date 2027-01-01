@@ -1,0 +1,57 @@
+{
+  "locale": "it",
+  "site": {
+    "slogan": "Leggi tra i byte.",
+    "download": "Scarica da Microsoft Store",
+    "features": "Funzionalità",
+    "news": "Novità",
+    "source": "Codice sorgente",
+    "contact": "Contatti",
+    "privacy": "Informativa sulla privacy",
+    "explore": "Esplora l’editor",
+    "free": "Gratis per Windows 10 e 11"
+  },
+  "shortDescription": "Confronta file binari, modifica i byte in esadecimale o ASCII e leggine i valori numerici.",
+  "description": "Dove iniziano a differire due file? Aprili in 0xEdit. Il confronto allinea inserimenti ed eliminazioni per mantenere affiancati i byte uguali. Con F7 passi alla differenza successiva.\n\nEsplora l’intestazione del PNG di esempio. Cerca una sequenza anche se non conosci tutti i byte e controlla nell’anteprima come si ripeterà la sequenza nella selezione.",
+  "features": [
+    "Inserisci o sovrascrivi byte in esadecimale o ASCII.",
+    "Confronta anche le modifiche non salvate.",
+    "Cerca testo o usa ?? per un byte qualsiasi.",
+    "Riempi la selezione senza cambiare la lunghezza.",
+    "Leggi interi e numeri in virgola mobile in entrambi gli ordini dei byte.",
+    "Calcola SHA-256 per la selezione o per l’intero file."
+  ],
+  "keywords": [
+    "editor esadecimale",
+    "editor binario",
+    "confronto file",
+    "visualizzatore byte",
+    "ricerca esadecimale",
+    "diff binario"
+  ],
+  "captions": {
+    "header": "Intestazione PNG in esadecimale e ASCII.",
+    "compare": "Differenze tra due file.",
+    "fill": "Anteprima della sequenza AA 55.",
+    "search": "Byte della parola «Aurora».",
+    "digest": "SHA-256 del file.",
+    "dark": "Distribuzione dei byte con il tema scuro."
+  },
+  "releases": {
+    "1.0.0": "Modifica in esadecimale e ASCII, ricerca, confronto e SHA-256.",
+    "1.1.0": "Finestra compatta e temi chiari e scuri.",
+    "1.2.0": "Apri più file da Esplora file o dalla riga di comando nella finestra attiva.",
+    "1.3.0": "Confronto allineato, carattere jolly ??, file recenti e 24 tavolozze.",
+    "1.4.0": "La versione è indicata in Informazioni su 0xEdit. Se sposti l’eseguibile portatile, conservi il tema e l’elenco dei file recenti.",
+    "1.5.0": "Riempi con Ctrl+Shift+F e annulla in un solo passaggio. Migliorati cronologia e confronto dei riempimenti.",
+    "1.6.0": "Trascina le schede per riordinarle. Scorri con rotellina o frecce senza cambiare file. L’elenco mostra i percorsi e ogni scheda ricorda la posizione di scorrimento orizzontale.",
+    "unreleased": "Scegli fra 53 opzioni di lingua e area geografica o usa la lingua di Windows. Guida inclusa in ogni lingua."
+  },
+  "privacy": {
+    "scope": "Le edizioni portatile e Microsoft Store non richiedono account e non includono pubblicità o analisi dell’utilizzo. 0xEdit non invia documenti, preferenze o percorsi recenti allo sviluppatore.",
+    "files": "L’editor legge i file selezionati. Esplora file gli trasmette i percorsi scelti. Ricerca, confronto e calcolo degli hash avvengono sul PC. Il salvataggio può creare un file temporaneo nella cartella di destinazione. Rete e sincronizzazione dipendono dal fornitore. Altre app, cronologia e sincronizzazione possono accedere agli appunti.",
+    "preferences": "Le autorizzazioni di Windows proteggono un XML leggibile con lingua, tema e fino a 20 percorsi recenti, che possono contenere il nome utente. L’edizione portatile può importare impostazioni .NET e quella dello Store può importare una volta impostazioni e cronologia della portatile.",
+    "control": "Le copie restano separate. Svuota l’elenco con {recent} → {clear}. Per il ripristino chiudi l’editor ed elimina il relativo file di impostazioni. I documenti restano intatti.",
+    "services": "Per aggiornamenti e diagnostica di Windows e Store valgono le impostazioni e l’informativa Microsoft. I link in {about} aprono il browser o la posta. Chi riceve il messaggio a {support} vede indirizzo e contenuto. Evita dati sensibili."
+  }
+}

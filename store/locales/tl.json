@@ -1,0 +1,56 @@
+{
+  "locale": "tl",
+  "site": {
+    "slogan": "Tuklasin ang kaibahan sa bawat byte.",
+    "download": "Kunin sa Microsoft Store",
+    "features": "Mga tampok",
+    "news": "Mga bago",
+    "source": "Source code",
+    "contact": "Makipag-ugnayan",
+    "privacy": "Patakaran sa privacy",
+    "explore": "Kilalanin ang editor",
+    "free": "Libre sa Windows 10 at 11"
+  },
+  "shortDescription": "Paghambingin ang dalawang binary file nang magkatabi, lumipat sa bawat pagkakaiba at mag-edit ng byte sa hex o ASCII.",
+  "description": "Saan nagsisimulang magkaiba ang dalawang file? Buksan ang mga ito sa 0xEdit. Magkatapat pa rin ang mga bahaging magkapareho kahit may idinagdag o binurang byte. Pindutin ang F7 para sa susunod na pagkakaiba.\n\nSuriin ang header ng halimbawang PNG. Hanapin ang isang hanay kahit may hindi ka alam na byte at silipin ang paulit-ulit na pattern bago punan ang napili.",
+  "features": [
+    "Magsingit o magpatong ng byte sa hex o ASCII.",
+    "Ihambing pati ang mga pagbabagong hindi pa nai-save.",
+    "Maghanap ng teksto o gamitin ang ?? para sa anumang isang byte.",
+    "Punan ang napili nang hindi binabago ang laki ng file.",
+    "Basahin ang mga integer at floating-point na numero sa alinmang ayos ng byte.",
+    "Kuwentahin ang SHA-256 ng napili o buong file."
+  ],
+  "keywords": [
+    "hex editor",
+    "binary editor",
+    "paghambingin ang file",
+    "paghahanap ng byte",
+    "hexadecimal"
+  ],
+  "captions": {
+    "header": "Header ng PNG sa hex at ASCII.",
+    "compare": "Pagkakaiba ng dalawang file.",
+    "fill": "Preview ng pattern na AA 55.",
+    "search": "Mga byte ng salitang Aurora.",
+    "digest": "SHA-256 ng buong file.",
+    "dark": "Distribusyon ng mga byte sa madilim na tema."
+  },
+  "releases": {
+    "1.0.0": "Pag-edit ng byte, paghahanap, paghahambing at SHA-256.",
+    "1.1.0": "Mas maliit na window at maliwanag at madilim na tema.",
+    "1.2.0": "Magbukas ng mga file mula sa Explorer o command line sa kasalukuyang window.",
+    "1.3.0": "Nakahilerang paghahambing, wildcard na ??, mga kamakailang file at 24 na paleta.",
+    "1.4.0": "Makikita ang bersiyon sa impormasyon ng app. Kapag inilipat mo ang portable na edisyon, mananatili ang tema at listahan ng mga kamakailang file.",
+    "1.5.0": "Punan gamit ang Ctrl+Shift+F at bawiin sa isang hakbang. Pinahusay ang kasaysayan at paghahambing ng paulit-ulit na byte.",
+    "1.6.0": "I-drag ang mga tab para ayusin ang pagkakasunod. Gamitin ang gulong o mga arrow nang hindi nagpapalit ng file. Makikita sa listahan ang mga path at naaalala ng bawat tab kung gaano kalayo ang pag-scroll pahalang.",
+    "unreleased": "Pumili sa 53 opsiyon sa wika at rehiyon o gamitin ang wika ng Windows. May gabay sa bawat wika."
+  },
+  "privacy": {
+    "scope": "Hindi kailangan ng account sa alinmang edisyon. Walang patalastas o pagsusuri ng paggamit. Hindi ipinadadala sa tagapaglathala ang mga dokumento, setting o kamakailang path.",
+    "files": "Binabasa ng editor ang mga pinili mong file. Ipinapasa ng Explorer ang piniling mga path. Sa computer ginagawa ang paghahanap, paghahambing at pagkuwenta ng hash. Maaaring gumawa ng pansamantalang file sa patutunguhang folder. Nakasalalay sa tagapagbigay ang network at pag-sync. Maaaring ma-access ng ibang app, history at pag-sync ang clipboard.",
+    "preferences": "Pinoprotektahan ng mga pahintulot ng Windows ang nababasang XML na may wika, tema at hanggang 20 path na maaaring maglaman ng username. Maaaring mag-import ng mga setting ng .NET ang portable na edisyon at isang beses na kunin ng edisyon sa Store ang mga setting at kasaysayan nito.",
+    "control": "Magkahiwalay ang mga kopya. Linisin ang listahan sa {recent} → {clear}. Para mag-reset, isara ang editor at burahin ang kaukulang file ng mga setting. Mananatili ang mga dokumento.",
+    "services": "Saklaw ng mga setting at patakaran ng Microsoft ang mga update at diagnostic ng Windows at Store. Binubuksan ng mga link sa {about} ang browser o email. Makikita ng tatanggap sa {support} ang address at mensahe mo. Iwasan ang sensitibong impormasyon."
+  }
+}

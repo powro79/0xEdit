@@ -1,0 +1,57 @@
+{
+  "locale": "vi",
+  "site": {
+    "slogan": "Nhìn rõ từng byte khác biệt.",
+    "download": "Tải từ Microsoft Store",
+    "features": "Tính năng",
+    "news": "Có gì mới",
+    "source": "Mã nguồn",
+    "contact": "Liên hệ",
+    "privacy": "Chính sách quyền riêng tư",
+    "explore": "Khám phá trình soạn thảo",
+    "free": "Miễn phí cho Windows 10 và 11"
+  },
+  "shortDescription": "So sánh hai tệp nhị phân cạnh nhau, chuyển đến từng điểm khác biệt và sửa byte ở dạng thập lục phân hoặc ASCII.",
+  "description": "Hai tệp bắt đầu khác nhau ở đâu? Mở cả hai trong 0xEdit. Các đoạn giống nhau vẫn nằm cạnh nhau dù có byte được chèn hoặc xóa. Nhấn F7 để chuyển đến điểm khác biệt tiếp theo.\n\nXem phần đầu của tệp PNG mẫu. Tìm một chuỗi ngay cả khi chưa biết hết các byte và xem trước mẫu lặp trước khi điền vào vùng chọn.",
+  "features": [
+    "Chèn hoặc ghi đè byte ở dạng thập lục phân hoặc ASCII.",
+    "So sánh cả những thay đổi chưa lưu.",
+    "Tìm văn bản hoặc dùng ?? thay cho một byte bất kỳ.",
+    "Điền vào vùng chọn mà không đổi kích thước tệp.",
+    "Đọc số nguyên và số dấu phẩy động theo cả hai thứ tự byte.",
+    "Tính SHA-256 cho vùng chọn hoặc toàn bộ tệp."
+  ],
+  "keywords": [
+    "trình sửa hex",
+    "tệp nhị phân",
+    "so sánh tệp",
+    "tìm byte",
+    "thập lục phân",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Đầu tệp PNG ở dạng hex và ASCII.",
+    "compare": "Điểm khác nhau giữa hai tệp.",
+    "fill": "Xem trước mẫu AA 55.",
+    "search": "Các byte tạo thành chữ Aurora.",
+    "digest": "SHA-256 của toàn bộ tệp.",
+    "dark": "Phân bố byte ở chế độ tối."
+  },
+  "releases": {
+    "1.0.0": "Chỉnh sửa byte, tìm kiếm, so sánh và SHA-256.",
+    "1.1.0": "Cửa sổ gọn hơn với giao diện sáng và tối.",
+    "1.2.0": "Mở nhiều tệp từ Explorer hoặc dòng lệnh trong cửa sổ đang chạy.",
+    "1.3.0": "So sánh có căn chỉnh, ký tự đại diện ??, tệp gần đây và 24 bảng màu.",
+    "1.4.0": "Xem phiên bản trong phần giới thiệu. Khi bạn di chuyển bản chạy không cần cài đặt, chủ đề và danh sách tệp gần đây vẫn được giữ nguyên.",
+    "1.5.0": "Nhấn Ctrl+Shift+F để xem trước mẫu và điền vào vùng chọn. Bạn có thể hoàn tác trong một bước. Cải thiện lịch sử và so sánh các đoạn lặp.",
+    "1.6.0": "Kéo để sắp xếp thẻ. Dùng con lăn hoặc mũi tên để cuộn mà không đổi tệp. Danh sách hiển thị đường dẫn. Mỗi thẻ ghi nhớ vị trí cuộn ngang.",
+    "unreleased": "Chọn một trong 53 tùy chọn ngôn ngữ và khu vực hoặc dùng ngôn ngữ Windows. Có hướng dẫn cho từng ngôn ngữ."
+  },
+  "privacy": {
+    "scope": "Cả hai phiên bản đều không cần tài khoản, không có quảng cáo hay công cụ phân tích sử dụng. Tài liệu, cài đặt và đường dẫn gần đây không được gửi cho nhà phát hành.",
+    "files": "Trình soạn thảo đọc các tệp bạn chọn. Explorer chuyển các đường dẫn đã chọn. Việc tìm, so sánh và tính giá trị băm diễn ra trên máy. Khi lưu có thể tạo tệp tạm trong thư mục đích. Mạng và đồng bộ tùy thuộc nhà cung cấp. Ứng dụng khác, lịch sử và tính năng đồng bộ có thể truy cập bảng tạm.",
+    "preferences": "Quyền truy cập Windows bảo vệ tệp XML đọc được chứa ngôn ngữ, chủ đề và tối đa 20 đường dẫn có thể gồm tên người dùng. Bản chạy không cần cài đặt có thể nhập cài đặt .NET. Bản Store có thể nhập cài đặt và lịch sử của bản chạy không cần cài đặt một lần.",
+    "control": "Hai bản lưu riêng. Xóa danh sách qua {recent} → {clear}. Để đặt lại, đóng trình soạn thảo và xóa tệp cài đặt tương ứng. Tài liệu vẫn còn.",
+    "services": "Cập nhật và chẩn đoán của Windows và Store tuân theo cài đặt và chính sách Microsoft. Liên kết trong {about} mở trình duyệt hoặc thư điện tử. Người nhận tại {support} thấy địa chỉ và nội dung thư. Tránh gửi dữ liệu nhạy cảm."
+  }
+}

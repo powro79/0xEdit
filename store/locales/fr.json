@@ -1,0 +1,58 @@
+{
+  "locale": "fr",
+  "site": {
+    "slogan": "Lisez entre les octets.",
+    "download": "Obtenir sur le Microsoft Store",
+    "features": "Fonctionnalités",
+    "news": "Nouveautés",
+    "source": "Code source",
+    "contact": "Contact",
+    "privacy": "Politique de confidentialité",
+    "explore": "Découvrir l’éditeur",
+    "free": "Gratuit pour Windows 10 et 11"
+  },
+  "shortDescription": "Comparez deux fichiers binaires côte à côte, modifiez les octets en hexadécimal ou en ASCII et lisez leurs valeurs numériques.",
+  "description": "À quel endroit deux fichiers commencent-ils à différer ? Ouvrez-les dans 0xEdit et passez directement d’une différence à la suivante. L’éditeur aligne les insertions et les suppressions pour que les octets identiques restent en face les uns des autres.\n\nModifiez une valeur en hexadécimal ou en ASCII. L’inspecteur l’affiche sous forme de nombre entier ou à virgule flottante. Recherchez une suite d’octets avec des jokers ou prévisualisez un motif avant de le répéter sur toute une sélection.\n\nExplorez l’en-tête du fichier PNG fourni en exemple ou ouvrez un fichier volumineux sans le charger entièrement en mémoire. Aucun compte n’est nécessaire.",
+  "features": [
+    "Insérez ou remplacez des octets en hexadécimal ou en ASCII.",
+    "Comparez deux fichiers côte à côte, y compris les modifications non enregistrées.",
+    "Recherchez du texte ou une suite d’octets avec des jokers.",
+    "Prévisualisez un motif hexadécimal avant de remplir la sélection.",
+    "Lisez les entiers et les nombres à virgule flottante dans les deux ordres d’octets.",
+    "Calculez l’empreinte SHA-256 d’une sélection ou du fichier entier."
+  ],
+  "keywords": [
+    "éditeur hexadécimal",
+    "éditeur binaire",
+    "comparaison de fichiers",
+    "octets",
+    "recherche hexadécimale",
+    "diff binaire",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Examinez l’en-tête d’un fichier PNG en hexadécimal et en ASCII.",
+    "compare": "Comparez deux fichiers et passez d’une différence à la suivante.",
+    "fill": "Vérifiez le motif répété avant de remplir la sélection.",
+    "search": "Repérez les octets recherchés et leur texte ASCII.",
+    "digest": "Calculez l’empreinte SHA-256 du fichier.",
+    "dark": "Examinez les valeurs et la répartition des octets en mode sombre."
+  },
+  "releases": {
+    "1.0.0": "Édition en hexadécimal ou en ASCII, recherche, comparaison et calcul SHA-256.",
+    "1.1.0": "Fenêtre plus compacte, thèmes pastel clair et sombre et modes d’édition dans la barre d’état.",
+    "1.2.0": "Ouvrez plusieurs fichiers dans l’éditeur actif depuis l’Explorateur ou la ligne de commande.",
+    "1.3.0": "Alignez les insertions et suppressions, recherchez avec ??, retrouvez les fichiers récents et choisissez parmi 24 palettes.",
+    "1.4.0": "La fenêtre « À propos » indique la version. Le thème et la liste des fichiers récents sont conservés quand vous déplacez l’exécutable portable.",
+    "1.5.0": "Prévisualisez un motif avec Ctrl+Shift+F et remplissez la sélection sans changer sa taille. Une annulation suffit. Réécrire les mêmes octets préserve l’historique. La comparaison gère mieux les octets de remplissage répétés.",
+    "1.6.0": "Faites glisser un onglet pour le déplacer. Maintenez-le au bord pour faire défiler la barre ou appuyez sur Esc pour annuler. La molette et les flèches font défiler les onglets sans changer de fichier. Survolez un nom dans la liste pour voir son chemin. Chaque onglet conserve sa position de défilement horizontal.",
+    "unreleased": "Choisissez l’une des 53 options de langue et de région ou utilisez la langue de Windows. Le guide est disponible dans chaque langue."
+  },
+  "privacy": {
+    "scope": "Sous Windows, les éditions portable et Microsoft Store de 0xEdit fonctionnent sans compte, sans publicité et sans outil intégré de mesure d’audience. Le logiciel ne transmet à son éditeur ni vos documents, ni vos préférences, ni les chemins des fichiers récents.",
+    "files": "Le logiciel lit les fichiers sélectionnés pour les modifier, les comparer ou les analyser. La recherche d’octets, la comparaison et le calcul des empreintes se font sur votre ordinateur. Dans l’Explorateur Windows, « {explorer} » transmet les chemins sélectionnés au logiciel sur votre ordinateur. Vous choisissez où enregistrer vos fichiers. Le logiciel peut créer un fichier temporaire à côté du fichier de destination. Les lecteurs réseau et les dossiers synchronisés dépendent des paramètres du serveur ou du service utilisé. D’autres applications, l’historique du presse-papiers ou la synchronisation peuvent accéder aux éléments copiés dans le presse-papiers de Windows.",
+    "preferences": "Votre profil Windows conserve la langue, le thème de couleurs ainsi que les chemins de 20 fichiers récents au maximum. Ces chemins peuvent inclure votre nom d’utilisateur. Le fichier XML de paramètres est lisible en clair et protégé par les droits d’accès de Windows. L’édition portable peut importer les paramètres d’un ancien profil utilisateur .NET.",
+    "control": "L’édition du Store peut importer une fois les paramètres et la liste des fichiers récents de l’édition portable. Chaque édition conserve ensuite sa propre copie. Dans chacune, ouvrez {recent} puis choisissez {clear} pour vider la liste. Pour réinitialiser les préférences, fermez le logiciel et supprimez le fichier de paramètres correspondant. Vos documents restent intacts.",
+    "services": "Windows et le Microsoft Store gèrent leurs mises à jour et diagnostics selon vos paramètres et la déclaration de confidentialité de Microsoft. Les liens de {about} ouvrent votre navigateur ou votre messagerie. Pour toute question ou demande, écrivez à {support}. Le destinataire reçoit votre adresse électronique et les informations que vous envoyez. Évitez de joindre du contenu sensible."
+  }
+}

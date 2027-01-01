@@ -1,0 +1,56 @@
+{
+  "locale": "id",
+  "site": {
+    "slogan": "Temukan perbedaan hingga satu bita.",
+    "download": "Dapatkan di Microsoft Store",
+    "features": "Fitur",
+    "news": "Yang baru",
+    "source": "Kode sumber",
+    "contact": "Kontak",
+    "privacy": "Kebijakan privasi",
+    "explore": "Jelajahi editor",
+    "free": "Gratis untuk Windows 10 dan 11"
+  },
+  "shortDescription": "Bandingkan dua berkas biner berdampingan, lompat ke bagian yang berbeda, dan sunting bita dalam heksadesimal atau ASCII.",
+  "description": "Di mana kedua berkas mulai berbeda? Buka keduanya di 0xEdit. Bagian yang sama tetap sejajar meskipun ada bita yang disisipkan atau dihapus. Tekan F7 untuk beralih ke perbedaan berikutnya.\n\nPeriksa kepala berkas PNG contoh. Cari urutan meski beberapa bita belum diketahui dan lihat pratinjau pola berulang sebelum mengisi bagian terpilih.",
+  "features": [
+    "Sisipkan atau timpa bita dalam heksadesimal atau ASCII.",
+    "Bandingkan juga perubahan yang belum disimpan.",
+    "Cari teks atau gunakan ?? untuk satu bita apa pun.",
+    "Isi bagian terpilih tanpa mengubah ukuran berkas.",
+    "Baca bilangan bulat dan titik mengambang dalam kedua urutan bita.",
+    "Hitung SHA-256 pilihan atau seluruh berkas."
+  ],
+  "keywords": [
+    "editor heksadesimal",
+    "editor biner",
+    "bandingkan file",
+    "pencarian byte",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Kepala PNG dalam heksadesimal dan ASCII.",
+    "compare": "Perbedaan dua berkas.",
+    "fill": "Pratinjau pola AA 55.",
+    "search": "Bita pembentuk kata Aurora.",
+    "digest": "SHA-256 seluruh berkas.",
+    "dark": "Sebaran bita dalam mode gelap."
+  },
+  "releases": {
+    "1.0.0": "Penyuntingan bita, pencarian, perbandingan, dan SHA-256.",
+    "1.1.0": "Jendela ringkas serta tema terang dan gelap.",
+    "1.2.0": "Buka beberapa berkas dari File Explorer atau baris perintah di jendela aktif.",
+    "1.3.0": "Perbandingan sejajar, karakter pengganti ??, berkas terbaru, dan 24 palet.",
+    "1.4.0": "Nomor versi di informasi aplikasi. Tema dan daftar berkas terbaru tetap tersimpan saat Anda memindahkan edisi portabel.",
+    "1.5.0": "Gunakan Ctrl+Shift+F untuk melihat pratinjau dan mengisi bagian terpilih. Urungkan pengisian dalam satu langkah. Riwayat dan perbandingan pola isian diperbaiki.",
+    "1.6.0": "Seret tab untuk mengatur urutannya. Gulir dengan roda tetikus atau panah tanpa berpindah berkas. Daftar menampilkan jalur dan tiap tab mengingat posisi gulir horizontal.",
+    "unreleased": "Pilih dari 53 opsi bahasa dan wilayah atau gunakan bahasa Windows. Panduan tersedia dalam tiap bahasa."
+  },
+  "privacy": {
+    "scope": "Kedua edisi berjalan tanpa akun, iklan, atau analitik penggunaan. Dokumen, preferensi, dan jalur terbaru tidak dikirim ke penerbit.",
+    "files": "Editor membaca berkas yang Anda pilih. File Explorer meneruskan jalur berkas tersebut. Pencarian, perbandingan, dan penghitungan hash berlangsung lokal. Berkas sementara dapat dibuat di folder tujuan. Jaringan dan sinkronisasi mengikuti pengaturan penyedia. Aplikasi lain, riwayat, dan sinkronisasi bisa mengakses papan klip.",
+    "preferences": "Izin Windows melindungi berkas XML yang dapat dibaca. Berkas ini memuat bahasa, tema, dan hingga 20 jalur yang mungkin memuat nama pengguna. Edisi portabel bisa mengimpor pengaturan .NET dan edisi Store bisa sekali mengimpor pengaturan serta riwayat edisi portabel.",
+    "control": "Salinan disimpan terpisah. Kosongkan daftar lewat {recent} → {clear}. Untuk menyetel ulang, tutup editor dan hapus berkas pengaturan terkait. Dokumen tetap ada.",
+    "services": "Pembaruan dan diagnostik Windows dan Store mengikuti pengaturan dan kebijakan Microsoft. Tautan di {about} membuka peramban atau aplikasi surel. Penerima di {support} melihat alamat dan pesan Anda. Hindari data sensitif."
+  }
+}

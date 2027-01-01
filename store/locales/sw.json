@@ -1,0 +1,56 @@
+{
+  "locale": "sw",
+  "site": {
+    "slogan": "Ona tofauti ya kila baiti.",
+    "download": "Pata kwenye Microsoft Store",
+    "features": "Vipengele",
+    "news": "Mapya",
+    "source": "Msimbo chanzo",
+    "contact": "Mawasiliano",
+    "privacy": "Sera ya faragha",
+    "explore": "Gundua kihariri",
+    "free": "Bila malipo kwa Windows 10 na 11"
+  },
+  "shortDescription": "Linganisha faili mbili za jozi sambamba, ruka kutoka tofauti moja hadi nyingine na uhariri baiti kwa heksadesimali au ASCII.",
+  "description": "Faili mbili zinaanza kutofautiana wapi? Zifungue katika 0xEdit. Hata ukiongeza au kufuta baiti, sehemu zinazofanana hukaa sambamba. Bonyeza F7 kwenda kwenye tofauti inayofuata.\n\nChunguza kichwa cha faili ya mfano ya PNG. Tafuta mfuatano hata kama hujui baadhi ya baiti na uone ruwaza inayojirudia kabla ya kujaza sehemu uliyochagua.",
+  "features": [
+    "Ingiza baiti au andika juu yake kwa heksadesimali au ASCII.",
+    "Linganisha hata mabadiliko ambayo hujahifadhi.",
+    "Tafuta maandishi au tumia ?? kuwakilisha baiti yoyote moja.",
+    "Jaza sehemu bila kubadili ukubwa wa faili.",
+    "Soma namba kamili na za nukta inayoelea kwa mipangilio yote miwili ya baiti.",
+    "Kokotoa SHA-256 ya sehemu au faili nzima."
+  ],
+  "keywords": [
+    "kihariri cha heksadesimali",
+    "faili za jozi",
+    "linganisha faili",
+    "tafuta baiti",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Kichwa cha PNG katika heksadesimali na ASCII.",
+    "compare": "Tofauti za faili mbili.",
+    "fill": "Onyesho la awali la ruwaza ya AA 55.",
+    "search": "Baiti za neno Aurora.",
+    "digest": "SHA-256 ya faili nzima.",
+    "dark": "Mgawanyo wa baiti katika hali nyeusi."
+  },
+  "releases": {
+    "1.0.0": "Kuhariri baiti, kutafuta, kulinganisha na SHA-256.",
+    "1.1.0": "Dirisha dogo pamoja na mandhari angavu na yenye giza.",
+    "1.2.0": "Fungua faili kadhaa katika dirisha lililopo kupitia Explorer au mstari wa amri.",
+    "1.3.0": "Ulinganisho sambamba, kibadala ??, faili za hivi karibuni na paleti 24.",
+    "1.4.0": "Namba ya toleo kwenye maelezo ya programu. Ukihamisha toleo linalobebeka, mandhari ya rangi na orodha ya faili za hivi karibuni hubaki.",
+    "1.5.0": "Jaza kwa Ctrl+Shift+F na utendue kwa hatua moja. Historia na ulinganisho wa baiti zinazojirudia vimeboreshwa.",
+    "1.6.0": "Buruta vichupo kuvipanga. Sogeza kwa gurudumu au mishale bila kubadili faili. Orodha huonyesha njia na kila kichupo hukumbuka mahali ulipofikia uliposogeza mwonekano kwa mlalo.",
+    "unreleased": "Chagua kati ya mipangilio 53 ya lugha na eneo au fuata Windows. Kuna mwongozo kwa kila lugha."
+  },
+  "privacy": {
+    "scope": "Matoleo yote mawili hayahitaji akaunti, hayana matangazo wala uchanganuzi wa matumizi. Hati, mapendeleo na njia za faili za hivi karibuni hazitumwi kwa mchapishaji.",
+    "files": "Explorer hupitisha njia ulizochagua. Utafutaji, ulinganisho na ukokotoaji wa hashi hufanyika kwenye kompyuta yako. Faili ya muda inaweza kuundwa katika folda lengwa. Mtandao na usawazishaji hutegemea mtoa huduma. Programu nyingine, historia na usawazishaji zinaweza kufikia ubao wa kunakili.",
+    "preferences": "Ruhusa za Windows hulinda XML inayosomeka yenye lugha, mandhari na hadi njia 20 zinazoweza kuwa na jina la mtumiaji. Toleo linalobebeka linaweza kuleta mipangilio ya .NET. Toleo la Microsoft Store linaweza kuleta mipangilio na historia ya toleo linalobebeka mara moja tu.",
+    "control": "Nakala hubaki tofauti. Futa orodha kupitia {recent} → {clear}. Ili kuweka upya, funga kihariri na ufute faili husika ya mipangilio. Hati zako hubaki.",
+    "services": "Masasisho na uchunguzi wa Windows na Store hufuata mipangilio na sera ya Microsoft. Viungo vya {about} hufungua kivinjari au barua pepe. Mpokeaji wa {support} huona anwani na ujumbe wako. Epuka taarifa nyeti."
+  }
+}

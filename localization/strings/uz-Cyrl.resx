@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windows учун ўн олтилик муҳаррир</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII панелига фақат 0 дан 127 гача кодли белгиларни киритиш мумкин.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Алмашиш буферидаги иккилик маълумотлар тўлиқ эмас.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Алмашиш буферидаги иккилик маълумотлар узунлиги нотўғри.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Буферга нусхалаш учун кўпи билан 16 MiB танланг.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Байтларни жойлаштириш</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Алмашиш буфери</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>{0} ҳақида</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Танлаш…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Бекор қилиш</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Ёпиш</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Электрон почта</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Тўлдириш</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Ўтиш</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>MIT лицензияси асосида тарқатилади.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Кейинги</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Олдинги</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Танлаш</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Веб-сайт</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Байтларни ёнма-ён таққослаш</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Киритилган ва ўчирилган қисмларни текислаш</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Текислаш текширилмоқда…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Мос блоклар қидирилмоқда…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Ўтиш пайтида таққосланаётган байтлар ўзгарди.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Таққослаш учун иккита файл танланг.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Чапдаги файлни танланг</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Ўнгдаги файлни танланг</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Фарқли байтлар: {0:N0} · Оралиқлар: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Фарқли байтлар</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (дискда)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- байт йўқлигини билдиради</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Файллар бир хил.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Чапдаги файл</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Чапдаги файлни танлаш</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Таққослаш оралиғи топилмади.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Кейинги фарқ (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Таққослаш учун файл очиш</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Олдинги фарқ (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Оралиқ {0:N0} · Чап {1} · Ўнг {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Таққосланадиган файлларни ўқиб бўлмади.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Ўнгдаги файл</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Ўнгдаги файлни танлаш</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Охиридаги мос байтлар текширилмоқда…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (очиқ варақ)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Файлларни таққослаш</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Таққосланмоқда…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Танланган қисмни тўлдириш пайтида ҳужжат ўзгарди.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Натижа ҳужжатнинг максимал узунлигидан ошади.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Ҳаммасини алмаштириш пайтида ҳужжат ўзгарди.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Нусха олиш</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Кесиш</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Ўчириш</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Киритиш режими</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Жойлаштириш</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Қайта бажариш</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Ҳаммасини танлаш</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Амални бекор қилиш</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Explorer буйруғини қўшиш ёки янгилаш</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>{0} билан таҳрирлаш</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Explorer буйруғини олиб ташлаш</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Барча файллар</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Файл ўзгарди</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Охирги файллар рўйхатини тозалаш</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Бу файл бошқа варақда очилган. Ўша варақни ёпинг ёки бошқа ном танланг.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Намунани очиш</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Чиқиш</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Explorer билан интеграция</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Янги</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Муҳаррирда очилмаган файлни танланг.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Очиш…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Иккилик файлни очиш</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Файлни очиш</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Дискдаги файл ўзгарди. Устига шу варақдаги байтлар ёзилсинми?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Охирги файллар</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Сақлаш</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Бошқа ном билан сақлаш…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Иккилик файлни сақлаш</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>{0} файлидаги ўзгаришлар сақлансинми?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Файлни сақлаш</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Танланган қисмни сақлаш</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Танланган қисмни бошқа ном билан сақлаш…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Танланган байтларни сақлаш</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Номсиз {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Ўн олтилик ва ASCII муҳаррири</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Блокни танлаш</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Блок камида битта байтдан иборат бўлиши ва файл чегарасидан чиқмаслиги керак.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Блок узунлиги (байт)</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} байт</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} байт</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Ўн олтилик байтлар</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>SHA-256 ни ҳисоблаш…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Мавжуд байтлар текширилмоқда…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Ўнлик</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 хеши</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>0–9 ва A–F ўн олтилик рақамларидан фойдаланинг.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Файлни очинг (Ctrl+O) ёки шу ерга ташланг.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Файл охири</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Бутун файл</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Файлдаги силжиш</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Танланган қисмни тўлдириш</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Силжишга ўтиш</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Ҳисобланмоқда…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>СИЛЖИШ (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Ўн олтилик</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Маълумотлар таҳлилчиси</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Охирги такрорлашда {1:N0} байтдан фақат {0:N0} байт сиғади.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Узунлик (байт)</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Ўринбосар белгилар ниқоби нотўғри.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Силжиш</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>0 дан {0} гача силжишни киритинг.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Ҳар байт учун иккита ўн олтилик рақам киритинг.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Ўн олтилик намуна</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Олдиндан кўриш</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Саноқ тизими асоси</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Намуна танланган қисм охиригача такрорланади.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Камида битта ўн олтилик байт киритинг.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Сатрдаги байтлар</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Танланган: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Танлов боши: {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>Ҳар сатрда {0} B</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Бошланғич силжиш</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Ўн олтилик кўриниш</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Бутун байт учун иккита ўн олтилик рақам ёки ?? ишлатинг.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Ҳар бир байт учун иккита ўн олтилик рақам ёки ?? киритинг.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Аввал юқори разрядли байт</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Маълумотлар таҳлилчисини ёпиш</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>ЖОРИЙ БАЙТ</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Байтлар тақсимоти</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Биринчи байтлар: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Аввал қуйи разрядли байт</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Байтлар тартиби</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Тил</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Windows тилидан фойдаланиш</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Таҳрир</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Ёрдам</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Қидирув</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Кўриниш</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Очиш сўрови нотўғри.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Ишлаётган муҳаррир очиш сўровини қабул қилмади.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Ҳаммасини алмаштириш</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Барча мосликларда алмаштирувчи байтлар аллақачон бор.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Мослик манзили: {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Матнни {0} кодлашида киритинг. Катта ва кичик ҳарфлар фарқланади.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Қидирувни ёпиш</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Қидирувни ёпиш (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Бўш қийматга алмаштирсангиз, мос байтлар ўчирилади.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Қидирув матнида {0} кодлай олмайдиган белги бор.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Топиш</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Барча мосликлар қидирилмоқда… Бекор қилиш учун Esc тугмасини босинг.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Қидирув формати</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Ўн олтилик байтларни киритинг. Исталган байт учун ?? ишлатинг, масалан, 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Мос байтларни ўчириш учун бўш қолдиринг.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Қидирув ва алмаштириш қийматлари бир хил.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Қидирув қиймати нотўғри.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Алмаштириш қиймати нотўғри.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} та мослик</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} та мослик</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Кейингисини топиш</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Кейинги мослик</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Бу файлда мослик топилмади.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Алмаштириш параметрларини кўрсатиш</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Олдингисини топиш</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Олдинги мослик</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Алмаштириш</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Алмаштириш матнида {0} кодлай олмайдиган белги бор.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} та алмаштириш</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} та алмаштириш</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>{0} манзилидаги битта мослик алмаштирилди.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Алмаштириш қиймати</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Қидирув қийматини киритинг.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>{0} манзилидаги мосликда алмаштирувчи байтлар аллақачон мавжуд.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Қидирилмоқда…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Қидирув қиймати</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Қуйидагига алмаштириш</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Созламалар файли банд.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Намуна файли</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Киритиш</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Ўзгартирилган</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Устига ёзиш</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Сақланган</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Барча очиқ файллар</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Варақни ёпиш</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Варақлар қаторини чапга суриш</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Янги файл</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Кейинги варақ</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Очиқ файллар</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Олдинги варақ</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Варақлар қаторини ўнгга суриш</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Ҳаво</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Куз</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Оқ-қора</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Рождество</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Шаҳар</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Классик</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Қишлоқ</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS кўк ранги</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Тўқ</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Чўл</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Ер</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Пасха</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Унсурлар</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Олов</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Ўрмон</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Яшил фосфор</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Ҳеллоуин</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Байрамлар</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Оч</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Ярим тун</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Тоғ</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Янги йил</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Жойлар</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Севишганлар куни</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Мавзу созламасини сақлаб бўлмади</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Денгиз</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Фасллар</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Сепия</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Баҳор</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Ёз</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Ранг мавзуси</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Сув</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Қиш</value>
+  </data>
+</root>

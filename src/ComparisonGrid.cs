@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Drawing;
 using System.IO;
@@ -12,6 +13,7 @@ namespace ZeroXEdit
         private readonly Font mono = Theme.Mono(10), small = Theme.Mono(9), header = Theme.Ui(8, true);
         private readonly VScrollBar scroll = new VScrollBar { Dock = DockStyle.Right, TabStop = false };
         private FileComparison comparison;
+        private readonly int headerWidth;
         private int columns = 8;
         private long topRow;
         private bool syncing;
@@ -24,7 +26,8 @@ namespace ZeroXEdit
                      ControlStyles.OptimizedDoubleBuffer, true);
             TabStop = true;
             BackColor = Theme.Paper;
-            AccessibleName = "Side-by-side byte comparison";
+            AccessibleName = Ui.Text["Compare.Accessible"];
+            headerWidth = Theme.CaptionWidth(Ui.Text["Hex.Header"], header) + Theme.D(8);
             Controls.Add(scroll);
             scroll.ValueChanged += delegate {
                 if (syncing) return;
@@ -34,7 +37,10 @@ namespace ZeroXEdit
             };
         }
         private const int ScrollLimit = 1000000000;
-        private int Gutter { get { return Theme.D(comparison != null && comparison.Length > uint.MaxValue ? 153 : 91); } }
+        private int Gutter
+        {
+            get { return Math.Max(headerWidth, Theme.D(comparison != null && comparison.Length > uint.MaxValue ? 153 : 91)); }
+        }
         private int RowHeight { get { return Math.Max(Theme.D(24), mono.Height + Theme.D(3)); } }
         private int HeaderHeight { get { return Theme.D(33); } }
         private int Half { get { return (ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 2 * Gutter) / 2; } }
@@ -114,7 +120,7 @@ namespace ZeroXEdit
             g.Clear(BackColor);
             if (comparison == null)
             {
-                Theme.Text(g, "Choose two files to compare.", Font, Theme.Muted, ClientRectangle, TextFormatFlags.HorizontalCenter);
+                Theme.Text(g, Ui.Text["Compare.Choose"], Font, Theme.Muted, ClientRectangle, TextFormatFlags.HorizontalCenter);
                 return;
             }
             int rows = Math.Max(0, (Height - HeaderHeight + RowHeight - 1) / RowHeight);
@@ -139,7 +145,8 @@ namespace ZeroXEdit
         private void DrawOffsets(Graphics g, int x, long first, short[] cells, bool leftSide)
         {
             Theme.Fill(g, Theme.Surface, new Rectangle(x, 0, Gutter, Height));
-            Theme.Text(g, "OFFSET (h)", header, Theme.Muted, new Rectangle(x + Theme.D(6), 0, Gutter, HeaderHeight));
+            Theme.Text(g, Ui.Text["Hex.Header"], header, Theme.Muted,
+                new Rectangle(x + Theme.D(6), 0, Gutter - Theme.D(8), HeaderHeight));
             for (int i = 0; i < cells.Length; i += columns)
             {
                 int j = i;

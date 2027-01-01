@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.IO;
 using System.Reflection;
@@ -18,6 +19,11 @@ namespace ZeroXEdit
         [STAThread]
         private static void Main(string[] args)
         {
+            string language = null;
+            try { language = Preferences.LoadLanguage(); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            Ui.Start(language);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             ExternalOpen.ResolvePaths(args);

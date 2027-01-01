@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Šešioliktainė rengyklė sistemai „Windows“</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII srityje galima įvesti ženklus, kurių kodai yra nuo 0 iki 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Iškarpinėje trūksta dalies dvejetainių duomenų.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Netinkamas dvejetainių duomenų ilgis iškarpinėje.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Norėdami kopijuoti į iškarpinę, pažymėkite ne daugiau kaip 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Įdėti baitus</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Iškarpinė</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Apie „{0}“</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Naršyti…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Atsisakyti</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Užverti</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>El. paštas</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Užpildyti</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Eiti į</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Išleista pagal MIT licenciją.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Kitas</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Ankstesnis</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Pažymėti</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Svetainė</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Baitų palyginimas greta</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Sulygiuoti įterptas ir ištrintas dalis</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Tikrinamas lygiavimas…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Ieškoma sutampančių blokų…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Naršant pasikeitė lyginami baitai.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Pasirinkite du failus, kuriuos norite palyginti.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Pasirinkti kairįjį failą</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Pasirinkti dešinįjį failą</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Skirtingi baitai: {0:N0} · Intervalai: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Skirtingi baitai</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (diske)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>Ženklas -- žymi trūkstamą baitą</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Failai vienodi.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Kairysis failas</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Naršyti ieškant kairiojo failo</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Nenurodytas palyginimo intervalas.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Kitas skirtumas (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Atverti palyginimo failą</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Ankstesnis skirtumas (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Intervalas Nr. {0:N0} · Kairėje {1} · Dešinėje {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Nepavyko perskaityti lyginamų failų.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Dešinysis failas</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Naršyti ieškant dešiniojo failo</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Tikrinami sutampantys baitai pabaigoje…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (atverta kortelė)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Palyginti failus</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Lyginama…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Pildant pažymėtą sritį dokumentas pasikeitė.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Rezultatas viršija didžiausią leistiną dokumento ilgį.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Keičiant visus atitikmenis dokumentas pasikeitė.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopijuoti</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Iškirpti</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Ištrinti</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Įterpimo veiksena</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Įdėti</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Grąžinti</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Pažymėti viską</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Atšaukti</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Pridėti arba atnaujinti failų naršyklės komandą</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Redaguoti naudojant „{0}“</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Pašalinti failų naršyklės komandą</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Visi failai</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Failas pasikeitė</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Valyti istoriją</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Šis failas atvertas kitoje kortelėje. Užverkite ją arba pasirinkite kitą pavadinimą.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Atverti pavyzdį</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Išeiti</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Integracija su failų naršykle</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Naujas</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Pasirinkite failą, kuris nėra atvertas rengyklėje.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Atverti…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Atverti dvejetainį failą</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Atverti failą</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Failas diske pasikeitė. Pakeisti jį šios kortelės baitais?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Paskiausi failai</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Įrašyti</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Įrašyti kaip…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Įrašyti dvejetainį failą</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Įrašyti „{0}“ pakeitimus?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Įrašyti failą</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Įrašyti pažymėtą sritį</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Įrašyti pažymėtą sritį kaip…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Įrašyti pažymėtus baitus</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Be pavadinimo {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Šešioliktainių ir ASCII duomenų rengyklė</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Pažymėti bloką</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Bloke turi būti bent vienas baitas ir visas blokas turi tilpti faile.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Bloko ilgis baitais</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>{0:N0} baitai</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} baitas</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} baitų</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Šešioliktainiai baitai</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Apskaičiuoti SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Tikrinami esami baitai…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Dešimtainė</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 maišos reikšmė</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Naudokite šešioliktainius skaitmenis 0–9 ir A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Atverkite failą (Ctrl+O) arba nuvilkite jį čia.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Failo pabaiga</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Visas failas</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Poslinkis faile</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Užpildyti pažymėtą sritį</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Eiti į poslinkį</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Skaičiuojama…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>POSLINKIS (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Šešioliktainė</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Duomenų inspektorius</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Paskutinės kartotės baitų skaičius: {0:N0} iš {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Ilgis baitais</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Netinkama pakaitos simbolių kaukė.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Poslinkis</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Įveskite poslinkį nuo 0 iki {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Kiekvienam baitui įveskite du šešioliktainius skaitmenis.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Šešioliktainis šablonas</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Peržiūra</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Skaičiavimo sistemos pagrindas</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Šablonas kartojamas iki pažymėtos srities pabaigos.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Įveskite bent vieną šešioliktainį baitą.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Baitų eilutėje</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Pažymėta: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Pažymėta ties {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / eil.</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Pradinis poslinkis</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Šešioliktainis rodinys</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Visam baitui naudokite du šešioliktainius skaitmenis arba ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Kiekvienam baitui įveskite du šešioliktainius skaitmenis arba ??.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Reikšmingiausias baitas pirmas</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Užverti duomenų inspektorių</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>DABARTINIS BAITAS</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Baitų pasiskirstymas</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Pirmieji baitai: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Mažiausiai reikšmingas baitas pirmas</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Baitų tvarka</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Kalba</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Naudoti „Windows“ kalbą</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Taisa</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Failas</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Žinynas</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Paieška</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Rodymas</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Netinkama atvėrimo užklausa.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Veikianti rengyklė nepriėmė užklausos atverti failą.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Pakeisti visus</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Visuose atitikmenyse jau yra pakaitos baitai.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Atitikmuo ties {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Įveskite „{0}“ koduotės tekstą. Skiriamos didžiosios ir mažosios raidės.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Užverti paiešką</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Užverti paiešką (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Keičiant tuščia reikšme ištrinami sutampantys baitai.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Ieškomame tekste yra ženklas, kurio negalima užkoduoti „{0}“ koduote.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Ieškoti</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Ieškoma visų atitikmenų… Norėdami atsisakyti, paspauskite Esc.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Paieškos formatas</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Įveskite šešioliktainius baitus. Bet kurį baitą žymėkite ??, pvz., 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Palikite tuščią, jei norite ištrinti sutampančius baitus.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Paieškos ir pakaitos reikšmės vienodos.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Netinkama paieškos reikšmė.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Netinkama pakaitos reikšmė.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>{0:N0} atitikmenys</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} atitikmuo</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} atitikmenų</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Ieškoti kito</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Kitas atitikmuo</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Šiame faile atitikmenų nėra.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Rodyti keitimo parinktis</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Ieškoti ankstesnio</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Ankstesnis atitikmuo</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Pakeisti</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Pakaitos tekste yra ženklas, kurio negalima užkoduoti „{0}“ koduote.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>{0:N0} pakeitimai</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} pakeitimas</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} pakeitimų</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Pakeistas vienas atitikmuo ties {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Pakaitos reikšmė</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Įveskite paieškos reikšmę.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Atitikmenyje ties {0} jau yra pakaitos baitai.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Ieškoma…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Paieškos reikšmė</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Kuo pakeisti</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Nuostatų failas užimtas.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Failo pavyzdys</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Įterpimas</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Pakeista</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Perrašymas</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Įrašyta</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Visi atverti failai</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Užverti kortelę</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Slinkti korteles kairėn</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Naujas failas</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Kita kortelė</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Atverti failai</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Ankstesnė kortelė</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Slinkti korteles dešinėn</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Oras</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Ruduo</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Juoda ir balta</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Kalėdos</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Miestas</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klasikinė</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Kaimas</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS mėlyna</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Tamsi</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Dykuma</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Žemė</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Velykos</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Stichijos</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Ugnis</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Miškas</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Žalias fosforas</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Helovinas</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Šventės</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Šviesi</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Vidurnaktis</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Kalnas</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Naujieji metai</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Vietos</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Valentino diena</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Nepavyko įrašyti temos nuostatos</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Jūra</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Metų laikai</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sepija</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Pavasaris</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Vasara</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Spalvų tema</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Vanduo</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Žiema</value>
+  </data>
+</root>

@@ -1,0 +1,57 @@
+{
+  "locale": "pt-PT",
+  "site": {
+    "slogan": "Descubra as diferenças, byte a byte.",
+    "download": "Obter na Microsoft Store",
+    "features": "Funcionalidades",
+    "news": "Novidades",
+    "source": "Código-fonte",
+    "contact": "Contacto",
+    "privacy": "Política de privacidade",
+    "explore": "Conheça o editor",
+    "free": "Grátis para Windows 10 e 11"
+  },
+  "shortDescription": "Compare ficheiros binários, edite bytes em hexadecimal ou ASCII e verifique os valores numéricos.",
+  "description": "Um byte a mais mudou o resto do ficheiro? Abra as duas versões no 0xEdit. A comparação alinha inserções e eliminações para manter os segmentos iguais lado a lado. Use F7 para ir à próxima diferença.\n\nExplore o cabeçalho do PNG de exemplo. Procure uma sequência mesmo sem saber todos os bytes e veja como um padrão se repete antes de preencher a seleção.",
+  "features": [
+    "Insira ou substitua bytes em hexadecimal ou ASCII.",
+    "Compare até as alterações ainda não guardadas.",
+    "Pesquise texto ou use ?? para representar um byte qualquer.",
+    "Verifique o preenchimento sem alterar o tamanho do ficheiro.",
+    "Leia inteiros e valores de vírgula flutuante nas duas ordens de bytes.",
+    "Calcule o SHA-256 da seleção ou de todo o ficheiro."
+  ],
+  "keywords": [
+    "editor hexadecimal",
+    "editor binário",
+    "comparar ficheiros",
+    "visualizador de bytes",
+    "pesquisa hexadecimal",
+    "diff binário"
+  ],
+  "captions": {
+    "header": "Cabeçalho PNG em hexadecimal e ASCII.",
+    "compare": "Diferenças entre as duas versões.",
+    "fill": "Pré-visualização do padrão AA 55.",
+    "search": "Bytes do texto “Aurora”.",
+    "digest": "SHA-256 de todo o ficheiro.",
+    "dark": "Distribuição dos bytes no modo escuro."
+  },
+  "releases": {
+    "1.0.0": "Edição em hexadecimal e ASCII, pesquisa, comparação e SHA-256.",
+    "1.1.0": "Janela compacta e temas claros e escuros.",
+    "1.2.0": "Abra vários ficheiros na janela ativa pelo Explorador ou pela linha de comandos.",
+    "1.3.0": "Comparação alinhada, caráter universal ??, ficheiros recentes e 24 paletas.",
+    "1.4.0": "A versão aparece em Acerca de 0xEdit. Ao mover o executável portátil, mantém o tema e a lista de ficheiros recentes.",
+    "1.5.0": "Com Ctrl+Shift+F, pré-visualize o padrão e preencha a seleção sem alterar o tamanho. Anule o preenchimento num só passo. Melhorias no histórico e na comparação de preenchimentos.",
+    "1.6.0": "Arraste os separadores para mudar a ordem. Use a roda do rato ou as setas sem trocar de ficheiro. Veja os caminhos na lista. Cada separador mantém a posição de deslocamento horizontal.",
+    "unreleased": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma."
+  },
+  "privacy": {
+    "scope": "As edições portátil e da Microsoft Store dispensam conta e não incluem anúncios nem ferramentas de análise de uso. O 0xEdit não envia documentos, preferências ou caminhos recentes ao programador.",
+    "files": "O editor lê os ficheiros que selecionar. O Explorador transmite os caminhos escolhidos. Pesquisa, comparação e cálculo de hashes são locais. Ao guardar, o editor pode criar um ficheiro temporário na pasta de destino. Rede e sincronização dependem do fornecedor. Outras aplicações, o histórico e a sincronização podem aceder à área de transferência.",
+    "preferences": "O Windows utiliza permissões de acesso para proteger um ficheiro XML legível com idioma, tema e até 20 caminhos recentes, que podem conter o seu nome de utilizador. A edição portátil pode importar definições do .NET e a da Store pode importar uma vez as definições e o histórico da portátil.",
+    "control": "Cada edição mantém a sua cópia. Limpe a lista em {recent} → {clear}. Para redefinir as preferências, feche o editor e elimine o ficheiro de configuração correspondente. Os documentos são preservados.",
+    "services": "A Microsoft gere atualizações e diagnósticos do Windows e da Store de acordo com as suas definições e a política da Microsoft. As hiperligações em {about} abrem o navegador ou a aplicação de correio. Ao escrever para {support}, partilha o seu endereço e a mensagem. Evite dados confidenciais."
+  }
+}

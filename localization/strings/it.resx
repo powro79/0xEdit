@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Editor esadecimale per Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Il riquadro ASCII accetta codici di carattere da 0 a 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Dati binari incompleti negli Appunti.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Lunghezza dei dati binari negli Appunti non valida.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Seleziona fino a 16 MiB da copiare negli Appunti.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Incolla byte</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Appunti</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Informazioni su {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Sfoglia…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Riempi</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Vai a</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Rilasciato sotto licenza MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Successivo</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Precedente</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Seleziona</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Sito web</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Confronto di byte affiancati</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Allinea inserimenti ed eliminazioni</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Controllo dell'allineamento…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Alla ricerca di blocchi corrispondenti…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>I byte confrontati sono cambiati durante la navigazione.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Scegli due file da confrontare.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Scegli il file di sinistra</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Scegli il file di destra</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Byte diversi: {0:N0} · Intervalli: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Byte diversi</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (disco)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- indica un byte mancante</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>I file sono identici.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>File di sinistra</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Cerca il file di sinistra</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Intervallo di confronto mancante.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Prossima differenza (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Apri file di confronto</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Differenza precedente (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Intervallo {0:N0} · Sinistra {1} · Destra {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Impossibile leggere i file di confronto.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>File di destra</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Cerca il file di destra</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Controllo dei byte corrispondenti alla fine…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (in una scheda aperta)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Confronta file</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Confronto…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Il documento è cambiato durante il riempimento della selezione.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Il risultato supera la lunghezza massima del documento.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Il documento è cambiato durante la sostituzione di tutte le corrispondenze.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Taglia</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Modalità di inserimento</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Incolla</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Seleziona tutto</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Aggiungi o aggiorna il comando di Esplora file</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Modifica con {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Rimuovi il comando di Esplora file</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Tutti i file</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Il file è stato modificato</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Cancella cronologia</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Questo file è aperto in un'altra scheda. Chiudi la scheda o scegli un nome diverso.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Apri un esempio</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Integrazione con Esplora file</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Scegli un file che non è aperto nell'editor.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Apri…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Apri file binario</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Apri il file</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Il file sul disco è cambiato. Sostituirlo con i byte in questa scheda?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>File recenti</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Salva con nome…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Salva file binario</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Salvare le modifiche a {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Salva il file</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Salva la selezione</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Salva la selezione come…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Salva byte selezionati</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Senza titolo {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Editor esadecimale e ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Seleziona blocco</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Il blocco deve contenere almeno un byte e non superare i limiti del file.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Lunghezza del blocco in byte</value>
+  </data>
+  <data name="Hex.Bytes.many" xml:space="preserve">
+    <value>{0:N0} byte</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} byte</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} byte</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Byte esadecimali</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Calcola SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Controllo dei byte esistenti…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Decimale</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Digest SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Usa le cifre esadecimali 0–9 e A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Apri un file (Ctrl+O) o trascinane uno qui.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Fine del file</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>L'intero file</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Offset del file</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Riempi selezione</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Vai all’offset</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Calcolo…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>OFFSET (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Esadecimale</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Ispettore dati</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Nell’ultima ripetizione c’è spazio solo per {0:N0} byte su {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Lunghezza in byte</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Maschera con caratteri jolly non valida.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Offset</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Inserisci un offset da 0 a {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Inserisci due cifre esadecimali per byte.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Sequenza esadecimale</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Anteprima</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Base numerica</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>La sequenza si ripete fino alla fine della selezione.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Inserisci almeno un byte esadecimale.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Byte per riga</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Selezione: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Selezione a {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / riga</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Offset di inizio</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Vista esadecimale</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Usa due cifre esadecimali o ?? per un intero byte.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Inserisci due cifre esadecimali o ?? per byte.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Big-endian</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Chiudi l’ispettore dati</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>BYTE CORRENTE</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Distribuzione dei byte</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Primi byte: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Little-endian</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Ordine dei byte</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Usa la lingua di Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Aiuto</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Visualizza</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Richiesta di apertura non valida.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>L’editor in esecuzione non ha accettato la richiesta di apertura.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Sostituisci tutto</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Tutte le corrispondenze contengono già i byte di sostituzione.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Corrispondenza a {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Inserisci il testo in {0}. La ricerca distingue maiuscole e minuscole.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Chiudi la ricerca</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Chiudi ricerca (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Una sostituzione vuota elimina i byte corrispondenti.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Il testo di ricerca contiene un carattere che {0} non può codificare.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Trova</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Ricerca di tutte le corrispondenze… Esc per annullare.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Formato di ricerca</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Inserisci byte esadecimali. Usa ?? per un byte qualsiasi, ad es. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Lascia vuoto il campo per eliminare i byte corrispondenti.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Ricerca e sostituzione sono identiche.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Valore di ricerca non valido.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Valore di sostituzione non valido.</value>
+  </data>
+  <data name="Search.Matches.many" xml:space="preserve">
+    <value>{0:N0} corrispondenze</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} corrispondenza</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} corrispondenze</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Trova successivo</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Corrispondenza successiva</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Nessuna corrispondenza in questo file.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Mostra opzioni di sostituzione</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Trova precedente</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Corrispondenza precedente</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Sostituisci</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Il testo sostitutivo contiene un carattere che {0} non può codificare.</value>
+  </data>
+  <data name="Search.Replaced.many" xml:space="preserve">
+    <value>{0:N0} sostituzioni</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} sostituzione</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} sostituzioni</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Sostituita una corrispondenza a {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Valore di sostituzione</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Inserisci un valore di ricerca.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>La corrispondenza a {0} contiene già i byte di sostituzione.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Ricerca…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Valore di ricerca</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Sostituisci con</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Il file delle impostazioni è occupato.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>File di esempio</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Inserisci</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Modificato</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Sovrascrivi</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Salvato</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Tutti i file aperti</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Chiudi scheda</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Scorri le schede verso sinistra</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Nuovo file</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Scheda successiva</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>File aperti</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Scheda precedente</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Scorri le schede verso destra</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Aria</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Autunno</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Bianco e nero</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Natale</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Città</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Campagna</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Blu DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Deserto</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Terra</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Pasqua</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Elementi</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Fuoco</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Foresta</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Fosforo verde</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Festività</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Mezzanotte</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Montagna</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Capodanno</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Luoghi</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>San Valentino</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Impossibile salvare la preferenza del tema</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Mare</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Stagioni</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Seppia</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Primavera</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Estate</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Tema colori</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Acqua</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Inverno</value>
+  </data>
+</root>

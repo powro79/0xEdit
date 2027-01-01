@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -10,7 +11,7 @@ namespace ZeroXEdit
         private readonly Font title = Theme.Ui(10, true), label = Theme.Ui(9), caption = Theme.Ui(8, true),
                               value = Theme.Mono(9), byteFont = Theme.Mono(27, true), binaryFont = Theme.Mono(11);
         private readonly ComboBox order = new ComboBox();
-        private readonly PaneCloseButton close = new PaneCloseButton("Close data inspector");
+        private readonly PaneCloseButton close = new PaneCloseButton(Ui.Text["Inspector.Close"]);
         internal event Action CloseRequested;
         private readonly ToolTip tips = new ToolTip();
         private EditorTab tab;
@@ -26,18 +27,33 @@ namespace ZeroXEdit
                 return order.SelectedIndex == 1;
             }
         }
+        internal void RefreshLanguage()
+        {
+            AccessibleName = Ui.Text["Hex.Inspector"];
+            close.AccessibleName = Ui.Text["Inspector.Close"];
+            tips.SetToolTip(close, close.AccessibleName);
+            order.AccessibleName = Ui.Text["Inspector.Order"];
+            int selected = order.SelectedIndex;
+            order.Items[0] = Ui.Text["Inspector.Little"];
+            order.Items[1] = Ui.Text["Inspector.Big"];
+            order.SelectedIndex = selected;
+            order.RightToLeft = Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
+            PositionControls();
+            Invalidate();
+        }
+
         internal Inspector()
         {
             DoubleBuffered = true;
             BackColor = Theme.Surface;
             AutoScroll = true;
-            AccessibleName = "Data inspector";
+            AccessibleName = Ui.Text["Hex.Inspector"];
             AutoScrollMinSize = new Size(0, Theme.D(586));
             order.Font = Theme.Ui(9);
             order.DropDownStyle = ComboBoxStyle.DropDownList;
-            order.Items.AddRange(new object[] { "Little endian", "Big endian" });
+            order.Items.AddRange(new object[] { Ui.Text["Inspector.Little"], Ui.Text["Inspector.Big"] });
             order.SelectedIndex = 0;
-            order.AccessibleName = "Byte order";
+            order.AccessibleName = Ui.Text["Inspector.Order"];
             order.FlatStyle = FlatStyle.Flat;
             order.SelectedIndexChanged += delegate
             {
@@ -59,14 +75,23 @@ namespace ZeroXEdit
         }
         private void PositionControls()
         {
-            order.SetBounds(Math.Max(Theme.D(86), ClientSize.Width - Theme.D(138)), Theme.D(157) + AutoScrollPosition.Y,
-                            Theme.D(118), Theme.D(27));
+            // A vertical scrollbar takes space from long byte-order labels. Give up
+            // the side margins before abbreviating a selected value.
+            int preferred = Math.Max(Theme.CaptionWidth((string)order.Items[0], order.Font),
+                                     Theme.CaptionWidth((string)order.Items[1], order.Font))
+                            + SystemInformation.VerticalScrollBarWidth + Theme.D(6);
+            int width = Math.Max(1, Math.Min(ClientSize.Width - Theme.D(8),
+                                            Math.Max(ClientSize.Width - Theme.D(36), preferred)));
+            int margin = (ClientSize.Width - width) / 2;
+            order.SetBounds(margin, Theme.D(161) + AutoScrollPosition.Y,
+                            width, Theme.D(27));
+            order.DropDownWidth = Math.Max(order.Width, preferred);
             close.SetBounds(ClientSize.Width - Theme.D(32), Theme.D(6) + AutoScrollPosition.Y, Theme.D(24), Theme.D(24));
         }
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
-            if (order != null && close != null)
+            if (order != null && order.Items.Count == 2 && close != null)
                 PositionControls();
             Invalidate();
         }
@@ -98,11 +123,11 @@ namespace ZeroXEdit
             g.SmoothingMode = SmoothingMode.AntiAlias;
             int w = ClientSize.Width, left = Theme.D(18), right = w - Theme.D(18), sy = AutoScrollPosition.Y;
             Theme.Rule(g, Theme.Line, 0, 0, 0, Height);
-            Theme.Text(g, "Data inspector", title, Theme.Ink, new Rectangle(Theme.D(12), sy, w - Theme.D(52), Theme.D(36)));
+            Theme.Text(g, Ui.Text["Hex.Inspector"], title, Theme.Ink, new Rectangle(Theme.D(12), sy, w - Theme.D(52), Theme.D(36)));
             Theme.Rule(g, Theme.Line, 0, sy + Theme.D(36) - 1, w, sy + Theme.D(36) - 1);
             int cardY = sy + Theme.D(48);
             Theme.Round(g, Theme.InspectorCard, new Rectangle(left, cardY, right - left, Theme.D(86)), Theme.D(7));
-            Theme.Text(g, "CURRENT BYTE", caption, Theme.Muted,
+            Theme.Text(g, Ui.Text["Inspector.Current"], caption, Theme.Muted,
                        new Rectangle(left + Theme.D(14), cardY + Theme.D(9), right - left - Theme.D(20), Theme.D(20)));
             Theme.Text(g, current.Length == 0 ? "—" : current[0].ToString("X2"), byteFont, Theme.Ink,
                        new Rectangle(left + Theme.D(12), cardY + Theme.D(28), Theme.D(85), Theme.D(51)));
@@ -110,8 +135,8 @@ namespace ZeroXEdit
                        Theme.Accent,
                        new Rectangle(left + Theme.D(85), cardY + Theme.D(31), right - left - Theme.D(98), Theme.D(48)),
                        TextFormatFlags.Right);
-            Theme.Text(g, "Byte order", label, Theme.Muted,
-                       new Rectangle(left, sy + Theme.D(150), Theme.D(79), Theme.D(36)));
+            Theme.Text(g, Ui.Text["Inspector.Order"], label, Theme.Muted,
+                       new Rectangle(left, sy + Theme.D(136), right - left, Theme.D(23)));
             Theme.Rule(g, Theme.Line, left, sy + Theme.D(193), right, sy + Theme.D(193));
             for (int i = 0; i < Names.Length; i++)
             {
@@ -123,7 +148,7 @@ namespace ZeroXEdit
             }
             int div = sy + Theme.D(451);
             Theme.Rule(g, Theme.Line, left, div, right, div);
-            Theme.Text(g, "Byte distribution", title, Theme.Ink,
+            Theme.Text(g, Ui.Text["Inspector.Distribution"], title, Theme.Ink,
                        new Rectangle(left, div + Theme.D(8), right - left, Theme.D(32)));
             int peak = 1;
             foreach (int n in bins)
@@ -144,7 +169,7 @@ namespace ZeroXEdit
                        TextFormatFlags.Right);
             long nBytes = tab == null ? 0 : Math.Min(65536, tab.Document.Length);
             Theme.Text(g,
-                       (tab != null && tab.Document.Length > nBytes ? "First " : "") + nBytes.ToString("N0") + " bytes",
+                       tab != null && tab.Document.Length > nBytes ? Ui.Text.Format("Inspector.First", nBytes) : Ui.Text.Count("Hex.Bytes", nBytes),
                        label, Theme.Muted, new Rectangle(left, floor + Theme.D(23), chartW, Theme.D(21)));
         }
         protected override void Dispose(bool disposing)

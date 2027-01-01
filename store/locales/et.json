@@ -1,0 +1,56 @@
+{
+  "locale": "et",
+  "site": {
+    "slogan": "Loe baitide vahelt.",
+    "download": "Hangi Microsoft Store’ist",
+    "features": "Funktsioonid",
+    "news": "Uuendused",
+    "source": "Lähtekood",
+    "contact": "Kontakt",
+    "privacy": "Privaatsuspõhimõtted",
+    "explore": "Tutvu redaktoriga",
+    "free": "Tasuta Windows 10 ja 11 jaoks"
+  },
+  "shortDescription": "Võrdle binaarfaile kõrvuti, liigu erinevuste vahel ja muuda baite kuueteistkümnend- või ASCII-vaates.",
+  "description": "Kus kaks faili lahku lähevad? Ava need 0xEditis. Võrdlus arvestab lisatud ja kustutatud baite, nii et kattuvad osad jäävad kõrvuti. Järgmise erinevuse leiad klahviga F7.\n\nUuri PNG-näidisfaili päist. Otsi jada ka siis, kui mõni bait on teadmata, ja vaata enne valiku täitmist korduvat mustrit.",
+  "features": [
+    "Lisa või kirjuta baite üle kuueteistkümnend- või ASCII-vaates.",
+    "Võrdle ka salvestamata muudatusi.",
+    "Otsi teksti või tähista suvaline bait märkidega ??.",
+    "Täida valik faili pikkust muutmata.",
+    "Loe täis- ja ujukomaarve mõlemas baidijärjestuses.",
+    "Arvuta valiku või faili SHA-256 räsi."
+  ],
+  "keywords": [
+    "heksaredaktor",
+    "binaarredaktor",
+    "failide võrdlus",
+    "baidid",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "PNG-päis ja ASCII-vaade.",
+    "compare": "Failide erinevused.",
+    "fill": "Mustri AA 55 eelvaade.",
+    "search": "Sõna Aurora baidid.",
+    "digest": "Faili SHA-256 räsi.",
+    "dark": "Baitide jaotus tumedal taustal."
+  },
+  "releases": {
+    "1.0.0": "Baitide muutmine, otsing, võrdlus ja SHA-256.",
+    "1.1.0": "Kompaktne aken, hele ja tume kujundus.",
+    "1.2.0": "Ava faile samas aknas Explorerist või käsurealt.",
+    "1.3.0": "Joondatud võrdlus, metamärk ??, viimatised failid ja 24 värvipaletti.",
+    "1.4.0": "Versioon teabeaknas. Kaasaskantava versiooni teisaldamisel säilivad kujundus ja viimatiste failide loend.",
+    "1.5.0": "Täida valik klahvidega Ctrl+Shift+F ja võta täitmine korraga tagasi. Täiustatud ajalugu ja täitebaitide võrdlus.",
+    "1.6.0": "Lohista vahekaardid sobivasse järjekorda. Keri ratta või nooltega faili vahetamata. Loend näitab failiteid. Iga vahekaart jätab meelde horisontaalse kerimisasendi.",
+    "unreleased": "Vali 53 keele- ja piirkonnavaliku seast või kasuta Windowsi keelt. Juhend on igas keeles."
+  },
+  "privacy": {
+    "scope": "Kumbki väljaanne ei vaja kontot ega sisalda reklaame või kasutusanalüüsi. Dokumente, sätteid ja failiteid ei saadeta väljaandjale.",
+    "files": "Redaktor loeb valitud faile. File Explorer edastab valitud failiteed. Otsing, võrdlus ja räsimine toimuvad arvutis. Sihtkausta võib tekkida ajutine fail. Võrku ja sünkroonimist haldab teenusepakkuja. Lõikelauale võivad pääseda muud rakendused, ajalugu ja sünkroonimine.",
+    "preferences": "Windowsi õigused kaitsevad loetavat XML-faili keele, kujunduse ja kuni 20 teega, mis võivad sisaldada kasutajanime. Kaasaskantav versioon võib importida .NET-i sätted, Store’i versioon ühekordselt selle sätted ja ajaloo.",
+    "control": "Koopiad on eraldi. Tühjenda loend valikuga {recent} → {clear}. Lähtestamiseks sulge redaktor ja kustuta vastav sätete fail. Dokumendid säilivad.",
+    "services": "Windowsi ja Store’i värskendustele ja diagnostikale kehtivad sinu sätted ja Microsofti põhimõtted. Lingid menüüs {about} avavad brauseri või meili. Kirja saaja aadressil {support} näeb aadressi ja sõnumit. Väldi tundlikke andmeid."
+  }
+}

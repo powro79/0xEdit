@@ -1,0 +1,56 @@
+{
+  "locale": "mt",
+  "site": {
+    "slogan": "Aqra bejn il-bytes.",
+    "download": "Niżżel minn Microsoft Store",
+    "features": "Karatteristiċi",
+    "news": "X’hemm ġdid",
+    "source": "Kodiċi tas-sors",
+    "contact": "Kuntatt",
+    "privacy": "Politika tal-privatezza",
+    "explore": "Esplora l-editur",
+    "free": "B’xejn għal Windows 10 u 11"
+  },
+  "shortDescription": "Qabbel żewġ fajls binarji ħdejn xulxin, aqbeż minn differenza għal oħra u editja l-bytes f’format eżadeċimali jew ASCII.",
+  "description": "Fejn tibda d-differenza? Iftaħ iż-żewġ fajls f’0xEdit. It-tqabbil iqis il-bytes miżjuda u mħassra biex il-partijiet li jaqblu jibqgħu ħdejn xulxin. Agħfas F7 għad-differenza li jmiss.\n\nEżamina l-intestatura tal-PNG tal-eżempju. Fittex sekwenza anki jekk ma tafx il-bytes kollha u ara kif se jirrepeti ruħu l-mudell qabel timla l-għażla.",
+  "features": [
+    "Daħħal jew ikteb fuq bytes f’format eżadeċimali jew ASCII.",
+    "Qabbel anki bidliet li għadek ma ssejvjajtx.",
+    "Fittex test jew uża ?? għal kwalunkwe byte.",
+    "Imla l-għażla bla ma tbiddel id-daqs tal-fajl.",
+    "Aqra numri sħaħ u b’punt varjabbli fiż-żewġ ordnijiet tal-bytes.",
+    "Ikkalkula SHA-256 għall-għażla jew għall-fajl kollu."
+  ],
+  "keywords": [
+    "editur eżadeċimali",
+    "editur binarju",
+    "tqabbil ta’ fajls",
+    "tiftix ta’ bytes",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Intestatura PNG u dehra ASCII.",
+    "compare": "Differenzi bejn żewġ fajls.",
+    "fill": "Dehra minn qabel ta’ AA 55.",
+    "search": "Il-bytes tal-kelma Aurora.",
+    "digest": "SHA-256 tal-fajl.",
+    "dark": "Distribuzzjoni tal-bytes fil-modalità skura."
+  },
+  "releases": {
+    "1.0.0": "Editjar tal-bytes, tfittxija, tqabbil u SHA-256.",
+    "1.1.0": "Tieqa iżgħar u temi ċari u skuri.",
+    "1.2.0": "Iftaħ fajls fit-tieqa attiva minn Explorer jew mil-linja tal-kmand.",
+    "1.3.0": "Tqabbil allinjat, il-karattru speċjali ??, fajls riċenti u 24 paletta.",
+    "1.4.0": "In-numru tal-verżjoni jidher fit-tagħrif dwar l-app. Meta tmexxi l-edizzjoni portabbli, jinżammu t-tema u l-lista tal-fajls reċenti.",
+    "1.5.0": "Imla b’Ctrl+Shift+F u reġġa’ l-bidla lura f’pass wieħed. Titjib fl-istorja u fit-tqabbil tal-mili.",
+    "1.6.0": "Iġbed it-tabs biex tibdel l-ordni. Skrollja bir-rota jew bil-vleġeġ bla ma taqleb il-fajl. Il-lista turi l-mogħdijiet u kull tab iżżomm il-pożizzjoni tal-iskrolljar orizzontali.",
+    "unreleased": "Agħżel minn 53 għażla ta’ lingwa u reġjun jew segwi Windows. Hemm gwida f’kull lingwa."
+  },
+  "privacy": {
+    "scope": "Iż-żewġ edizzjonijiet jaħdmu bla kont, reklami jew analiżi tal-użu. Id-dokumenti, il-preferenzi u l-mogħdijiet riċenti ma jintbagħtux lill-pubblikatur.",
+    "files": "Explorer jgħaddi l-mogħdijiet magħżula. It-tfittxija, it-tqabbil u l-kalkolu tal-hash isiru lokalment. Jista’ jinħoloq fajl temporanju fil-folder tad-destinazzjoni. In-netwerk u s-sinkronizzazzjoni jiddependu mill-fornitur. Apps oħra, l-istorja u s-sinkronizzazzjoni jistgħu jaċċessaw il-clipboard.",
+    "preferences": "Il-permessi ta’ Windows jipproteġu XML li jinqara bil-lingwa, it-tema u sa 20 mogħdija li jistgħu jinkludu isem l-utent. L-edizzjoni portabbli tista’ timporta settings ta’ .NET u dik tal-Microsoft Store tista’ timporta s-settings u l-istorja tal-edizzjoni portabbli darba biss.",
+    "control": "Il-kopji jibqgħu separati. Naddaf il-lista minn {recent} → {clear}. Biex tirrisettja, agħlaq l-editur u ħassar il-fajl tas-settings korrispondenti. Id-dokumenti jibqgħu.",
+    "services": "L-aġġornamenti u d-dijanjostika ta’ Windows u Store isegwu s-settings u l-politika ta’ Microsoft. Il-links f’{about} jiftħu l-browser jew il-posta. Min jirċievi l-messaġġ f’{support} jara l-indirizz u l-kontenut. Evita data sensittiva."
+  }
+}

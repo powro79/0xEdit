@@ -1,0 +1,56 @@
+{
+  "locale": "sv",
+  "site": {
+    "slogan": "Hitta skillnaden, byte för byte.",
+    "download": "Hämta från Microsoft Store",
+    "features": "Funktioner",
+    "news": "Nyheter",
+    "source": "Källkod",
+    "contact": "Kontakt",
+    "privacy": "Integritetspolicy",
+    "explore": "Utforska redigeraren",
+    "free": "Gratis för Windows 10 och 11"
+  },
+  "shortDescription": "Jämför binärfiler sida vid sida, hoppa mellan skillnader och redigera byte i hex eller ASCII.",
+  "description": "Var skiljer sig filerna åt? Öppna båda i 0xEdit. Infogade och borttagna byte får egna mellanrum så att lika delar hamnar bredvid varandra. Gå till nästa skillnad med F7.\n\nProva med PNG-exemplet. Läs filhuvudet, sök efter en följd där vissa byte är okända och förhandsgranska ett mönster innan du fyller markeringen.",
+  "features": [
+    "Infoga eller skriv över byte i hex eller ASCII.",
+    "Jämför även osparade ändringar.",
+    "Sök efter text eller ange ?? för valfri byte.",
+    "Fyll en markering utan att ändra filstorleken.",
+    "Läs heltal och flyttal i båda byteordningarna.",
+    "Beräkna SHA-256 för markeringen eller hela filen."
+  ],
+  "keywords": [
+    "hexredigerare",
+    "binärredigerare",
+    "jämför filer",
+    "hexeditor",
+    "binär jämförelse"
+  ],
+  "captions": {
+    "header": "PNG-huvud i hex och ASCII.",
+    "compare": "Skillnader mellan två filer.",
+    "fill": "Förhandsvisning av AA 55.",
+    "search": "Bytesekvensen för Aurora.",
+    "digest": "Filens SHA-256.",
+    "dark": "Bytefördelning i mörkt läge."
+  },
+  "releases": {
+    "1.0.0": "Redigering i hex och ASCII, sökning, jämförelse och SHA-256.",
+    "1.1.0": "Kompakt fönster och ljusa och mörka teman.",
+    "1.2.0": "Öppna flera filer i samma fönster från Utforskaren eller kommandoraden.",
+    "1.3.0": "Justerad jämförelse, jokertecknet ??, senaste filer och 24 färgpaletter.",
+    "1.4.0": "Versionsnummer under Om. Temat och listan över senaste filer finns kvar när du flyttar den portabla utgåvan.",
+    "1.5.0": "Fyll med Ctrl+Shift+F och ångra i ett steg. Bättre historik och jämförelse av utfyllnad.",
+    "1.6.0": "Dra flikar för att ändra ordningen. Rulla med hjul eller pilar utan att byta fil. Listan visar sökvägar. Varje flik minns hur långt du har rullat i sidled.",
+    "unreleased": "Välj bland 53 språk- och regionalternativ eller använd Windows-språket. Guider ingår på alla språk."
+  },
+  "privacy": {
+    "scope": "Den portabla utgåvan och Store-utgåvan saknar reklam och inbyggd användningsanalys. Inget konto krävs. Dokument, inställningar och senaste sökvägar skickas inte till utgivaren.",
+    "files": "Redigeraren läser de filer du väljer. Utforskaren lämnar över valda sökvägar. Sökning, jämförelse och hashning sker lokalt. En tillfällig fil kan skapas i målmappen. Leverantören styr nätlagring och synkning. Andra appar, historik och synkning kan komma åt Urklipp.",
+    "preferences": "Windows-behörigheter skyddar läsbar XML med språk, tema och upp till 20 sökvägar där användarnamnet kan ingå. Den portabla utgåvan kan importera .NET-inställningar. Store-utgåvan kan en gång hämta dess inställningar och historik.",
+    "control": "Kopiorna är separata. Rensa med {recent} → {clear}. Stäng programmet och ta bort respektive inställningsfil för att återställa utan att påverka dokumenten.",
+    "services": "Uppdateringar och diagnostik för Windows och Store följer dina inställningar och Microsofts policy. Länkar i {about} öppnar webbläsare eller e-post. Mottagaren på {support} ser adress och meddelande. Undvik känsliga uppgifter."
+  }
+}

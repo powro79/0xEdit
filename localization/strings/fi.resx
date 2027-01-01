@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Heksaeditori Windowsille</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII-ruutuun voi syöttää merkkejä, joiden koodi on 0–127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Leikepöydän binääritiedot ovat puutteelliset.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Leikepöydän binääritietojen pituus on virheellinen.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Valitse leikepöydälle kopioitavaksi enintään 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Liitä tavut</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Leikepöytä</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Tietoja sovelluksesta {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Selaa…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Sähköposti</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Täytä</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Siirry</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Julkaistu MIT-lisenssillä.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Valitse</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Verkkosivusto</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Tavujen rinnakkaisvertailu</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Kohdista lisäykset ja poistot</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Tarkistetaan kohdistusta…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Etsitään vastaavia lohkoja…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Verratut tavut muuttuivat selauksen aikana.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Valitse kaksi vertailtavaa tiedostoa.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Valitse vasen tiedosto</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Valitse oikea tiedosto</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Eroavia tavuja: {0:N0} · Alueita: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Eriävät tavut</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (levyllä)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- tarkoittaa puuttuvaa tavua</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Tiedostot ovat samat.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Vasen tiedosto</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Etsi vasen tiedosto</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Vertailualue puuttuu.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Seuraava ero (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Avaa vertailutiedosto</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Edellinen ero (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Alue {0:N0} · Vasen {1} · Oikea {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Vertailutiedostoja ei voitu lukea.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Oikea tiedosto</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Etsi oikea tiedosto</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Tarkistetaan lopun yhteisiä tavuja…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (avoin välilehti)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Vertaa tiedostoja</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Verrataan…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Asiakirja muuttui valintaa täytettäessä.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Tulos ylittää asiakirjan enimmäispituuden.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Asiakirja muuttui kaikkia osumia korvattaessa.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Leikkaa</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Poista</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Lisäystila</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Liitä</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Tee uudelleen</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Valitse kaikki</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Kumoa</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Lisää tai päivitä Resurssienhallinnan komento</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Muokkaa sovelluksella {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Poista Resurssienhallinnan komento</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Kaikki tiedostot</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Tiedosto muuttui</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Tyhjennä historia</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Tiedosto on auki toisessa välilehdessä. Sulje välilehti tai valitse toinen nimi.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Avaa esimerkki</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Lopeta</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Resurssienhallinnan integrointi</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Uusi</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Valitse tiedosto, joka ei ole auki editorissa.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Avaa…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Avaa binääritiedosto</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Avaa tiedosto</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Levyn tiedosto on muuttunut. Korvataanko se tämän välilehden tavuilla?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Viimeisimmät tiedostot</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Tallenna nimellä…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Tallenna binääritiedosto</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Tallennetaanko tiedoston {0} muutokset?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Tallenna tiedosto</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Tallenna valinta</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Tallenna valinta nimellä…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Tallenna valitut tavut</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Nimetön {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Heksa- ja ASCII-editori</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Valitse lohko</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Lohkossa on oltava vähintään yksi tavu ja sen on mahduttava tiedostoon.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Lohkon pituus tavuina</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} tavu</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} tavua</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Heksatavut</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Laske SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Tarkistetaan nykyisiä tavuja…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Desimaali</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256-tiiviste</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Käytä heksadesimaalinumeroita 0–9 ja A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Avaa tiedosto (Ctrl+O) tai pudota se tähän.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Tiedoston loppu</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Koko tiedosto</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Siirtymä tiedostossa</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Täytä valinta</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Siirry kohtaan</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Lasketaan…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>SIIRTYMÄ (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Heksadesimaali</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Tietojen tarkastelu</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Viimeiseen toistoon mahtuvat tavut: {0:N0} / {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Pituus tavuina</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Virheellinen yleismerkkimaski.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Siirtymä</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Anna siirtymä väliltä 0–{0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Anna kaksi heksadesimaalinumeroa tavua kohti.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Heksakuvio</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Esikatselu</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Kantaluku</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Kuviota toistetaan valinnan loppuun asti.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Syötä vähintään yksi tavu heksadesimaalimuodossa.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Tavuja rivillä</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Valittu: {0:N0} t</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Valinta kohdasta {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} t / rivi</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Alkusiirtymä</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Heksanäkymä</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Käytä koko tavulle kahta heksanumeroa tai merkintää ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Anna kaksi heksanumeroa tai ?? tavua kohti.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Merkitsevin tavu ensin</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Sulje tietojen tarkastelu</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>NYKYINEN TAVU</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Tavujakauma</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Ensimmäiset {0:N0} tavua</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Vähiten merkitsevä tavu ensin</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Tavujärjestys</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Käytä Windowsin kieltä</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Tiedosto</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Ohje</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Haku</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Näytä</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Virheellinen avauspyyntö.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Käynnissä oleva editori ei hyväksynyt avauspyyntöä.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Korvaa kaikki</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Kaikki osumat sisältävät jo korvaavat tavut.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Osuma kohdassa {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Kirjoita teksti käyttäen koodausta {0}. Kirjainkoko huomioidaan.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Sulje haku</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Sulje haku (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Tyhjä korvausarvo poistaa löytyneet tavut.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Hakutekstissä on merkki, jota koodaus {0} ei tue.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Etsi</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Etsitään kaikkia osumia… Peruuta painamalla Esc.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Hakumuoto</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Anna tavut heksamuodossa. Käytä mille tahansa tavulle merkintää ??, esim. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Jätä tyhjäksi, jos haluat poistaa löytyneet tavut.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Hakuarvo ja korvaava arvo ovat samat.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Virheellinen hakuarvo.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Virheellinen korvausarvo.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} osuma</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} osumaa</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Etsi seuraava</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Seuraava osuma</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Tiedostossa ei ole osumia.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Näytä korvausasetukset</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Etsi edellinen</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Edellinen osuma</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Korvaa</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Korvaavassa tekstissä on merkki, jota koodaus {0} ei tue.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} korvaus</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} korvausta</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Yksi osuma korvattiin kohdassa {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Korvaava arvo</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Syötä haettava arvo.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Kohdan {0} osuma sisältää jo korvaavat tavut.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Haetaan…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Haettava arvo</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Korvaava arvo</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Asetustiedosto on käytössä.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Esimerkkitiedosto</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Lisäys</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Muokattu</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Korvaus</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Tallennettu</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Kaikki avoimet tiedostot</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Sulje välilehti</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Vieritä välilehtiä vasemmalle</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Uusi tiedosto</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Seuraava välilehti</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Avoimet tiedostot</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Edellinen välilehti</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Vieritä välilehtiä oikealle</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Ilma</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Syksy</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Mustavalkoinen</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Joulu</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Kaupunki</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klassiset</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Maaseutu</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS-sininen</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Aavikko</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Maa</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Pääsiäinen</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Elementit</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Tuli</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Metsä</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Vihreä fosfori</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Juhlat</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Keskiyö</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Vuori</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Uusivuosi</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Paikat</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Ystävänpäivä</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Teeman tallentaminen epäonnistui</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Meri</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Vuodenajat</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Seepia</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Kevät</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Kesä</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Väriteema</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Vesi</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Talvi</value>
+  </data>
+</root>

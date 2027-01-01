@@ -1,0 +1,58 @@
+{
+  "locale": "de",
+  "site": {
+    "slogan": "Lesen Sie zwischen den Bytes.",
+    "download": "Aus dem Microsoft Store herunterladen",
+    "features": "Funktionen",
+    "news": "Neuerungen",
+    "source": "Quellcode",
+    "contact": "Kontakt",
+    "privacy": "Datenschutzerklärung",
+    "explore": "Editor erkunden",
+    "free": "Kostenlos für Windows 10 und 11"
+  },
+  "shortDescription": "Vergleichen Sie Binärdateien nebeneinander, bearbeiten Sie Bytes in Hex oder ASCII und prüfen Sie die zugehörigen Zahlenwerte.",
+  "description": "Wo unterscheiden sich zwei Dateien zum ersten Mal? Öffnen Sie beide in 0xEdit und springen Sie von Änderung zu Änderung. Beim Vergleich berücksichtigt der Editor eingefügte und gelöschte Bytes, sodass übereinstimmende Bereiche nebeneinanderstehen.\n\nBearbeiten Sie einen Wert in Hex oder ASCII. Der Dateninspektor zeigt ihn als Ganzzahl oder Gleitkommazahl an. Suchen Sie nach Bytefolgen mit Platzhaltern oder prüfen Sie in der Vorschau, wie ein Muster die Auswahl füllt.\n\nErkunden Sie den Dateikopf der mitgelieferten PNG-Datei oder öffnen Sie große Dateien, ohne sie vollständig in den Arbeitsspeicher zu laden. Sie benötigen kein Konto.",
+  "features": [
+    "Fügen Sie Bytes in Hex oder ASCII ein oder überschreiben Sie sie.",
+    "Vergleichen Sie zwei Dateien einschließlich ungespeicherter Änderungen.",
+    "Suchen Sie nach Text oder Bytefolgen mit Platzhaltern.",
+    "Prüfen Sie ein Hex-Muster in der Vorschau und füllen Sie die Auswahl.",
+    "Lesen Sie Ganzzahlen und Gleitkommazahlen in beiden Byte-Reihenfolgen.",
+    "Berechnen Sie den SHA-256-Hash der Auswahl oder der gesamten Datei."
+  ],
+  "keywords": [
+    "Hex-Editor",
+    "Binäreditor",
+    "Hexadezimal",
+    "Dateivergleich",
+    "Byteanzeige",
+    "Binärvergleich",
+    "Hex-Suche"
+  ],
+  "captions": {
+    "header": "Untersuchen Sie den PNG-Dateikopf in Hex und ASCII.",
+    "compare": "Vergleichen Sie zwei Dateien und springen Sie zwischen Unterschieden.",
+    "fill": "Prüfen Sie das wiederholte Muster vor dem Füllen der Auswahl.",
+    "search": "Suchen Sie eine Bytefolge und lesen Sie den zugehörigen ASCII-Text.",
+    "digest": "Berechnen Sie den SHA-256-Hash der Datei.",
+    "dark": "Prüfen Sie Bytewerte und ihre Verteilung im dunklen Modus."
+  },
+  "releases": {
+    "1.0.0": "Hex- und ASCII-Bearbeitung, Suche, Dateivergleich und SHA-256.",
+    "1.1.0": "Kompakteres Fenster, helle und dunkle Pastelltöne und Bearbeitungsmodus in der Statusleiste.",
+    "1.2.0": "Öffnen Sie mehrere Dateien über den Explorer oder die Befehlszeile im laufenden Editor.",
+    "1.3.0": "Einfügungen und Löschungen ausrichten, mit ?? suchen, zuletzt verwendete Dateien öffnen und aus 24 Farbpaletten wählen.",
+    "1.4.0": "Die Versionsnummer steht im Infodialog. Das Farbschema und die Liste der zuletzt verwendeten Dateien bleiben beim Verschieben der portablen Anwendung erhalten.",
+    "1.5.0": "Mit Ctrl+Shift+F können Sie ein Muster prüfen und die Auswahl ohne Längenänderung füllen. Ein Schritt macht alles rückgängig. Identisches Überschreiben erhält den Verlauf. Wiederholte Füllbytes werden genauer verglichen.",
+    "1.6.0": "Ordnen Sie Tabs durch Ziehen neu an. Am Rand scrollt die Tableiste weiter. Esc bricht ab. Mit Mausrad oder Pfeilen scrollen Sie ohne Dateiwechsel. Beim Zeigen auf einen Listeneintrag erscheint der Pfad. Jeder Tab merkt sich die horizontale Scrollposition.",
+    "unreleased": "Wählen Sie unter 53 Sprach- und Regionsoptionen oder übernehmen Sie die Windows-Sprache. Für jede Sprache gibt es eine Anleitung."
+  },
+  "privacy": {
+    "scope": "Microsoft Store und portable Windows-Version — Sie können 0xEdit ohne Konto nutzen. Der Editor enthält weder Werbung noch integrierte Analysewerkzeuge und übermittelt keine Dokumente, Einstellungen oder zuletzt verwendeten Dateipfade an den Herausgeber.",
+    "files": "Der Editor liest die Dateien, die Sie zum Bearbeiten, Vergleichen oder Analysieren auswählen. Die Suche nach Bytes, der Vergleich und die Berechnung von Hashwerten erfolgen auf Ihrem Computer. Mit „{explorer}“ übergibt der Windows-Explorer die ausgewählten Pfade an den Editor auf Ihrem Computer. Sie bestimmen den Speicherort. Beim Speichern kann neben der Zieldatei eine temporäre Datei entstehen. Für Netzlaufwerke und synchronisierte Ordner gelten die Einstellungen des Servers oder des Synchronisierungsdienstes. Andere Apps, der Zwischenablageverlauf oder die Synchronisierung können auf Daten zugreifen, die Sie in die Windows-Zwischenablage kopieren.",
+    "preferences": "Der Editor speichert die Sprache, das Farbschema und bis zu 20 zuletzt verwendete Dateipfade im Windows-Benutzerprofil. Die Pfade können Ihren Benutzernamen enthalten. Windows schützt die lesbare XML-Datei durch Konto- und Dateiberechtigungen. Die portable Version kann Einstellungen aus einem früheren .NET-Benutzerprofil übernehmen.",
+    "control": "Die Store-Version kann Einstellungen und die Liste der zuletzt verwendeten Dateien einmalig aus der portablen Version importieren. Danach führt jede Version eine eigene Kopie. Wählen Sie in jeder Version {recent} und dann {clear}, um die Liste zu leeren. Um die Einstellungen zurückzusetzen, schließen Sie den Editor und löschen Sie die entsprechende Einstellungsdatei. Ihre Dokumente bleiben erhalten.",
+    "services": "Windows und der Microsoft Store verwalten Updates und Diagnosedaten gemäß Ihren Einstellungen und der Datenschutzerklärung von Microsoft. Links unter {about} öffnen Ihren Browser oder Ihr E-Mail-Programm. Fragen und Anliegen richten Sie bitte an {support}. Der Empfänger erhält Ihre E-Mail-Adresse und die mitgeteilten Informationen. Bitte senden Sie keine vertraulichen Dokumentinhalte."
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "asset": "0xEdit.exe",
+    "body": "## Changes\n\n- Drag a tab to reorder it. Hold near either end of the row to reach hidden tabs, or press **Esc** to cancel.\n- Tabs stay on one row. Scroll over the row with the mouse wheel or use the left and right arrows to see more tabs without switching files.\n- Use the down arrow to see all open files. Hover over a name in the list to see its full path.\r\n- Switching files now restores each file's horizontal scroll position.\n\nDownload **0xEdit.exe** below to run the portable Windows editor. It requires .NET Framework 4.8.",
+    "name": "0xEdit v1.6.0",
+    "tag": "v1.6.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.6.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "## Changes\n\n- Use **Edit → Fill selection** (**Ctrl+Shift+F**) to preview and repeat a hex pattern such as `AA 55` across a selection. The file length stays the same, and **Ctrl+Z** undoes the entire fill.\n- Replacing bytes with identical values now preserves undo and redo history. Cancelling a fill also leaves that history intact.\n- Comparing files with repeated padding now shows overwritten bytes in place without introducing false gaps.\n\nDownload **0xEdit.exe** below to run the portable Windows editor. It requires .NET Framework 4.8.",
+    "name": "0xEdit v1.5.0",
+    "tag": "v1.5.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.5.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "## Changes\n\n- Help → About now shows the product version.\n- The colour theme and recent file history now live in `%LOCALAPPDATA%\\0xEdit\\settings.xml`. Moving or updating the executable keeps those preferences for your Windows account.\n- On first use, 0xEdit imports the previous .NET settings for this executable. If the executable moved, it looks for the most recently updated 0xEdit profile.\n\nDownload **0xEdit.exe** below to run the Windows editor. It requires .NET Framework 4.8.",
+    "name": "0xEdit v1.4.0",
+    "tag": "v1.4.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.4.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "## What’s new\n\n- Compare binary files with insertions and deletions aligned. Gaps show which side contains the extra bytes, and each pane displays its own file offsets. Same-offset comparison is also available.\n- Use `??` in a hex search to match any byte. Wildcards work with Find, Replace, and Replace All.\n- Reopen one of the last 20 files from **File → Recent files**, switch to its existing tab, or clear the history.\n- Choose from 24 grouped palettes under **View → Colour theme**.\n- Use **File → Explorer integration** to add or remove **Edit with 0xEdit** for your Windows account. On Windows 11 the command appears under **Show more options**.\n\n## Windows download\n\nDownload `0xEdit.exe` from the release assets. Requires Windows and .NET Framework 4.8.\n\nSHA-256 for `0xEdit.exe` is `628604ad94c5583e08f2c23af9ddd54841f6767ae437b79c3648429ce811ec5a`.\n",
+    "name": "0xEdit v1.3.0",
+    "tag": "v1.3.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.3.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "0xEdit now opens files from File Explorer or the command line in the running editor.\n\n- New files open in separate tabs. An already-open file selects its existing tab.\n- The running window is brought forward and restored if minimized. If 0xEdit is closed, opening a file starts it.\n- Command-line launches accept several files at once, including relative paths.\n\nDownload `0xEdit.exe` below and run it on Windows with .NET Framework 4.8.",
+    "name": "0xEdit 1.2.0",
+    "tag": "v1.2.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.2.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "0xEdit 1.1.0 adds pastel light and dark themes and a more compact editing window.\n\n- The toolbar has been removed. The status bar shows the active HEX or ASCII pane and the Insert or Overwrite mode. The bytes-per-row selector sits above the hex grid.\n- Updated tabs and the data inspector use the same visual style as u8Edit.\n- Help → About 0xEdit includes the project website and contact email.\n\nDownload `0xEdit.exe` below and run it on Windows with .NET Framework 4.8.\n\nThe Windows executable for this restored release was rebuilt and tested from the original v1.1.0 tag.",
+    "name": "0xEdit 1.1.0",
+    "tag": "v1.1.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.1.0"
+  },
+  {
+    "asset": "0xEdit.exe",
+    "body": "Download **0xEdit.exe** below and run it on Windows with .NET Framework 4.8 installed.\n\n- Edit binary files in hex or ASCII with 64-bit offsets, undo, and redo.\n- Find and replace hex bytes or text in seven character encodings.\n- Compare files side by side with differing bytes highlighted in pink.\n- Inspect numeric values in either byte order and calculate SHA-256 for a selection or an entire file.\n\n**SHA-256 for 0xEdit.exe** `8d3bf5d263c86924ecc4f99e97c5fc01a44da7a2990cd215b3c4b9e7f699afa2`\r\n",
+    "name": "0xEdit 1.0.0",
+    "tag": "v1.0.0",
+    "url": "https://github.com/powro79/0xEdit/releases/tag/v1.0.0"
+  }
+]

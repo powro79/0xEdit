@@ -1,0 +1,56 @@
+{
+  "locale": "uz-Latn",
+  "site": {
+    "slogan": "Har bir baytdagi farqni koʻring.",
+    "download": "Microsoft Store orqali olish",
+    "features": "Imkoniyatlar",
+    "news": "Yangiliklar",
+    "source": "Manba kodi",
+    "contact": "Aloqa",
+    "privacy": "Maxfiylik siyosati",
+    "explore": "Muharrir bilan tanishing",
+    "free": "Windows 10 va 11 uchun bepul"
+  },
+  "shortDescription": "Ikkilik fayllarni yonma-yon taqqoslang, farqlar orasida oʻting va baytlarni oʻn oltilik yoki ASCII rejimida tahrirlang.",
+  "description": "Ikki fayl qaysi joydan boshlab farqlanadi? Ikkalasini 0xEdit dasturida oching. Qoʻshilgan va oʻchirilgan baytlar hisobga olinadi, shuning uchun bir xil qismlar yonma-yon turadi. Keyingi farqqa F7 bilan oʻting.\n\nPNG namunasining sarlavhasini tekshiring. Ayrim baytlar nomaʼlum boʻlsa ham ketma-ketlikni qidiring va tanlangan qismni toʻldirishdan oldin takroriy namunani koʻring.",
+  "features": [
+    "Oʻn oltilik yoki ASCII rejimida bayt kiriting yoki ustiga yozing.",
+    "Saqlanmagan oʻzgarishlarni ham taqqoslang.",
+    "Matn qidiring yoki ixtiyoriy bayt uchun ?? yozing.",
+    "Fayl hajmini oʻzgartirmay tanlangan qismni toʻldiring.",
+    "Butun va suzuvchi nuqtali sonlarni ikkala bayt tartibida oʻqing.",
+    "Tanlangan qism yoki butun fayl uchun SHA-256 ni hisoblang."
+  ],
+  "keywords": [
+    "oʻn oltilik muharrir",
+    "ikkilik fayl",
+    "fayllarni taqqoslash",
+    "bayt qidirish",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "PNG sarlavhasi va ASCII koʻrinishi.",
+    "compare": "Ikki fayldagi farqlar.",
+    "fill": "AA 55 namunasini oldindan koʻrish.",
+    "search": "Aurora soʻzining baytlari.",
+    "digest": "Faylning SHA-256 qiymati.",
+    "dark": "Toʻq mavzuda baytlar taqsimoti."
+  },
+  "releases": {
+    "1.0.0": "Baytlarni tahrirlash, qidirish, taqqoslash va SHA-256.",
+    "1.1.0": "Ixcham oyna, och va toʻq mavzular.",
+    "1.2.0": "Explorer yoki buyruq satridan joriy oynada bir nechta fayl oching.",
+    "1.3.0": "Tekislangan taqqoslash, ?? belgisi, oxirgi fayllar va 24 ta ranglar toʻplami.",
+    "1.4.0": "Dastur haqidagi maʼlumotda versiya koʻrinadi. Koʻchma nashrni boshqa joyga koʻchirsangiz ham, rang mavzusi va oxirgi fayllar roʻyxati saqlanadi.",
+    "1.5.0": "Ctrl+Shift+F bilan toʻldiring va bir qadamda bekor qiling. Tarix va takroriy baytlar taqqoslanishi yaxshilandi.",
+    "1.6.0": "Varaqlarni sudrab tartiblang. Faylni almashtirmasdan gʻildirak yoki strelkalar bilan aylantiring. Roʻyxat yoʻllarni koʻrsatadi. Har bir varaq gorizontal aylantirish holatini eslab qoladi.",
+    "unreleased": "53 ta til va hudud variantidan birini yoki Windows tilini tanlang. Har bir tilda qoʻllanma bor."
+  },
+  "privacy": {
+    "scope": "Har ikkala nashrda ham hisob qaydnomasi talab qilinmaydi. Reklama va foydalanish tahlili yoʻq. Hujjatlar, sozlamalar va oxirgi fayl yoʻllari noshirga yuborilmaydi.",
+    "files": "Explorer tanlangan yoʻllarni uzatadi. Qidirish, taqqoslash va xeshni hisoblash kompyuterda bajariladi. Saqlash papkasida vaqtinchalik fayl yaratilishi mumkin. Tarmoq va sinxronlash provayderga bogʻliq. Boshqa ilovalar, tarix va sinxronlash almashish buferiga kira oladi.",
+    "preferences": "Windows ruxsatlari til, mavzu va foydalanuvchi nomi boʻlishi mumkin boʻlgan 20 tagacha yoʻl yozilgan oʻqish mumkin boʻlgan XML faylini himoya qiladi. Koʻchma nashr .NET sozlamalarini, Store nashri esa bir marta koʻchma nashr sozlamalari va tarixini olishi mumkin.",
+    "control": "Nusxalar alohida saqlanadi. Roʻyxatni {recent} → {clear} orqali tozalang. Tiklash uchun muharrirni yopib, tegishli sozlamalar faylini oʻchiring. Hujjatlar qoladi.",
+    "services": "Windows va Store yangilanishlari hamda diagnostikasi sozlamalar va Microsoft siyosatiga bogʻliq. {about} havolalari brauzer yoki pochtani ochadi. {support} manzilidagi oluvchi manzilingiz va xabaringizni koʻradi. Maxfiy maʼlumot yubormang."
+  }
+}

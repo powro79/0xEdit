@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Editor hexazecimal pentru Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Panoul ASCII acceptă coduri de caractere de la 0 la 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Date binare incomplete în clipboard.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Lungimea datelor binare din clipboard nu este validă.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Selectați cel mult 16 MiB pentru copiere în clipboard.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Lipește octeți</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Despre {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Răsfoiește…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Umple</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Salt la</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Publicat sub licența MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Anteriorul</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Selectează</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Site web</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Comparație în paralel, octet cu octet</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Aliniază inserările și ștergerile</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Se verifică alinierea…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Se caută blocuri identice…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Octeții comparați s-au modificat în timpul navigării.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Alegeți două fișiere de comparat.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Alege fișierul din stânga</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Alege fișierul din dreapta</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Octeți diferiți: {0:N0} · Intervale: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Octeți diferiți</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (disc)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- marchează un octet lipsă</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Fișierele sunt identice.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Fișier stânga</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Caută fișierul din stânga</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Lipsește intervalul de comparație.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Diferența următoare (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Deschide fișierul de comparat</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Diferența precedentă (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Interval {0:N0} · Stânga {1} · Dreapta {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Fișierele de comparat nu au putut fi citite.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Fișier dreapta</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Caută fișierul din dreapta</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Se verifică octeții identici de la final…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (filă deschisă)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Compară fișiere</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Se compară…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Documentul s-a modificat în timpul umplerii selecției.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Rezultatul depășește lungimea maximă a documentului.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Documentul s-a modificat în timpul înlocuirii tuturor aparițiilor.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Decupează</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Mod de inserare</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Lipește</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Refă</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Selectează tot</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Anulează ultima acțiune</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Adaugă sau actualizează comanda din Explorer</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Editează cu {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Elimină comanda din Explorer</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Toate fișierele</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Fișier modificat</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Șterge istoricul</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Fișierul este deschis în altă filă. Închideți fila sau alegeți alt nume.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Deschide exemplu</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Integrare cu Explorer</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Nou</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Alegeți un fișier care nu este deschis în editor.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Deschide…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Deschide fișier binar</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Deschide fișier</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Fișierul de pe disc s-a modificat. Îl înlocuiți cu octeții din această filă?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Fișiere recente</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Salvează ca…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Salvează fișierul binar</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Salvați modificările în {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Salvează fișierul</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Salvează selecția</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Salvează selecția ca…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Salvează octeții selectați</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Fără titlu {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Editor hexazecimal și ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Selectează bloc</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Blocul trebuie să conțină cel puțin un octet și să încapă în fișier.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Lungimea blocului în octeți</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>{0:N0} octeți</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} octet</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} de octeți</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Octeți hexazecimali</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Calculează SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Se verifică octeții existenți…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Zecimal</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Valoare hash SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Folosiți cifre hexazecimale 0–9 și A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Deschideți un fișier (Ctrl+O) sau plasați-l aici.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Sfârșitul fișierului</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Tot fișierul</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Deplasament în fișier</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Umple selecția</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Salt la deplasament</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Se calculează…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>DEPLASAMENT (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Hexazecimal</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Inspector de date</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Octeți care încap la ultima repetare: {0:N0} din {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Lungime în octeți</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Mască nevalidă de metacaractere.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Deplasament</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Introduceți un deplasament de la 0 la {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Introduceți două cifre hexazecimale pe octet.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Model hexazecimal</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Previzualizare</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Bază de numerație</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Modelul se repetă până la sfârșitul selecției.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Introduceți cel puțin un octet hexazecimal.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Octeți pe rând</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Selectat: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Selecție la {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / rând</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Deplasament inițial</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Vizualizare hexazecimală</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Folosiți două cifre hexazecimale sau ?? pentru un octet întreg.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Introduceți două cifre hexazecimale sau ?? pe octet.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Octetul cel mai semnificativ întâi</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Închide inspectorul de date</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>OCTET CURENT</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Distribuția octeților</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Primii octeți: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Octetul cel mai puțin semnificativ întâi</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Ordinea octeților</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Folosește limba Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Editare</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Fișier</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Vizualizare</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Solicitare de deschidere nevalidă.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Editorul în execuție nu a acceptat solicitarea de deschidere.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Înlocuiește tot</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Toate aparițiile conțin deja octeții de înlocuire.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Apariție la {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Introduceți text în {0}. Căutarea distinge majusculele de minuscule.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Închide căutarea</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Închide căutarea (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Înlocuirea cu o valoare goală șterge octeții găsiți.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Textul căutat conține un caracter pe care {0} nu îl poate codifica.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Găsește</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Se caută toate aparițiile…  Esc pentru anulare.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Format de căutare</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Introduceți octeți hexazecimali. Folosiți ?? pentru orice octet, de exemplu 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Lăsați câmpul gol pentru a șterge octeții găsiți.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Valoarea căutată și cea de înlocuire sunt identice.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Valoare căutată nevalidă.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Valoare de înlocuire nevalidă.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>{0:N0} apariții</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} apariție</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} de apariții</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Găsește următoarea</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Apariția următoare</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Nicio apariție în acest fișier.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Arată opțiunile de înlocuire</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Găsește precedenta</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Apariția precedentă</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Înlocuiește</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Textul de înlocuire conține un caracter pe care {0} nu îl poate codifica.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>{0:N0} înlocuiri</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} înlocuire</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} de înlocuiri</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>S-a înlocuit o apariție la {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Valoare de înlocuire</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Introduceți valoarea căutată.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Apariția de la {0} conține deja octeții de înlocuire.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Se caută…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Valoare căutată</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Înlocuiește cu</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Fișierul de setări este ocupat.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Fișier exemplu</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Inserare</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Modificat</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Suprascriere</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Salvat</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Toate fișierele deschise</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Închide fila</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Derulează filele la stânga</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Fișier nou</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Fila următoare</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Fișiere deschise</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Fila precedentă</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Derulează filele la dreapta</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Aer</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Toamnă</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Alb-negru</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Crăciun</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Oraș</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Clasică</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>La țară</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Albastru DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Întunecată</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Deșert</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Pământ</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Paște</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Elemente</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Foc</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Pădure</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Fosfor verde</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Sărbători</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Luminoasă</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Miezul nopții</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Munte</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Anul Nou</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Locuri</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Ziua Îndrăgostiților</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Nu s-a putut salva preferința pentru temă</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Mare</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Anotimpuri</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sepia</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Primăvară</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Vară</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Temă de culori</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Apă</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Iarnă</value>
+  </data>
+</root>

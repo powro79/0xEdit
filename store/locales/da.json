@@ -1,0 +1,56 @@
+{
+  "locale": "da",
+  "site": {
+    "slogan": "Find forskellen, byte for byte.",
+    "download": "Hent i Microsoft Store",
+    "features": "Funktioner",
+    "news": "Nyheder",
+    "source": "Kildekode",
+    "contact": "Kontakt",
+    "privacy": "Privatlivspolitik",
+    "explore": "Udforsk editoren",
+    "free": "Gratis til Windows 10 og 11"
+  },
+  "shortDescription": "Sammenlign binære filer side om side, spring mellem forskelle, og rediger byte i hex eller ASCII.",
+  "description": "Hvor er den første forskel? Åbn begge filer i 0xEdit. Sammenligningen tager højde for indsatte og slettede byte, så ens afsnit står ud for hinanden. Tryk F7 for at gå videre.\n\nPrøv med PNG-eksemplet. Undersøg filhovedet, søg efter en delvis kendt sekvens, og se mønsteret, før du udfylder markeringen.",
+  "features": [
+    "Indsæt eller overskriv byte i hex eller ASCII.",
+    "Sammenlign også ændringer, der ikke er gemt.",
+    "Søg efter tekst eller brug ?? for en vilkårlig byte.",
+    "Udfyld uden at ændre filstørrelsen.",
+    "Læs heltal og kommatal i begge byterækkefølger.",
+    "Beregn SHA-256 for markeringen eller hele filen."
+  ],
+  "keywords": [
+    "hexeditor",
+    "binær editor",
+    "filsammenligning",
+    "hexadecimalt",
+    "søg i binærfiler"
+  ],
+  "captions": {
+    "header": "PNG-filens hoved i hex og ASCII.",
+    "compare": "Forskelle mellem to filer.",
+    "fill": "Forhåndsvisning af mønsteret AA 55.",
+    "search": "Bytene bag Aurora.",
+    "digest": "Filens SHA-256.",
+    "dark": "Bytefordeling i mørk tilstand."
+  },
+  "releases": {
+    "1.0.0": "Hex, ASCII, søgning, sammenligning og SHA-256.",
+    "1.1.0": "Kompakt vindue og lyse og mørke temaer.",
+    "1.2.0": "Åbn flere filer i samme vindue fra Stifinder eller kommandolinjen.",
+    "1.3.0": "Justeret sammenligning, jokertegnet ??, seneste filer og 24 paletter.",
+    "1.4.0": "Se versionen under Om. Temaet og listen over seneste filer bevares, når du flytter den bærbare udgave.",
+    "1.5.0": "Udfyld med Ctrl+Shift+F og fortryd i ét trin. Bedre historik og sammenligning af fyldbyte.",
+    "1.6.0": "Træk faner på plads. Rul med hjul eller pile uden at skifte fil. Listen viser stier. Hver fane husker den vandrette rulleposition.",
+    "unreleased": "Vælg mellem 53 sprog- og områdeindstillinger eller brug sproget i Windows. Vejledning på alle sprog."
+  },
+  "privacy": {
+    "scope": "Begge udgaver fungerer uden konto, reklamer og indbygget brugsanalyse. Dokumenter, indstillinger og seneste stier sendes ikke til udgiveren.",
+    "files": "Editoren læser de filer, du vælger. Stifinder videregiver valgte stier. Søgning, sammenligning og hashberegning sker lokalt. En midlertidig fil kan oprettes i målmappen. Netværk og synkronisering afhænger af udbyderen. Andre apps, historik og synkronisering kan tilgå udklipsholderen.",
+    "preferences": "Windows beskytter en læsbar XML-fil med adgangstilladelser. Filen indeholder oplysninger om sprog, tema og op til 20 stier, som kan indeholde brugernavnet. Den bærbare udgave kan hente .NET-indstillinger. Store-udgaven kan én gang importere dens indstillinger og historik.",
+    "control": "Kopierne er separate. Ryd listen med {recent} → {clear}. Luk editoren og slet den relevante indstillingsfil for at nulstille. Dokumenterne bevares.",
+    "services": "Windows og Store følger dine indstillinger og Microsofts politik for opdatering og diagnosticering. Links i {about} åbner browser eller mail. Modtageren på {support} ser adresse og besked. Undgå følsomme oplysninger."
+  }
+}

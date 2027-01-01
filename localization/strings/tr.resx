@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windows için onaltılık düzenleyici</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII bölmesi 0 ile 127 arasındaki karakter kodlarını kabul eder.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Panodaki ikili veriler eksik.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Panodaki ikili veri uzunluğu geçersiz.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Panoya kopyalamak için en fazla 16 MiB seçin.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Baytları yapıştır</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>{0} hakkında</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Göz at…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Doldur</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>MIT Lisansı kapsamında yayımlanmıştır.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Sonraki</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Önceki</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Web sitesi</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Yan yana bayt karşılaştırması</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Eklemeleri ve silmeleri hizala</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Hizalama denetleniyor…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Eşleşen bloklar aranıyor…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Gezinti sırasında karşılaştırılan baytlar değişti.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Karşılaştırılacak iki dosya seçin.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Sol dosyayı seç</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Sağ dosyayı seç</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Farklı bayt: {0:N0} · Aralık: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Farklı baytlar</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (disk)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- eksik baytı gösterir</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Dosyalar aynı.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Sol dosya</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Sol dosyayı bul</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Karşılaştırma aralığı eksik.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Sonraki fark (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Karşılaştırma dosyasını aç</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Önceki fark (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Aralık {0:N0} · Sol {1} · Sağ {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Karşılaştırma dosyaları okunamadı.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Sağ dosya</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Sağ dosyayı bul</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Sondaki eşleşen baytlar denetleniyor…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (açık sekme)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Dosyaları karşılaştır</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Karşılaştırılıyor…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Seçim doldurulurken belge değişti.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Sonuç en büyük belge uzunluğunu aşıyor.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Tümünü değiştir işlemi sırasında belge değişti.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Kes</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Ekleme modu</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Yapıştır</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Yinele</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Tümünü seç</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Dosya Gezgini komutunu ekle veya güncelle</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>{0} ile düzenle</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Dosya Gezgini komutunu kaldır</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Tüm dosyalar</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Dosya değişti</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Geçmişi temizle</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Bu dosya başka bir sekmede açık. O sekmeyi kapatın veya başka ad seçin.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Örnek aç</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Dosya Gezgini tümleştirmesi</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Düzenleyicide açık olmayan bir dosya seçin.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Aç…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>İkili dosya aç</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Dosya aç</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Diskteki dosya değişti. Bu sekmedeki baytlarla değiştirilsin mi?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Son dosyalar</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Farklı kaydet…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>İkili dosya kaydet</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>{0} dosyasındaki değişiklikler kaydedilsin mi?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Dosya kaydet</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Seçimi kaydet</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Seçimi farklı kaydet…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Seçili baytları kaydet</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Adsız {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Onaltılık ve ASCII düzenleyicisi</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Blok seç</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Blok en az bir bayt içermeli ve dosya sınırları içinde kalmalıdır.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Bayt cinsinden blok uzunluğu</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} bayt</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} bayt</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Onaltılık baytlar</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>SHA-256 hesapla…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Mevcut baytlar denetleniyor…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Ondalık</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 özeti</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>0–9 ve A–F onaltılık rakamlarını kullanın.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Dosya açın (Ctrl+O) veya buraya bırakın.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Dosya sonu</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Tüm dosya</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Dosya ofseti</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Seçimi doldur</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Ofsete git</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Hesaplanıyor…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>OFSET (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Onaltılık</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Veri inceleyici</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Son tekrarda {1:N0} bayttan yalnızca {0:N0} tanesi sığıyor.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Bayt cinsinden uzunluk</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Geçersiz joker karakter maskesi.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Ofset</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>0 ile {0} arasında bir ofset girin.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Bayt başına iki onaltılık rakam girin.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Onaltılık desen</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Önizleme</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Sayı tabanı</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Desen seçimin sonuna kadar tekrarlanır.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>En az bir onaltılık bayt girin.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Satır başına bayt</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Seçili: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>{0} konumunda seçim</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / satır</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Başlangıç ofseti</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Onaltılık görünüm</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Tam bir bayt için iki onaltılık rakam veya ?? kullanın.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Bayt başına iki onaltılık rakam veya ?? girin.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>En anlamlı bayt önce</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Veri inceleyiciyi kapat</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>GEÇERLİ BAYT</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Bayt dağılımı</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>İlk baytlar: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>En az anlamlı bayt önce</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Bayt sırası</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Windows dilini kullan</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Düzen</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Geçersiz açma isteği.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Çalışan düzenleyici açma isteğini kabul etmedi.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Tümünü değiştir</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Tüm eşleşmeler zaten yeni baytları içeriyor.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>{0} konumunda eşleşme</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Metni {0} kodlamasıyla girin. Arama büyük/küçük harfe duyarlıdır.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Aramayı kapat</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Aramayı kapat (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Yeni değer boşsa değiştirme işlemi eşleşen baytları siler.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Arama metninde {0} ile kodlanamayan bir karakter var.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Bul</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Tüm eşleşmeler aranıyor…  İptal için Esc.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Arama biçimi</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Onaltılık bayt girin. Herhangi bir bayt için ?? kullanın, ör. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Eşleşen baytları silmek için boş bırakın.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Aranan değer ve yeni değer aynı.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Geçersiz arama değeri.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Geçersiz yeni değer.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} eşleşme</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} eşleşme</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Sonrakini bul</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Sonraki eşleşme</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Bu dosyada eşleşme yok.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Değiştirme seçeneklerini göster</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Öncekini bul</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Önceki eşleşme</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Yeni metinde {0} ile kodlanamayan bir karakter var.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} eşleşme değiştirildi</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} eşleşme değiştirildi</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>{0} konumunda bir eşleşme değiştirildi.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Yeni değer</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Aranacak değeri girin.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>{0} konumundaki eşleşme zaten yeni baytları içeriyor.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Aranıyor…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Aranan değer</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Yeni değer</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Ayarlar dosyası meşgul.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Örnek dosya</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Değiştirildi</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Üzerine yaz</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Tüm açık dosyalar</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Sekmeyi kapat</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Sekmeleri sola kaydır</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Yeni dosya</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Sonraki sekme</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Açık dosyalar</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Önceki sekme</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Sekmeleri sağa kaydır</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Hava</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Sonbahar</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Siyah beyaz</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Noel</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Şehir</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klasik</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Kır</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS mavisi</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Çöl</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Toprak</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Paskalya</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Elementler</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Ateş</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Orman</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Yeşil fosfor</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Cadılar Bayramı</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Bayramlar</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Gece yarısı</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Dağ</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Yılbaşı</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Yerler</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Sevgililer Günü</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Tema tercihi kaydedilemedi</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Deniz</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Mevsimler</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sepya</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>İlkbahar</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Yaz</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Renk teması</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Su</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Kış</value>
+  </data>
+</root>

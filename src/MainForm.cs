@@ -69,6 +69,7 @@ namespace ZeroXEdit
             BuildWorkspace();
             BuildFind();
             BuildStatus();
+            RefreshLabels();
             brand.Dock = strip.Dock = DockStyle.Top;
             status.Dock = DockStyle.Bottom;
             workspace.Dock = DockStyle.Fill;
@@ -133,81 +134,189 @@ namespace ZeroXEdit
             brand.Controls.Add(menu);
             brand.Layout += delegate { menu.Location = new Point(Theme.D(98), (brand.Height - menu.Height) / 2); };
             MainMenuStrip = menu;
-            var file = AddMenu("&File");
-            var edit = AddMenu("&Edit");
-            var searchMenu = AddMenu("&Search");
-            var view = AddMenu("&View");
-            var help = AddMenu("&Help");
-            Item(file, "new", "&New", "Ctrl+N", NewFile);
-            Item(file, "open", "&Open…", "Ctrl+O", OpenDialog);
-            var recent = new ToolStripMenuItem("Recent files");
+            PopulateMenus();
+        }
+
+        private void PopulateMenus()
+        {
+            menu.RightToLeft = Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
+            var file = AddMenu(Ui.Access(Ui.Text["Menu.File"], 'F', '&'));
+            var edit = AddMenu(Ui.Access(Ui.Text["Menu.Edit"], 'E', '&'));
+            var searchMenu = AddMenu(Ui.Access(Ui.Text["Menu.Search"], 'S', '&'));
+            var view = AddMenu(Ui.Access(Ui.Text["Menu.View"], 'V', '&'));
+            var help = AddMenu(Ui.Access(Ui.Text["Menu.Help"], 'H', '&'));
+            Item(file, "new", Ui.Access(Ui.Text["File.New"], 'N', '&'), "Ctrl+N", NewFile);
+            Item(file, "open", Ui.Access(Ui.Text["File.Open"], 'O', '&'), "Ctrl+O", OpenDialog);
+            var recent = new ToolStripMenuItem(Ui.Text["File.Recent"]);
             file.DropDownItems.Add(recent);
-            recent.DropDownItems.Add("Clear history");
+            recent.DropDownItems.Add(Ui.Text["File.ClearHistory"]);
             recent.DropDownOpening += delegate { PopulateRecent(recent); };
             if (PackageIdentity.Family == null)
             {
-                var explorer = new ToolStripMenuItem("Explorer integration");
+                var explorer = new ToolStripMenuItem(Ui.Text["File.Explorer"]);
                 file.DropDownItems.Add(explorer);
                 var integration = new ExplorerCommand("0xEdit");
-                Item(explorer, "register", "Add or update Explorer command", "", () => SetExplorer(integration, true));
-                Item(explorer, "unregister", "Remove Explorer command", "", () => SetExplorer(integration, false));
+                Item(explorer, "register", Ui.Text["Explorer.Add"], "", () => SetExplorer(integration, true));
+                Item(explorer, "unregister", Ui.Text["Explorer.Remove"], "", () => SetExplorer(integration, false));
                 explorer.DropDownOpening += delegate {
                     commands["register"].Enabled = !integration.PointsHere;
                     commands["unregister"].Enabled = integration.Registered;
                 };
             }
-            Item(file, "compare", "Co&mpare files…", "Ctrl+Shift+C", CompareFiles);
-            Item(file, "example", "Open &example", "", OpenExample);
+            Item(file, "compare", Ui.Access(Ui.Text["Compare.Title"] + "…", 'm', '&'), "Ctrl+Shift+C", CompareFiles);
+            Item(file, "example", Ui.Access(Ui.Text["File.Example"], 'e', '&'), "", OpenExample);
             Sep(file);
-            Item(file, "save", "&Save", "Ctrl+S", () => Save(Tab, false));
-            Item(file, "saveas", "Save &as…", "Ctrl+Shift+S", () => Save(Tab, true));
-            Item(file, "export", "Save se&lection as…", "", ExportSelection);
+            Item(file, "save", Ui.Access(Ui.Text["File.Save"], 'S', '&'), "Ctrl+S", () => Save(Tab, false));
+            Item(file, "saveas", Ui.Access(Ui.Text["File.SaveAs"], 'a', '&'), "Ctrl+Shift+S", () => Save(Tab, true));
+            Item(file, "export", Ui.Access(Ui.Text["File.SaveSelectionAs"], 'l', '&'), "", ExportSelection);
             Sep(file);
-            Item(file, "close", "&Close tab", "Ctrl+W", () => CloseTab(active));
-            Item(file, "exit", "E&xit", "Alt+F4", Close);
-            Item(edit, "undo", "&Undo", "Ctrl+Z", () => grid.History(false));
-            Item(edit, "redo", "&Redo", "Ctrl+Y", () => grid.History(true));
+            Item(file, "close", Ui.Access(Ui.Text["Tabs.Close"], 'C', '&'), "Ctrl+W", () => CloseTab(active));
+            Item(file, "exit", Ui.Access(Ui.Text["File.Exit"], 'x', '&'), "Alt+F4", Close);
+            Item(edit, "undo", Ui.Access(Ui.Text["Edit.Undo"], 'U', '&'), "Ctrl+Z", () => grid.History(false));
+            Item(edit, "redo", Ui.Access(Ui.Text["Edit.Redo"], 'R', '&'), "Ctrl+Y", () => grid.History(true));
             Sep(edit);
-            Item(edit, "cut", "Cu&t", "Ctrl+X", () => Copy(true));
-            Item(edit, "copy", "&Copy", "Ctrl+C", () => Copy(false));
-            Item(edit, "paste", "&Paste", "Ctrl+V", Paste);
-            Item(edit, "delete", "&Delete", "Del", () => grid.Delete(false));
+            Item(edit, "cut", Ui.Access(Ui.Text["Edit.Cut"], 't', '&'), "Ctrl+X", () => Copy(true));
+            Item(edit, "copy", Ui.Access(Ui.Text["Edit.Copy"], 'C', '&'), "Ctrl+C", () => Copy(false));
+            Item(edit, "paste", Ui.Access(Ui.Text["Edit.Paste"], 'P', '&'), "Ctrl+V", Paste);
+            Item(edit, "delete", Ui.Access(Ui.Text["Edit.Delete"], 'D', '&'), "Del", () => grid.Delete(false));
             Sep(edit);
-            Item(edit, "all", "Select &all", "Ctrl+A", () => grid.SelectRange(0, Tab.Document.Length));
-            Item(edit, "block", "Select &block…", "Ctrl+E", SelectBlock);
-            Item(edit, "fill", "&Fill selection…", "Ctrl+Shift+F", FillSelection);
-            Item(edit, "mode", "&Insert mode", "Ins", () => { grid.ToggleInsert(); grid.Focus(); });
-            Item(searchMenu, "find", "&Find…", "Ctrl+F", () => ShowFind(false));
-            Item(searchMenu, "replace", "&Replace…", "Ctrl+H", () => ShowFind(true));
-            Item(searchMenu, "next", "Find &next", "F3", () => RunSearch(SearchAction.FindNext));
-            Item(searchMenu, "prev", "Find &previous", "Shift+F3", () => RunSearch(SearchAction.FindPrevious));
+            Item(edit, "all", Ui.Access(Ui.Text["Edit.SelectAll"], 'a', '&'), "Ctrl+A", () => grid.SelectRange(0, Tab.Document.Length));
+            Item(edit, "block", Ui.Access(Ui.Text["Hex.Block"] + "…", 'b', '&'), "Ctrl+E", SelectBlock);
+            Item(edit, "fill", Ui.Access(Ui.Text["Hex.Fill"] + "…", 'F', '&'), "Ctrl+Shift+F", FillSelection);
+            Item(edit, "mode", Ui.Access(Ui.Text["Edit.InsertMode"], 'I', '&'), "Ins", () => { grid.ToggleInsert(); grid.Focus(); });
+            Item(searchMenu, "find", Ui.Access(Ui.Text["Search.Find"] + "…", 'F', '&'), "Ctrl+F", () => ShowFind(false));
+            Item(searchMenu, "replace", Ui.Access(Ui.Text["Search.Replace"] + "…", 'R', '&'), "Ctrl+H", () => ShowFind(true));
+            Item(searchMenu, "next", Ui.Access(Ui.Text["Search.Next"], 'n', '&'), "F3", () => RunSearch(SearchAction.FindNext));
+            Item(searchMenu, "prev", Ui.Access(Ui.Text["Search.Previous"], 'p', '&'), "Shift+F3", () => RunSearch(SearchAction.FindPrevious));
             Sep(searchMenu);
-            Item(searchMenu, "goto", "&Go to offset…", "Ctrl+G", GoTo);
-            Item(view, "hash", "Calculate SHA-&256…", "",
+            Item(searchMenu, "goto", Ui.Access(Ui.Text["Hex.GoTo"] + "…", 'G', '&'), "Ctrl+G", GoTo);
+            Item(view, "hash", Ui.Access(Ui.Text["Hex.Calculate"], '2', '&'), "",
                  () =>
                  { using (var dialog = new HashDialog(Tab)) dialog.ShowDialog(this); });
             Sep(view);
-            Item(view, "inspector", "Data &inspector", "", ToggleInspector);
-            var themes = new ToolStripMenuItem("Colour theme");
+            Item(view, "inspector", Ui.Access(Ui.Text["Hex.Inspector"], 'i', '&'), "", ToggleInspector);
+            var language = new ToolStripMenuItem(Ui.Text["Language.Menu"]);
+            view.DropDownItems.Add(language);
+            AddLanguage(language, null);
+            Sep(language);
+            foreach (var locale in UiLocale.All) AddLanguage(language, locale);
+            var themes = new ToolStripMenuItem(Ui.Text["Theme.Title"]);
             view.DropDownItems.Add(themes);
-            Item(themes, "light", "Light", "", () => SelectTheme("Light"));
-            Item(themes, "dark", "Dark", "", () => SelectTheme("Dark"));
+            Item(themes, "light", Ui.ThemeName("Light"), "", () => SelectTheme("Light"));
+            Item(themes, "dark", Ui.ThemeName("Dark"), "", () => SelectTheme("Dark"));
             Sep(themes);
             foreach (var group in Palette.All.GroupBy(p => p.Group))
             {
-                var category = new ToolStripMenuItem(group.Key);
+                var category = new ToolStripMenuItem(Ui.ThemeName(group.Key));
                 themes.DropDownItems.Add(category);
                 foreach (var palette in group)
                 {
                     string name = palette.Name;
-                    Item(category, name, name.Replace("&", "&&"), "", () => SelectTheme(name));
+                    Item(category, name, Ui.ThemeName(name).Replace("&", "&&"), "", () => SelectTheme(name));
                 }
             }
-            Item(view, "nexttab", "&Next tab", "Ctrl+Tab", () => Cycle(1));
-            Item(view, "prevtab", "&Previous tab", "Ctrl+Shift+Tab", () => Cycle(-1));
-            Item(help, "about", "&About 0xEdit", "",
+            Item(view, "nexttab", Ui.Access(Ui.Text["Tabs.Next"], 'N', '&'), "Ctrl+Tab", () => Cycle(1));
+            Item(view, "prevtab", Ui.Access(Ui.Text["Tabs.Previous"], 'P', '&'), "Ctrl+Shift+Tab", () => Cycle(-1));
+            var guide = new UserGuide(Ui.Language);
+            Item(help, "guide", guide.Title, "", () => ShowGuide(guide));
+            Item(help, "about", Ui.Access(Ui.Text.Format("Common.About", "0xEdit"), 'A', '&'), "",
                  () => { using (var dialog = new AboutDialog(Icon)) dialog.ShowDialog(this); });
         }
+        private void AddLanguage(ToolStripMenuItem parent, UiLocale locale)
+        {
+            var option = new ToolStripMenuItem(locale == null ? Ui.Text["Language.System"] : locale.NativeName)
+            {
+                Checked = Ui.Preference == locale,
+                Tag = locale
+            };
+            option.Click += delegate
+            {
+                if (Ui.Preference != locale) BeginInvoke(new Action(() => ChangeLanguage(locale)));
+            };
+            parent.DropDownItems.Add(option);
+        }
+        private bool updatingLabels;
+        private Action localizeSearch, resizeSearch;
+
+        internal void ChangeLanguage(UiLocale language)
+        {
+            try { Preferences.SaveLanguage(language); }
+            catch (Exception ex) { Error(Ui.Text["Language.Menu"], ex); return; }
+
+            Ui.Start(language == null ? null : language.Tag);
+            menu.SuspendLayout();
+            try
+            {
+                commands.Clear();
+                foreach (var entry in menu.Items.Cast<ToolStripItem>().ToArray()) entry.Dispose();
+                PopulateMenus();
+            }
+            finally { menu.ResumeLayout(true); }
+            BuildContextMenu();
+            RefreshLabels();
+            ApplyPalette();
+            UpdateDocumentAvailability();
+            RefreshUI();
+        }
+
+        private static int Measure(Control control)
+        {
+            return TextRenderer.MeasureText(control.Text, control.Font).Width + Theme.D(control is CheckBox ? 24 : 14);
+        }
+
+        private void RefreshLabels()
+        {
+            updatingLabels = true;
+            try
+            {
+                grid.RefreshLanguage();
+                strip.AccessibleName = Ui.Text["Tabs.Open"];
+                emptyHint.Text = Ui.Text["Hex.Drop"];
+                emptyHint.RightToLeft = Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
+                columns.AccessibleName = Ui.Text["Hex.Row"];
+                int selected = columns.SelectedIndex;
+                int width = Theme.D(120);
+                for (int i = 0; i < columns.Items.Count; i++)
+                {
+                    var text = Ui.Text.Format("Hex.ShortRow", 8 << i);
+                    columns.Items[i] = text;
+                    width = Math.Max(width, TextRenderer.MeasureText(text, columns.Font).Width + Theme.D(30));
+                }
+                columns.SelectedIndex = selected;
+                columns.Width = Math.Min(Theme.D(290), width);
+                columns.DropDownWidth = width;
+                columns.Left = viewHeader.Width - columns.Width - Theme.D(16);
+                inspector.RefreshLanguage();
+                localizeSearch();
+            }
+            finally { updatingLabels = false; }
+        }
+
+        private void ShowGuide(UserGuide guide)
+        {
+            using (var dialog = CreateGuide(guide)) dialog.ShowDialog(this);
+        }
+
+        internal Form CreateGuide(UserGuide guide)
+        {
+            var dialog = new Form { Text = guide.Title + " — 0xEdit", Icon = Icon,
+                StartPosition = FormStartPosition.CenterParent, Size = new Size(Theme.D(660), Theme.D(540)),
+                RightToLeft = Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No, Padding = new Padding(Theme.D(14)),
+                MinimumSize = new Size(Theme.D(340), Theme.D(220)),
+                BackColor = Theme.Paper, ForeColor = Theme.Ink, MinimizeBox = false };
+            var text = new GuideBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true,
+                WordWrap = true, ScrollBars = ScrollBars.Vertical, Font = Theme.Ui(10),
+                AccessibleName = dialog.Text, Text = GuideBox.Display(guide.Body) };
+            var close = new Button { Dock = DockStyle.Bottom, Text = Ui.Text["Common.Close"],
+                Height = Theme.D(34), DialogResult = DialogResult.OK };
+            dialog.Controls.Add(text);
+            dialog.Controls.Add(close);
+            dialog.CancelButton = close;
+            Theme.StyleInputs(dialog);
+            dialog.Shown += delegate { text.Select(0, 0); };
+            return dialog;
+        }
+
         private void SelectTheme(string name)
         {
             Theme.Select(name);
@@ -218,7 +327,7 @@ namespace ZeroXEdit
             }
             catch (Exception ex)
             {
-                Error("Could not save theme preference", ex);
+                Error(Ui.Text["Theme.SaveError"], ex);
             }
         }
         private void ApplyPalette()
@@ -272,19 +381,21 @@ namespace ZeroXEdit
             viewHeader.Paint += delegate(object s, PaintEventArgs e)
             {
                 Theme.Glyph(e.Graphics, "grid", Theme.Accent, Theme.Box(12, 10, 16, 16));
-                Theme.Text(e.Graphics, "Hex view", heading, Theme.Ink, Theme.Box(35, 0, 160, 36));
+                Theme.Text(e.Graphics, Ui.Text["Hex.View"], heading, Theme.Ink,
+                    new Rectangle(Theme.D(35), 0, Math.Max(0, columns.Left - Theme.D(45)), Theme.D(36)));
                 Theme.Rule(e.Graphics, Theme.Line, 0, viewHeader.Height - 1, viewHeader.Width, viewHeader.Height - 1);
             };
             columns.DropDownStyle = ComboBoxStyle.DropDownList;
             columns.FlatStyle = FlatStyle.Flat;
             columns.Font = Theme.Ui(9);
-            columns.AccessibleName = "Bytes per row";
-            columns.Items.AddRange(new object[] { "8 bytes / row", "16 bytes / row", "32 bytes / row" });
+            columns.AccessibleName = Ui.Text["Hex.Row"];
+            foreach (int width in new[] { 8, 16, 32 })
+                columns.Items.Add(Ui.Text.Format("Hex.ShortRow", width));
             columns.Width = Theme.D(120);
             columns.SelectedIndex = 1;
             columns.SelectedIndexChanged += delegate
             {
-                if (Tab != null && Tab.Columns != (8 << columns.SelectedIndex))
+                if (!updatingLabels && Tab != null && Tab.Columns != (8 << columns.SelectedIndex))
                     grid.SetColumns(8 << columns.SelectedIndex);
             };
             viewHeader.Controls.Add(columns);
@@ -298,7 +409,7 @@ namespace ZeroXEdit
             editor.Controls.Add(viewHeader);
             workspace.Controls.Add(editor);
             workspace.Controls.Add(inspector);
-            emptyHint.Text = "Open a file (Ctrl+O), or drop one here.";
+            emptyHint.Text = Ui.Text["Hex.Drop"];
             emptyHint.Dock = DockStyle.Fill;
             emptyHint.TextAlign = ContentAlignment.MiddleCenter;
             emptyHint.ForeColor = Theme.Muted;
@@ -307,16 +418,22 @@ namespace ZeroXEdit
             {
                 LayoutInspector();
             };
-            var popup = new ContextMenuStrip();
-            popup.Items.Add("Cut", null, delegate { Copy(true); });
-            popup.Items.Add("Copy", null, delegate { Copy(false); });
-            popup.Items.Add("Paste", null, delegate { Paste(); });
-            popup.Items.Add("Select all", null, delegate { grid.SelectRange(0, Tab.Document.Length); });
-            var fill = popup.Items.Add("Fill selection…", null, delegate { FillSelection(); });
+            BuildContextMenu();
+        }
+
+        private void BuildContextMenu()
+        {
+            var popup = new ContextMenuStrip { RightToLeft = Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No };
+            popup.Items.Add(Ui.Text["Edit.Cut"], null, delegate { Copy(true); });
+            popup.Items.Add(Ui.Text["Edit.Copy"], null, delegate { Copy(false); });
+            popup.Items.Add(Ui.Text["Edit.Paste"], null, delegate { Paste(); });
+            popup.Items.Add(Ui.Text["Edit.SelectAll"], null, delegate { grid.SelectRange(0, Tab.Document.Length); });
+            var fill = popup.Items.Add(Ui.Text["Hex.Fill"] + "…", null, delegate { FillSelection(); });
             popup.Opening += delegate
             {
                 popup.Items[0].Enabled = popup.Items[1].Enabled = fill.Enabled = Tab != null && Tab.Selected > 0;
             };
+            if (grid.ContextMenuStrip != null) grid.ContextMenuStrip.Dispose();
             grid.ContextMenuStrip = popup;
         }
         private void LayoutInspector()
@@ -329,7 +446,7 @@ namespace ZeroXEdit
         {
             if (workspace.Width < Theme.D(1090))
             {
-                using (var dialog = new Form { Text = "Data inspector", StartPosition = FormStartPosition.CenterParent,
+                using (var dialog = new Form { Text = Ui.Text["Hex.Inspector"], StartPosition = FormStartPosition.CenterParent,
                                                ClientSize = new Size(Theme.D(300), Theme.D(590)), MinimizeBox = false,
                                                MaximizeBox =
                                                    false }) using (var detail = new Inspector { Dock = DockStyle.Fill })
@@ -355,11 +472,11 @@ namespace ZeroXEdit
             findBar.Visible = false;
             query.SetBounds(Theme.D(16), Theme.D(9), Theme.D(195), Theme.D(28));
             query.Font = Theme.Mono(10);
-            query.AccessibleName = "Search value";
+            query.AccessibleName = Ui.Text["Search.Value"];
             findType.SetBounds(Theme.D(218), Theme.D(9), Theme.D(136), Theme.D(26));
             findType.DropDownStyle = ComboBoxStyle.DropDownList;
             findType.DisplayMember = "Key";
-            AddSearchFormat("Hex bytes");
+            AddSearchFormat(Ui.Text["Hex.BytesLabel"]);
             AddSearchFormat("ASCII", "us-ascii");
             AddSearchFormat("Windows-1252", "windows-1252");
             AddSearchFormat("UTF-8", "utf-8");
@@ -368,13 +485,13 @@ namespace ZeroXEdit
             AddSearchFormat("UTF-32 LE", "utf-32");
             AddSearchFormat("UTF-32 BE", "utf-32BE");
             findType.SelectedIndex = 0;
-            findType.AccessibleName = "Search format";
+            findType.AccessibleName = Ui.Text["Search.Format"];
             findMessage.ForeColor = Theme.Muted;
             findMessage.Bounds = Theme.Box(16, 40, 600, 24);
             findBar.Controls.AddRange(new Control[] { query, findType, findMessage });
             var prev =
-                new Button { Text = "Previous", Bounds = Theme.Box(364, 7, 77, 29), AccessibleName = "Previous match" };
-            var next = new Button { Text = "Next", Bounds = Theme.Box(447, 7, 65, 29), AccessibleName = "Next match" };
+                new Button { Text = Ui.Text["Common.Previous"], Bounds = Theme.Box(364, 7, 77, 29), AccessibleName = Ui.Text["Search.PreviousMatch"] };
+            var next = new Button { Text = Ui.Text["Common.Next"], Bounds = Theme.Box(447, 7, 65, 29), AccessibleName = Ui.Text["Search.NextMatch"] };
             prev.Click += delegate
             {
                 RunSearch(SearchAction.FindPrevious);
@@ -384,27 +501,26 @@ namespace ZeroXEdit
                 RunSearch(SearchAction.FindNext);
             };
             findBar.Controls.AddRange(new Control[] { prev, next });
-            replaceMode.Text = "Replace";
-            replaceMode.AccessibleName = "Show replacement options";
+            replaceMode.Text = Ui.Text["Search.Replace"];
+            replaceMode.AccessibleName = Ui.Text["Search.Options"];
             replaceMode.Bounds = Theme.Box(522, 7, 85, 29);
             findBar.Controls.Add(replaceMode);
             var replaceRow = new Panel { Bounds = Theme.Box(0, 39, 560, 35), Visible = false };
-            var label = new Label { Text = "Replace with", Bounds = Theme.Box(16, 0, 90, 28),
+            var label = new Label { Text = Ui.Text["Search.With"], Bounds = Theme.Box(16, 0, 90, 28),
                                     TextAlign = ContentAlignment.MiddleLeft };
             replacement.Bounds = Theme.Box(111, 2, 243, 28);
             replacement.Font = query.Font;
-            replacement.AccessibleName = "Replacement value";
-            tips.SetToolTip(replacement, "Leave empty to delete the matching bytes.");
-            var one = new Button { Text = "Replace", Bounds = Theme.Box(364, 0, 77, 29) };
-            var all = new Button { Text = "Replace all", Bounds = Theme.Box(447, 0, 91, 29) };
+            replacement.AccessibleName = Ui.Text["Search.Replacement"];
+            tips.SetToolTip(replacement, Ui.Text["Search.Hint"]);
+            var one = new Button { Text = Ui.Text["Search.Replace"], Bounds = Theme.Box(364, 0, 77, 29) };
+            var all = new Button { Text = Ui.Text["Search.All"], Bounds = Theme.Box(447, 0, 91, 29) };
             one.Click += delegate { RunSearch(SearchAction.ReplaceNext); };
             all.Click += delegate { RunSearch(SearchAction.ReplaceAll); };
             replaceRow.Controls.AddRange(new Control[] { label, replacement, one, all });
             findBar.Controls.Add(replaceRow);
             replaceMode.CheckedChanged += delegate {
                 replaceRow.Visible = replaceMode.Checked;
-                findBar.Height = Theme.D(replaceMode.Checked ? 105 : 71);
-                findMessage.Top = Theme.D(replaceMode.Checked ? 74 : 40);
+                resizeSearch();
                 ResetFind();
             };
             replacement.TextChanged += delegate { ResetFind(); };
@@ -415,22 +531,71 @@ namespace ZeroXEdit
                     e.SuppressKeyPress = true;
                 }
             };
-            var close = new PaneCloseButton("Close search") { Bounds = Theme.Box(614, 6, 32, 32) };
+            var close = new PaneCloseButton(Ui.Text["Search.Close"]) { Bounds = Theme.Box(614, 6, 32, 32) };
             close.Click += delegate { HideFind(); };
-            tips.SetToolTip(close, "Close search (Esc)");
+            tips.SetToolTip(close, Ui.Text["Search.CloseEsc"]);
             findBar.Controls.Add(close);
-            findBar.Resize += delegate
+            resizeSearch = delegate
             {
-                close.Left = findBar.Width - close.Width - Theme.D(8);
-                findMessage.Width = Math.Max(1, findBar.Width - Theme.D(30));
+                if (findBar.Width <= Theme.D(120)) return;
+                int gap = Theme.D(6), left = Theme.D(12);
+                int prevWidth = Math.Max(Theme.D(77), Math.Max(Measure(prev), Measure(one)));
+                int nextWidth = Math.Max(Theme.D(91), Math.Max(Measure(next), Measure(all)));
+                int modeWidth = Math.Max(Theme.D(85), Measure(replaceMode));
+                close.Left = findBar.Width - close.Width - gap;
+                bool wrap = Theme.D(364) + prevWidth + nextWidth + modeWidth + 3 * gap > close.Left;
+                int buttonY = Theme.D(wrap ? 42 : 7);
+                int firstX = wrap ? left : Theme.D(364);
+                int rowHeight = Theme.D(wrap ? 70 : 35);
+                int controlsWidth = wrap ? findBar.Width - 2 * left : Theme.D(338);
+                int filterWidth = Math.Min(Theme.D(188), Math.Max(Theme.D(136), Measure(findType) + Theme.D(16)));
+                findType.Width = filterWidth;
+                findType.Left = wrap ? close.Left - gap - filterWidth : left + controlsWidth - filterWidth;
+                query.Left = left;
+                query.Width = Math.Max(1, findType.Left - gap - left);
+                prev.SetBounds(firstX, buttonY, prevWidth, Theme.D(29));
+                next.SetBounds(prev.Right + gap, buttonY, nextWidth, prev.Height);
+                replaceMode.SetBounds(next.Right + gap, buttonY, modeWidth, prev.Height);
+                replaceRow.SetBounds(0, rowHeight + Theme.D(5), findBar.Width, rowHeight);
+                label.SetBounds(left, 0, Math.Min(controlsWidth / 2, Measure(label)), Theme.D(30));
+                replacement.SetBounds(label.Right + gap, 1, left + controlsWidth - label.Right - gap, Theme.D(28));
+                one.SetBounds(firstX, buttonY - Theme.D(7), prevWidth, prev.Height);
+                all.SetBounds(next.Left, one.Top, nextWidth, prev.Height);
+                findMessage.SetBounds(left, rowHeight * (replaceMode.Checked ? 2 : 1) + Theme.D(6),
+                    Math.Max(1, findBar.Width - 2 * left), Theme.D(36));
+                findBar.Height = findMessage.Bottom + Theme.D(3);
             };
+            localizeSearch = delegate
+            {
+                query.AccessibleName = Ui.Text["Search.Value"];
+                findType.Items[0] = new KeyValuePair<string, Encoding>(Ui.Text["Hex.BytesLabel"], null);
+                findType.AccessibleName = Ui.Text["Search.Format"];
+                prev.Text = Ui.Text["Common.Previous"];
+                prev.AccessibleName = Ui.Text["Search.PreviousMatch"];
+                next.Text = Ui.Text["Common.Next"];
+                next.AccessibleName = Ui.Text["Search.NextMatch"];
+                replaceMode.Text = one.Text = Ui.Text["Search.Replace"];
+                replaceMode.AccessibleName = Ui.Text["Search.Options"];
+                label.Text = Ui.Text["Search.With"];
+                replacement.AccessibleName = Ui.Text["Search.Replacement"];
+                tips.SetToolTip(replacement, Ui.Text["Search.Hint"]);
+                all.Text = Ui.Text["Search.All"];
+                close.AccessibleName = Ui.Text["Search.Close"];
+                tips.SetToolTip(close, Ui.Text["Search.CloseEsc"]);
+                findMessage.RightToLeft = replaceMode.RightToLeft = label.RightToLeft =
+                    Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
+                if (search == null && bulkReplace == null) ResetFind();
+                else findMessage.Text = Ui.Text[bulkReplace == null ? "Search.Searching" : "Search.Finding"];
+                resizeSearch();
+            };
+            findBar.SizeChanged += delegate { resizeSearch(); };
             query.TextChanged += delegate
             {
                 ResetFind();
             };
             findType.SelectedIndexChanged += delegate
             {
-                ResetFind();
+                if (!updatingLabels) ResetFind();
             };
             query.KeyDown += delegate(object s, KeyEventArgs e)
             {
@@ -447,29 +612,41 @@ namespace ZeroXEdit
                 charset, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
             findType.Items.Add(new KeyValuePair<string, Encoding>(label, encoding));
         }
+        private int statusRequired;
+        private void FitStatus()
+        {
+            bool stack = Tab != null && statusRequired > ClientSize.Width;
+            status.Height = Theme.D(stack ? 48 : 26);
+        }
         private void BuildStatus()
         {
             status.Height = Theme.D(26);
             status.BackColor = Theme.StatusBar;
             status.AccessibleRole = AccessibleRole.StatusBar;
+            ClientSizeChanged += delegate { FitStatus(); };
             status.Paint += delegate(object s, PaintEventArgs e)
             {
                 if (Tab == null)
                     return;
                 var g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
+                bool stack = status.Height > Theme.D(26);
+                int row = stack ? status.Height / 2 : status.Height;
                 using (var dot = new SolidBrush(Tab.Document.Dirty ? Theme.ModifiedDot : Theme.SavedDot))
-                    g.FillEllipse(dot, Theme.D(12), (status.Height - Theme.D(7)) / 2, Theme.D(7), Theme.D(7));
-                Theme.Text(g, status.AccessibleName, statusFont, Theme.StatusInk, Theme.Box(26, 0, 95, 26));
+                    g.FillEllipse(dot, Theme.D(12), (row - Theme.D(7)) / 2, Theme.D(7), Theme.D(7));
+                int stateWidth = TextRenderer.MeasureText(g, status.AccessibleName, statusFont).Width + Theme.D(8);
+                Theme.Text(g, status.AccessibleName, statusFont, Theme.StatusInk,
+                    new Rectangle(Theme.D(26), 0, stateWidth, row));
                 int right = status.ClientSize.Width - Theme.D(12);
                 int modeWidth = TextRenderer.MeasureText(g, statusModes, monoStatus, Size.Empty,
                     TextFormatFlags.NoPadding | TextFormatFlags.SingleLine).Width;
-                int left = Theme.D(125), modeLeft = right - modeWidth;
+                int left = Theme.D(30) + stateWidth, modeLeft = right - modeWidth;
                 Theme.Text(g, statusMetrics, monoStatus, Theme.StatusInk,
-                           new Rectangle(left, 0, Math.Max(0, modeLeft - left - Theme.D(16)), status.Height),
+                           stack ? new Rectangle(Theme.D(12), row, right - Theme.D(12), row) :
+                               new Rectangle(left, 0, Math.Max(0, modeLeft - left - Theme.D(16)), row),
                            TextFormatFlags.Right);
                 Theme.Text(g, statusModes, monoStatus, Theme.StatusInk,
-                           new Rectangle(modeLeft, 0, modeWidth, status.Height), TextFormatFlags.Right);
+                           new Rectangle(modeLeft, 0, modeWidth, row), TextFormatFlags.Right);
             };
         }
         private void Add(BinaryDocument document)
@@ -479,7 +656,7 @@ namespace ZeroXEdit
         }
         private void NewFile()
         {
-            Add(BinaryDocument.Create("Untitled-" + (++untitled), new byte[0], false));
+            Add(BinaryDocument.Create(Ui.Text.Format("File.Untitled", ++untitled), new byte[0], false, untitled));
         }
         private void OpenExample()
         {
@@ -523,7 +700,7 @@ namespace ZeroXEdit
         private void OpenDialog()
         {
             using (var dialog = new OpenFileDialog {
-                Title = "Open binary file", Filter = "All files (*.*)|*.*", Multiselect = true, RestoreDirectory = true
+                Title = Ui.Text["File.OpenBinary"], Filter = Ui.Text["File.All"] + " (*.*)|*.*", Multiselect = true, RestoreDirectory = true
             }) if (dialog.ShowDialog(this) == DialogResult.OK) OpenPaths(dialog.FileNames);
         }
         private void CompareFiles()
@@ -558,7 +735,7 @@ namespace ZeroXEdit
         private void SetExplorer(ExplorerCommand integration, bool enabled)
         {
             try { integration.SetEnabled(enabled); }
-            catch (Exception ex) { Error("Explorer integration", ex); }
+            catch (Exception ex) { Error(Ui.Text["File.Explorer"], ex); }
         }
 
         private void PopulateRecent(ToolStripMenuItem menuItem)
@@ -573,10 +750,10 @@ namespace ZeroXEdit
                 }
                 bool hasFiles = menuItem.DropDownItems.Count != 0;
                 if (hasFiles) Sep(menuItem);
-                menuItem.DropDownItems.Add("Clear history", null, delegate { UpdateRecent(null); }).Enabled = hasFiles;
+                menuItem.DropDownItems.Add(Ui.Text["File.ClearHistory"], null, delegate { UpdateRecent(null); }).Enabled = hasFiles;
                 Theme.StyleMenu(menuItem.DropDown);
             }
-            catch (Exception ex) { Error("Recent files", ex); }
+            catch (Exception ex) { Error(Ui.Text["File.Recent"], ex); }
         }
 
         private void UpdateRecent(string path)
@@ -585,7 +762,7 @@ namespace ZeroXEdit
             {
                 Preferences.UpdateRecent(path);
             }
-            catch (Exception ex) { Error("Recent files", ex); }
+            catch (Exception ex) { Error(Ui.Text["File.Recent"], ex); }
         }
 
         private void OpenPaths(string[] paths)
@@ -603,7 +780,7 @@ namespace ZeroXEdit
                 }
                 catch (Exception ex)
                 {
-                    Error("Open file", ex);
+                    Error(Ui.Text["File.OpenError"], ex);
                 }
         }
         private bool Save(EditorTab tab, bool saveAs)
@@ -618,7 +795,7 @@ namespace ZeroXEdit
                 string path = lastPath;
                 if (saveAs || path == null)
                 {
-                    using (var dialog = new SaveFileDialog { Title = "Save binary file", Filter = "All files (*.*)|*.*",
+                    using (var dialog = new SaveFileDialog { Title = Ui.Text["File.SaveBinary"], Filter = Ui.Text["File.All"] + " (*.*)|*.*",
                                                              FileName = tab.Document.Name, OverwritePrompt = true,
                                                              AddExtension = false, RestoreDirectory = true })
                     {
@@ -631,11 +808,11 @@ namespace ZeroXEdit
                     int index = FindPath(path);
                     if (index >= 0 && tabs[index] != tab)
                         throw new IOException(
-                            "This file is open in another tab. Close that tab or choose a different name.");
+                            Ui.Text["File.Duplicate"]);
                 }
                 else if (tab.Document.ChangedOnDisk() &&
-                         MessageBox.Show(this, "The file on disk has changed. Replace it with the bytes in this tab?",
-                                         "File changed", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                         MessageBox.Show(this, Ui.Text["File.Overwrite"],
+                                         Ui.Text["File.Changed"], MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                                          MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                     return false;
                 tab.Document.Save(path);
@@ -645,7 +822,7 @@ namespace ZeroXEdit
             }
             catch (Exception ex)
             {
-                Error("Save file", ex);
+                Error(Ui.Text["File.SaveError"], ex);
                 return false;
             }
         }
@@ -653,7 +830,7 @@ namespace ZeroXEdit
         {
             if (!tab.Document.Dirty)
                 return true;
-            var result = MessageBox.Show(this, "Save changes to " + tab.Document.Name + "?", "0xEdit",
+            var result = MessageBox.Show(this, Ui.Text.Format("File.SaveChanges", Theme.Technical(tab.Document.Name)), "0xEdit",
                                          MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
             return result == DialogResult.No || (result == DialogResult.Yes && Save(tab, false));
         }
@@ -661,7 +838,7 @@ namespace ZeroXEdit
         {
             if (Tab.Selected == 0)
                 return;
-            using (var dialog = new SaveFileDialog { Title = "Save selected bytes", Filter = "All files (*.*)|*.*",
+            using (var dialog = new SaveFileDialog { Title = Ui.Text["File.SelectedBytes"], Filter = Ui.Text["File.All"] + " (*.*)|*.*",
                                                      FileName = "selection.bin", RestoreDirectory = true })
             {
                 if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -669,12 +846,12 @@ namespace ZeroXEdit
                 try
                 {
                     if (FindPath(Path.GetFullPath(dialog.FileName)) >= 0)
-                        throw new IOException("Choose a file that is not open in the editor.");
+                        throw new IOException(Ui.Text["File.NotOpen"]);
                     Tab.Document.WriteRange(dialog.FileName, Tab.Start, Tab.Selected);
                 }
                 catch (Exception ex)
                 {
-                    Error("Save selection", ex);
+                    Error(Ui.Text["File.SaveSelection"], ex);
                 }
             }
         }
@@ -716,12 +893,18 @@ namespace ZeroXEdit
             Text = (doc.Dirty ? "*" : "") + doc.Name + " — 0xEdit";
             strip.Invalidate();
             inspector.RefreshValues();
-            status.AccessibleName = doc.Dirty ? "Modified" : doc.IsExample ? "Example file" :
-                                    doc.FilePath == null ? "New file" : "Saved";
-            statusMetrics = ByteTools.Size(doc.Length) + "   ·   Offset 0x" + Tab.OffsetText +
-                "   ·   " + Tab.Selected.ToString("N0") + " B selected";
-            statusModes = (Tab.Ascii ? "ASCII" : "HEX") + " · " + (Tab.Insert ? "Insert" : "Overwrite");
+            status.AccessibleName = doc.Dirty ? Ui.Text["Status.Modified"] : doc.IsExample ? Ui.Text["Status.Example"] :
+                                    doc.FilePath == null ? Ui.Text["Tabs.New"] : Ui.Text["Status.Saved"];
+            statusMetrics = ByteTools.Size(doc.Length) + "   ·   " + Ui.Text["Hex.Offset"] + " " + Theme.Technical("0x" + Tab.OffsetText) +
+                "   ·   " + Ui.Text.Format("Hex.Selected", Tab.Selected);
+            statusModes = (Tab.Ascii ? "ASCII" : "HEX") + " · " + (Tab.Insert ? Ui.Text["Status.Insert"] : Ui.Text["Status.Overwrite"]);
             status.AccessibleDescription = statusMetrics + "   ·   " + statusModes;
+            const TextFormatFlags measure = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix;
+            statusRequired = TextRenderer.MeasureText(status.AccessibleName, statusFont).Width +
+                TextRenderer.MeasureText(statusModes, monoStatus, Size.Empty, measure).Width +
+                TextRenderer.MeasureText(statusMetrics, monoStatus, Size.Empty, measure).Width + Theme.D(68);
+            FitStatus();
+            tips.SetToolTip(status, status.AccessibleName + "   ·   " + status.AccessibleDescription);
             status.Invalidate();
             commands["undo"].Enabled = doc.CanUndo;
             commands["redo"].Enabled = doc.CanRedo;
@@ -734,6 +917,7 @@ namespace ZeroXEdit
         private void UpdateDocumentAvailability()
         {
             bool hasDocument = Tab != null;
+            if (!hasDocument) FitStatus();
             emptyHint.Visible = !hasDocument;
             editor.Visible = hasDocument;
             LayoutInspector();
@@ -741,7 +925,7 @@ namespace ZeroXEdit
                 entry.Value.Enabled = hasDocument || entry.Key == "new" || entry.Key == "open" ||
                                       entry.Key == "compare" || entry.Key == "example" || entry.Key == "exit" ||
                                       entry.Key == "dark" || entry.Key == "light" || Palette.Find(entry.Key) != null ||
-                                      entry.Key == "register" || entry.Key == "unregister" || entry.Key == "about";
+                                      entry.Key == "register" || entry.Key == "unregister" || entry.Key == "guide" || entry.Key == "about";
         }
         private void GoTo()
         {
@@ -816,23 +1000,23 @@ namespace ZeroXEdit
         private void ResetFind()
         {
             StopSearch();
-            findMessage.Text = findType.SelectedIndex == 0 ? "Enter hex bytes. Use ?? for any byte, e.g. 49 44 ?? 00."
-                                                          : "Enter case-sensitive " + findType.Text + " text.";
+            findMessage.Text = findType.SelectedIndex == 0 ? Ui.Text["Search.HexHelp"].Replace("49 44 ?? 00", Theme.Technical("49 44 ?? 00"))
+                                                          : Ui.Text.Format("Search.Case", Theme.Technical(findType.Text));
             if (replaceMode.Checked)
-                findMessage.Text += " An empty replacement deletes matches.";
+                findMessage.Text += " " + Ui.Text["Search.Empty"];
         }
-        private byte[] ParseSearchValue(string text, string field)
+        private byte[] ParseSearchValue(string text, bool replacing)
         {
             var encoding = ((KeyValuePair<string, Encoding>)findType.SelectedItem).Value;
             try { return encoding == null ? ByteTools.ParseHex(text) : encoding.GetBytes(text); }
             catch (EncoderFallbackException ex)
             {
-                throw new FormatException("The " + field + " text contains a character that " + findType.Text +
-                                          " cannot encode.", ex);
+                throw new FormatException(Ui.Text.Format(replacing ? "Search.ReplaceEncode" : "Search.Encode",
+                    Theme.Technical(findType.Text)), ex);
             }
             catch (FormatException ex)
             {
-                throw new FormatException("Invalid " + field + " value. " + ex.Message, ex);
+                throw new FormatException(Ui.Text[replacing ? "Search.InvalidReplace" : "Search.Invalid"] + " " + ex.Message, ex);
             }
         }
         private void RunSearch(SearchAction action)
@@ -843,20 +1027,20 @@ namespace ZeroXEdit
             {
                 bool[] wildcard = null;
                 byte[] pattern = findType.SelectedIndex == 0 ? ByteTools.ParseHexPattern(query.Text, out wildcard) :
-                                 ParseSearchValue(query.Text, "search");
+                                 ParseSearchValue(query.Text, false);
                 if (pattern.Length == 0)
                 {
                     query.Focus();
-                    findMessage.Text = "Enter a search value.";
+                    findMessage.Text = Ui.Text["Search.Required"];
                     return;
                 }
                 if (action == SearchAction.ReplaceNext || action == SearchAction.ReplaceAll)
                 {
-                    pendingReplacement = ParseSearchValue(replacement.Text, "replacement");
+                    pendingReplacement = ParseSearchValue(replacement.Text, true);
                     if (wildcard == null && pattern.SequenceEqual(pendingReplacement))
                     {
                         StopSearch();
-                        findMessage.Text = "Search and replacement are identical.";
+                        findMessage.Text = Ui.Text["Search.Identical"];
                         return;
                     }
                 }
@@ -864,7 +1048,7 @@ namespace ZeroXEdit
                 if (action == SearchAction.ReplaceAll)
                 {
                     bulkReplace = new BinaryDocument.ReplaceAllOperation(Tab.Document, pattern, pendingReplacement, wildcard);
-                    findMessage.Text = "Finding all matches…  Esc to cancel.";
+                    findMessage.Text = Ui.Text["Search.Finding"];
                 }
                 else
                 {
@@ -873,7 +1057,7 @@ namespace ZeroXEdit
                     if (pendingReplacement == null && Tab.Selected > 0)
                         start += backward ? -1 : 1;
                     search = new PatternSearch(Tab.Document, pattern, start, backward, wildcard);
-                    findMessage.Text = "Searching…";
+                    findMessage.Text = Ui.Text["Search.Searching"];
                 }
                 SearchTick();
                 if (search != null || bulkReplace != null)
@@ -897,14 +1081,13 @@ namespace ZeroXEdit
                         return;
                     StopSearch();
                     if (operation.Count == 0)
-                        findMessage.Text = "No matches in this file.";
+                        findMessage.Text = Ui.Text["Search.NoMatches"];
                     else if (!operation.HasChanges)
-                        findMessage.Text = "All matches already contain the replacement bytes.";
+                        findMessage.Text = Ui.Text["Search.Already"];
                     else
                     {
                         grid.FinishEdit(operation.FirstOffset + operation.ReplacementLength);
-                        findMessage.Text = "Replaced " + operation.Count.ToString("N0") +
-                                           (operation.Count == 1 ? " match." : " matches.");
+                        findMessage.Text = Ui.Text.Count("Search.Replaced", operation.Count);
                     }
                     return;
                 }
@@ -915,7 +1098,7 @@ namespace ZeroXEdit
                 StopSearch();
                 if (found < 0)
                 {
-                    findMessage.Text = "No matches in this file.";
+                    findMessage.Text = Ui.Text["Search.NoMatches"];
                     return;
                 }
                 if (newBytes != null)
@@ -923,18 +1106,18 @@ namespace ZeroXEdit
                     if (Tab.Document.Replace(found, patternLength, newBytes))
                     {
                         grid.FinishEdit(found + newBytes.Length);
-                        findMessage.Text = "Replaced one match at 0x" + found.ToString("X") + ".";
+                        findMessage.Text = Ui.Text.Format("Search.ReplacedAt", Theme.Technical("0x" + found.ToString("X")));
                     }
                     else
                     {
                         grid.Navigate(found + newBytes.Length, false);
-                        findMessage.Text = "Match at 0x" + found.ToString("X") + " already contains the replacement bytes.";
+                        findMessage.Text = Ui.Text.Format("Search.SameAt", Theme.Technical("0x" + found.ToString("X")));
                     }
                     return;
                 }
                 grid.SelectRange(found, found + patternLength);
-                findMessage.Text = "Match at 0x" + Tab.OffsetText + "   ·   " + patternLength + " byte" +
-                                   (patternLength == 1 ? "" : "s");
+                findMessage.Text = Ui.Text.Format("Search.At", Theme.Technical("0x" + Tab.OffsetText)) +
+                    "   ·   " + Ui.Text.Count("Hex.Bytes", patternLength);
             }
             catch (Exception ex)
             {
@@ -949,7 +1132,7 @@ namespace ZeroXEdit
             try
             {
                 if (Tab.Selected > BinaryClipboard.Limit)
-                    throw new InvalidOperationException("Select up to 16 MiB to copy to the clipboard.");
+                    throw new InvalidOperationException(Ui.Text["Clipboard.Max"]);
                 byte[] bytes = Tab.Document.ReadBytes(Tab.Start, (int)Tab.Selected);
                 BinaryClipboard.Write(bytes, Tab.Ascii);
                 if (cut)
@@ -957,7 +1140,7 @@ namespace ZeroXEdit
             }
             catch (Exception ex)
             {
-                Error("Clipboard", ex);
+                Error(Ui.Text["Clipboard.Title"], ex);
             }
         }
         private void Paste()
@@ -970,7 +1153,7 @@ namespace ZeroXEdit
             }
             catch (Exception ex)
             {
-                Error("Paste bytes", ex);
+                Error(Ui.Text["Clipboard.Paste"], ex);
             }
         }
         private void Error(string title, Exception ex)

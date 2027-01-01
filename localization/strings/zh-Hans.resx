@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windows 十六进制编辑器</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII 窗格仅接受字符代码为 0 到 127 的字符。</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>剪贴板中的二进制数据不完整。</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>剪贴板中的二进制数据长度无效。</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>最多可选择 16 MiB 的数据复制到剪贴板。</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>粘贴字节</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>剪贴板</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>关于 {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>填充</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>转到</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>基于 MIT 许可证发布。</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>下一个</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>上一个</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>网站</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>并排比较字节</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>对齐插入和删除的内容</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>正在检查对齐情况…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>正在查找匹配块…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>浏览差异时比较的字节已更改。</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>请选择两个要比较的文件。</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>选择左侧文件</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>选择右侧文件</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>不同的字节数：{0:N0} · 区间数：{1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>不同的字节</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0}（磁盘）</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- 表示缺少一个字节</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>文件完全相同。</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>左侧文件</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>浏览左侧文件</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>缺少比较区间。</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>下一个差异 (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>打开要比较的文件</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>上一个差异 (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>区间 {0:N0} · 左侧 {1} · 右侧 {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>无法读取要比较的文件。</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>右侧文件</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>浏览右侧文件</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>正在检查末尾的相同字节…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0}（已打开的标签页）</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>比较文件</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>正在比较…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>填充选区期间文档已更改。</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>结果超出文档最大长度。</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>全部替换期间文档已更改。</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>剪切</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>插入模式</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>粘贴</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>添加或更新资源管理器命令</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>使用 {0} 编辑</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>移除资源管理器命令</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>文件已更改</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>清除历史记录</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>文件已在另一个标签页中打开。请关闭该标签页或选择其他名称。</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>打开示例</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>文件资源管理器集成</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>请选择未在编辑器中打开的文件。</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>打开…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>打开二进制文件</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>打开文件</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>磁盘上的文件已更改。是否用当前标签页中的内容覆盖磁盘上的文件？</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>最近使用的文件</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>另存为…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>保存二进制文件</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>是否保存对 {0} 的更改？</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>保存文件</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>保存选区</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>选区另存为…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>保存所选字节</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>无标题 {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>十六进制和 ASCII 编辑器</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>选择块</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>块必须包含至少一个字节且不能超出文件范围。</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>块长度（字节）</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} 字节</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>十六进制字节</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>计算 SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>正在检查已有字节…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>十进制</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 哈希值</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>请使用十六进制数字 0–9 和 A–F。</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>打开文件 (Ctrl+O) 或将文件拖放到此处。</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>文件末尾</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>整个文件</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>文件偏移量</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>填充选区</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>转到偏移量</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>正在计算…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>偏移量 (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>十六进制</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>数据检查器</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>最后一次重复时，{1:N0} 个字节中只能写入 {0:N0} 个。</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>长度（字节）</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>通配符掩码无效。</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>偏移量</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>请输入 0 到 {0} 之间的偏移量。</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>每个字节请输入两位十六进制数字。</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>十六进制字节序列</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>进制</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>重复填充此字节序列，直到选区末尾。</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>请至少输入一个十六进制字节。</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>每行字节数</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>已选 {0:N0} 字节</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>选区起点：{0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} 字节/行</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>起始偏移量</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>十六进制视图</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>请用两位十六进制数字或 ?? 表示一个完整字节。</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>每个字节请输入两位十六进制数字或 ??。</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>大端序</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>关闭数据检查器</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>当前字节</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>字节分布</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>前 {0:N0} 个字节</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>小端序</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>字节序</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>使用 Windows 语言</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>视图</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>打开请求无效。</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>正在运行的编辑器未接受打开请求。</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>全部替换</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>所有匹配项均已包含替换字节。</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>匹配位置：{0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>请输入以 {0} 编码的文本。搜索区分大小写。</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>关闭搜索</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>关闭搜索 (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>用空值替换会删除匹配的字节。</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>查找文本包含 {0} 无法编码的字符。</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>查找</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>正在查找所有匹配项… 按 Esc 取消。</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>查找格式</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>请输入十六进制字节。用 ?? 表示任意字节，例如 49 44 ?? 00。</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>要删除匹配的字节，请将此处留空并执行替换。</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>查找内容与替换内容相同。</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>查找值无效。</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>替换值无效。</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} 个匹配项</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>查找下一个</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>下一个匹配项</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>此文件中没有匹配项。</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>显示替换选项</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>查找上一个</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>上一个匹配项</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>替换文本包含 {0} 无法编码的字符。</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>已替换 {0:N0} 处</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>已替换 {0} 处的一个匹配项。</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>替换值</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>请输入查找值。</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>{0} 处的匹配项已包含替换字节。</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>正在搜索…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>查找值</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>替换为</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>设置文件正被占用。</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>示例文件</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>插入</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>已修改</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>所有已打开的文件</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>关闭标签页</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>向左滚动标签页</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>新建文件</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>下一个标签页</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>已打开的文件</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>上一个标签页</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>向右滚动标签页</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>风</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>秋季</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>黑白</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>圣诞节</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>城市</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>乡村</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS 蓝</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>沙漠</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>土</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>复活节</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>元素</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>火</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>森林</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>荧光绿</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>万圣节</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>节日</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>午夜</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>山脉</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>元旦</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>地点</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>情人节</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>无法保存主题首选项</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>海洋</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>四季</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>棕褐色</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>春季</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>夏季</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>颜色主题</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>水</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>冬季</value>
+  </data>
+</root>

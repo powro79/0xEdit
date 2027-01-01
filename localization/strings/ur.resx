@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windows کے لیے ہیکس ایڈیٹر</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII پینل 0 سے 127 تک کے کریکٹر کوڈ قبول کرتا ہے۔</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>کلپ بورڈ کا بائنری ڈیٹا نامکمل ہے۔</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>کلپ بورڈ کے بائنری ڈیٹا کی لمبائی غلط ہے۔</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>کلپ بورڈ پر نقل کے لیے زیادہ سے زیادہ 16 MiB منتخب کریں۔</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>بائٹس چسپاں کریں</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>کلپ بورڈ</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>{0} کے بارے میں</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>براؤز کریں…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>منسوخ کریں</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>بند کریں</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>ای میل</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>بھریں</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>یہاں جائیں</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>MIT لائسنس کے تحت جاری کیا گیا۔</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>اگلا</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>پچھلا</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>منتخب کریں</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>ویب سائٹ</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>بائٹس کا پہلو بہ پہلو موازنہ</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>شامل اور حذف کیے گئے حصوں کی سیدھ ملائیں</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>سیدھ جانچی جا رہی ہے…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>یکساں بلاک تلاش کیے جا رہے ہیں…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>ایک فرق سے دوسرے پر جاتے وقت زیر موازنہ بائٹس بدل گئیں۔</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>موازنے کے لیے دو فائلیں چنیں۔</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>بائیں فائل چنیں</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>دائیں فائل چنیں</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>مختلف بائٹس: {0:N0} · حصے: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>مختلف بائٹس</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (ڈسک)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- غائب بائٹ ظاہر کرتا ہے</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>فائلیں یکساں ہیں۔</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>بائیں فائل</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>بائیں فائل تلاش کریں</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>موازنے کا حصہ موجود نہیں۔</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>اگلا فرق (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>موازنے کی فائل کھولیں</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>پچھلا فرق (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>حصہ {0:N0} · بائیں {1} · دائیں {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>موازنے کی فائلیں پڑھی نہیں جا سکیں۔</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>دائیں فائل</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>دائیں فائل تلاش کریں</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>آخر کی یکساں بائٹس جانچی جا رہی ہیں…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (کھلا ٹیب)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>فائلوں کا موازنہ</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>موازنہ جاری ہے…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>انتخاب بھرتے وقت دستاویز بدل گئی۔</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>نتیجہ دستاویز کی زیادہ سے زیادہ لمبائی سے بڑا ہے۔</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>سب بدلنے کے دوران دستاویز بدل گئی۔</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>نقل کریں</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>کاٹیں</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>حذف کریں</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>اندراج کا موڈ</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>چسپاں کریں</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>دوبارہ کریں</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>سب منتخب کریں</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>واپس لیں</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>ایکسپلورر کمانڈ شامل یا تازہ کریں</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>{0} میں ترمیم کریں</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>ایکسپلورر کمانڈ ہٹائیں</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>تمام فائلیں</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>فائل بدل گئی</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>سرگزشت صاف کریں</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>یہ فائل دوسرے ٹیب میں کھلی ہے۔ وہ ٹیب بند کریں یا دوسرا نام چنیں۔</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>مثال کھولیں</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>باہر نکلیں</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>ایکسپلورر سے انضمام</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>نیا</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>ایسی فائل چنیں جو ایڈیٹر میں کھلی نہ ہو۔</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>کھولیں…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>بائنری فائل کھولیں</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>فائل کھولیں</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>ڈسک پر فائل بدل گئی ہے۔ اسے اس ٹیب کی بائٹس سے بدلیں؟</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>حالیہ فائلیں</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>محفوظ کریں</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>بطور محفوظ کریں…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>بائنری فائل محفوظ کریں</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>{0} کی تبدیلیاں محفوظ کریں؟</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>فائل محفوظ کریں</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>انتخاب محفوظ کریں</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>انتخاب بطور محفوظ کریں…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>منتخب بائٹس محفوظ کریں</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>بے عنوان {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>ہیکس اور ASCII ایڈیٹر</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>بلاک منتخب کریں</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>بلاک کم از کم ایک بائٹ کا ہو اور فائل کی حدود میں ہو۔</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>بلاک کی لمبائی بائٹس میں</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} بائٹ</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} بائٹس</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>ہیکس بائٹس</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>SHA-256 کا حساب…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>موجودہ بائٹس کی جانچ…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>اعشاری</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 ہیش</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>ہیکس ہندسے 0–9 اور A–F استعمال کریں۔</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>فائل کھولیں (Ctrl+O) یا یہاں چھوڑیں۔</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>فائل کا اختتام</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>پوری فائل</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>فائل کا آف سیٹ</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>انتخاب بھریں</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>آف سیٹ پر جائیں</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>حساب جاری ہے…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>آف سیٹ (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>ہیکسا ڈیسیمل</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>ڈیٹا کا معائنہ</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>آخری تکرار میں سما سکنے والی بائٹس کی تعداد: {1:N0} میں سے {0:N0}۔</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>لمبائی بائٹس میں</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>وائلڈ کارڈ ماسک غلط ہے۔</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>آف سیٹ</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>0 سے {0} تک آف سیٹ درج کریں۔</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>ہر بائٹ کے لیے دو ہیکس ہندسے لکھیں۔</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>ہیکس نمونہ</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>پیش منظر</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>عددی اساس</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>نمونہ انتخاب کے آخر تک دہرایا جائے گا۔</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>کم از کم ایک ہیکس بائٹ درج کریں۔</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>فی قطار بائٹس</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>منتخب: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>{0} پر انتخاب</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / قطار</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>ابتدائی آف سیٹ</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>ہیکس منظر</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>پوری بائٹ کے لیے دو ہیکس ہندسے یا ?? استعمال کریں۔</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>ہر بائٹ کے لیے دو ہیکس ہندسے یا ?? لکھیں۔</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>سب سے زیادہ وزنی بائٹ پہلے</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>ڈیٹا کا معائنہ بند کریں</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>موجودہ بائٹ</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>بائٹس کی تقسیم</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>ابتدائی بائٹس: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>سب سے کم وزنی بائٹ پہلے</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>بائٹس کی ترتیب</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Windows کی زبان استعمال کریں</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>ترمیم</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>فائل</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>مدد</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>تلاش</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>منظر</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>کھولنے کی درخواست غلط ہے۔</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>چلتے ہوئے ایڈیٹر نے کھولنے کی درخواست قبول نہیں کی۔</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>سب بدلیں</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>تمام نتائج میں پہلے ہی متبادل بائٹس ہیں۔</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>{0} پر نتیجہ</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>متن {0} انکوڈنگ میں درج کریں۔ تلاش میں بڑے اور چھوٹے حروف کا فرق ملحوظ رکھا جاتا ہے۔</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>تلاش بند کریں</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>تلاش بند کریں (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>خالی قدر سے بدلنے پر ملنے والی بائٹس حذف ہو جاتی ہیں۔</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>تلاش کا ایک حرف {0} میں انکوڈ نہیں ہو سکتا۔</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>تلاش کریں</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>تمام نتائج کی تلاش جاری ہے…  منسوخی کے لیے Esc دبائیں۔</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>تلاش کی شکل</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>ہیکس بائٹس لکھیں۔ کسی بھی بائٹ کے لیے ?? استعمال کریں، مثلاً 49 44 ?? 00۔</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>ملنے والی بائٹس حذف کرنے کے لیے خالی چھوڑیں۔</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>تلاش اور متبادل یکساں ہیں۔</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>تلاش کی قدر غلط ہے۔</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>متبادل قدر غلط ہے۔</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} نتیجہ</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} نتائج</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>اگلا تلاش کریں</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>اگلا نتیجہ</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>اس فائل میں کوئی نتیجہ نہیں۔</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>تبدیلی کے اختیارات دکھائیں</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>پچھلا تلاش کریں</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>پچھلا نتیجہ</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>بدلیں</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>متبادل متن کا ایک حرف {0} میں انکوڈ نہیں ہو سکتا۔</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} نتیجہ بدلا گیا</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} نتائج بدلے گئے</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>{0} پر ایک نتیجہ بدلا گیا۔</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>متبادل قدر</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>تلاش کی قدر درج کریں۔</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>{0} پر نتیجے میں پہلے ہی متبادل بائٹس ہیں۔</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>تلاش جاری ہے…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>تلاش کی قدر</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>اس سے بدلیں</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>ترتیبات کی فائل مصروف ہے۔</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>نمونے کی فائل</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>درج کریں</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>ترمیم شدہ</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>موجودہ مواد پر لکھیں</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>محفوظ شدہ</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>تمام کھلی فائلیں</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>ٹیب بند کریں</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>ٹیب بائیں سرکائیں</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>نئی فائل</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>اگلا ٹیب</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>کھلی فائلیں</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>پچھلا ٹیب</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>ٹیب دائیں سرکائیں</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>ہوا</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>خزاں</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>سیاہ و سفید</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>کرسمس</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>شہر</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>روایتی</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>دیہات</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS نیلا</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>گہرا</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>صحرا</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>زمین</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>ایسٹر</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>عناصر</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>آگ</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>جنگل</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>سبز فاسفر</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>ہیلووین</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>تہوار</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>ہلکا</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>آدھی رات</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>پہاڑ</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>نیا سال</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>مقامات</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>ویلنٹائن ڈے</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>تھیم کی ترجیح محفوظ نہیں ہو سکی</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>سمندر</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>موسم</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>سیپیا</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>بہار</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>گرمی</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>رنگوں کا تھیم</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>پانی</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>سردی</value>
+  </data>
+</root>

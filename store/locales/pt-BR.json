@@ -1,0 +1,57 @@
+{
+  "locale": "pt-BR",
+  "site": {
+    "slogan": "Veja o que mudou, byte a byte.",
+    "download": "Baixar na Microsoft Store",
+    "features": "Recursos",
+    "news": "Novidades",
+    "source": "Código-fonte",
+    "contact": "Contato",
+    "privacy": "Política de privacidade",
+    "explore": "Conheça o editor",
+    "free": "Grátis para Windows 10 e 11"
+  },
+  "shortDescription": "Compare arquivos binários, edite bytes em hexadecimal ou ASCII e confira os valores numéricos.",
+  "description": "Um byte a mais mudou o resto do arquivo? Abra as duas versões no 0xEdit. A comparação alinha inserções e exclusões para manter os trechos iguais lado a lado. Use F7 para ir à próxima diferença.\n\nExplore o cabeçalho do PNG de exemplo. Procure uma sequência mesmo sem saber todos os bytes e veja como um padrão se repete antes de preencher a seleção.",
+  "features": [
+    "Insira ou sobrescreva bytes em hexadecimal ou ASCII.",
+    "Compare até as alterações ainda não salvas.",
+    "Busque texto ou use ?? para representar um byte qualquer.",
+    "Confira o preenchimento sem alterar o tamanho do arquivo.",
+    "Leia inteiros e valores de ponto flutuante nas duas ordens de bytes.",
+    "Calcule o SHA-256 da seleção ou de todo o arquivo."
+  ],
+  "keywords": [
+    "editor hexadecimal",
+    "editor binário",
+    "comparar arquivos",
+    "visualizador de bytes",
+    "busca hexadecimal",
+    "diff binário"
+  ],
+  "captions": {
+    "header": "Cabeçalho PNG em hexadecimal e ASCII.",
+    "compare": "Diferenças entre as duas versões.",
+    "fill": "Prévia do padrão AA 55.",
+    "search": "Bytes do texto “Aurora”.",
+    "digest": "SHA-256 de todo o arquivo.",
+    "dark": "Distribuição dos bytes no modo escuro."
+  },
+  "releases": {
+    "1.0.0": "Edição em hexadecimal e ASCII, busca, comparação e SHA-256.",
+    "1.1.0": "Janela compacta e temas claros e escuros.",
+    "1.2.0": "Abra vários arquivos na janela ativa pelo Explorador ou pela linha de comando.",
+    "1.3.0": "Comparação alinhada, curinga ??, arquivos recentes e 24 paletas.",
+    "1.4.0": "A versão aparece em Sobre. Ao mover o executável portátil, você mantém o tema e a lista de arquivos recentes.",
+    "1.5.0": "Com Ctrl+Shift+F, confira o padrão e preencha a seleção sem alterar seu tamanho. Desfaça o preenchimento em uma só etapa. Melhorias no histórico e na comparação de preenchimentos.",
+    "1.6.0": "Arraste as guias para mudar a ordem. Use a roda do mouse ou as setas sem trocar de arquivo. Veja os caminhos na lista. Cada guia mantém a posição de rolagem horizontal.",
+    "unreleased": "Escolha entre 53 opções de idioma e região ou use o idioma do Windows. Há um guia para cada idioma."
+  },
+  "privacy": {
+    "scope": "As edições portátil e da Microsoft Store dispensam conta e não incluem anúncios nem ferramentas de análise de uso. O 0xEdit não envia documentos, preferências ou caminhos recentes ao desenvolvedor.",
+    "files": "O editor lê os arquivos que você escolhe. O Explorador repassa os caminhos escolhidos. Busca, comparação e cálculo de hashes são locais. Ao salvar, o editor pode criar um arquivo temporário na pasta de destino. Rede e sincronização dependem do provedor. Outros aplicativos, o histórico e a sincronização podem acessar a área de transferência.",
+    "preferences": "O Windows usa permissões de acesso para proteger um arquivo XML legível com idioma, tema e até 20 caminhos recentes, que podem conter seu nome de usuário. A edição portátil pode importar ajustes do .NET e a da Store pode importar uma vez os ajustes e o histórico da portátil.",
+    "control": "Cada edição mantém sua cópia. Limpe a lista em {recent} → {clear}. Para redefinir as preferências, feche o editor e exclua o arquivo de configuração correspondente. Os documentos são preservados.",
+    "services": "A Microsoft gerencia atualizações e diagnósticos do Windows e da Store conforme as configurações e sua política. Os links em {about} abrem o navegador ou o aplicativo de e-mail. Ao escrever para {support}, você compartilha seu endereço e a mensagem. Evite dados confidenciais."
+  }
+}

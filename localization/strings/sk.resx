@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Šestnástkový editor pre Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Tabla ASCII prijíma znaky s kódmi od 0 do 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Neúplné binárne údaje v schránke.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Neplatná dĺžka binárnych údajov v schránke.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Na kopírovanie do schránky vyberte najviac 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Prilepiť bajty</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Schránka</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>O programe {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Prehľadávať…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Vyplniť</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Prejsť na</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Vydané pod licenciou MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Ďalej</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Vybrať</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Webová lokalita</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Porovnanie bajtov vedľa seba</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Zarovnať vložené a odstránené časti</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Kontroluje sa zarovnanie…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Hľadajú sa zhodné bloky…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Porovnávané bajty sa počas prechádzania medzi rozdielmi zmenili.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Vyberte dva súbory na porovnanie.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Vybrať ľavý súbor</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Vybrať pravý súbor</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Odlišné bajty: {0:N0} · Rozsahy: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Odlišné bajty</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (disk)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- označuje chýbajúci bajt</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Súbory sú zhodné.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Ľavý súbor</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Vyhľadať ľavý súbor</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Chýba rozsah porovnania.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Ďalší rozdiel (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Otvoriť súbor na porovnanie</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Predchádzajúci rozdiel (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Rozsah {0:N0} · Vľavo {1} · Vpravo {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Súbory na porovnanie sa nepodarilo prečítať.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Pravý súbor</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Vyhľadať pravý súbor</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Kontrolujú sa zhodné bajty na konci…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (otvorená karta)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Porovnať súbory</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Porovnáva sa…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Dokument sa počas vypĺňania výberu zmenil.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Výsledok prekračuje maximálnu dĺžku dokumentu.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Dokument sa počas nahrádzania všetkých výskytov zmenil.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Vystrihnúť</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Odstrániť</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Režim vkladania</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Prilepiť</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Znova</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Vybrať všetko</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Pridať alebo aktualizovať príkaz Prieskumníka</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Upraviť v programe {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Odstrániť príkaz Prieskumníka</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Všetky súbory</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Súbor sa zmenil</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Vymazať históriu</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Súbor je otvorený na inej karte. Zavrite ju alebo vyberte iný názov.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Otvoriť príklad</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Ukončiť</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Integrácia s Prieskumníkom</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Nový</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Vyberte súbor, ktorý nie je otvorený v editore.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Otvoriť…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Otvoriť binárny súbor</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Otvoriť súbor</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Súbor na disku sa zmenil. Nahradiť ho bajtmi z tejto karty?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Nedávne súbory</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Uložiť ako…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Uložiť binárny súbor</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Uložiť zmeny v súbore {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Uložiť súbor</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Uložiť výber</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Uložiť výber ako…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Uložiť vybraté bajty</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Bez názvu {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Editor hex a ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Vybrať blok</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Blok musí obsahovať aspoň jeden bajt a musí sa zmestiť do súboru.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Dĺžka bloku v bajtoch</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>{0:N0} bajty</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} bajt</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} bajtov</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Šestnástkové bajty</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Vypočítať SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Kontrolujú sa existujúce bajty…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Desiatková sústava</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Odtlačok SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Použite šestnástkové číslice 0–9 a A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Otvorte súbor (Ctrl+O) alebo ho sem presuňte.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Koniec súboru</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Celý súbor</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Posun v súbore</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Vyplniť výber</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Prejsť na posun</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Počíta sa…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>POSUN (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Šestnástková sústava</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Inšpektor údajov</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Počet bajtov v poslednom opakovaní: {0:N0} z {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Dĺžka v bajtoch</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Neplatná maska zástupných znakov.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Posun</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Zadajte posun od 0 do {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Zadajte dve šestnástkové číslice na bajt.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Šestnástkový vzor</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Náhľad</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Základ číselnej sústavy</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Vzor sa opakuje až po koniec výberu.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Zadajte aspoň jeden šestnástkový bajt.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Bajtov na riadok</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Vybraté: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Výber na pozícii {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / riadok</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Počiatočný posun</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Šestnástkové zobrazenie</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Pre celý bajt použite dve šestnástkové číslice alebo ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Pre každý bajt zadajte dve šestnástkové číslice alebo ??.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Najskôr najvýznamnejší bajt</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Zavrieť inšpektor údajov</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>AKTUÁLNY BAJT</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Rozdelenie bajtov</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Prvé bajty: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Najskôr najmenej významný bajt</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Poradie bajtov</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Použiť jazyk Windowsu</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Úpravy</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Súbor</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Pomocník</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Hľadať</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Zobraziť</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Neplatná požiadavka na otvorenie.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Spustený editor neprijal požiadavku na otvorenie.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Nahradiť všetko</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Všetky výskyty už obsahujú cieľové bajty.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Výskyt na pozícii {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Zadajte text v kódovaní {0}. Vyhľadávanie rozlišuje veľké a malé písmená.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Zavrieť vyhľadávanie</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Zavrieť vyhľadávanie (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Prázdna náhrada odstráni nájdené bajty.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Hľadaný text obsahuje znak, ktorý nemožno zakódovať pomocou {0}.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Nájsť</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Hľadajú sa všetky výskyty…  Esc na zrušenie.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Formát vyhľadávania</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Zadajte šestnástkové bajty. Pre ľubovoľný bajt použite ??, napr. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Na odstránenie zhodných bajtov nechajte pole prázdne.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Hľadaná hodnota a náhrada sú rovnaké.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Neplatná hľadaná hodnota.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Neplatná náhrada.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>{0:N0} výskyty</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} výskyt</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} výskytov</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Nájsť ďalší</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Ďalší výskyt</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>V tomto súbore nie sú žiadne výskyty.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Zobraziť možnosti nahradenia</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Nájsť predchádzajúci</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Predchádzajúci výskyt</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Nahradiť</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Náhradný text obsahuje znak, ktorý nemožno zakódovať pomocou {0}.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>{0:N0} nahradenia</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} nahradenie</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} nahradení</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Na pozícii {0} sa nahradil jeden výskyt.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Náhrada</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Zadajte hľadanú hodnotu.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Výskyt na pozícii {0} už obsahuje cieľové bajty.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Hľadá sa…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Hľadaná hodnota</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Nahradiť čím</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Súbor nastavení sa používa.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Vzorový súbor</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Vložiť</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Zmenené</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Prepísať</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Uložené</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Všetky otvorené súbory</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Zavrieť kartu</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Posunúť karty doľava</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Nový súbor</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Ďalšia karta</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Otvorené súbory</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Predchádzajúca karta</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Posunúť karty doprava</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Vzduch</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Jeseň</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Čiernobiela</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Vianoce</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Mesto</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klasický</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Vidiek</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Modrá DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Púšť</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Zem</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Veľká noc</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Živly</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Oheň</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Les</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Zelený luminofor</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Sviatky</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Svetlý</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Polnoc</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Hory</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Nový rok</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Miesta</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Valentín</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Výber motívu sa nepodarilo uložiť</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Ročné obdobia</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sépia</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Jar</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Leto</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Farebný motív</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Voda</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Zima</value>
+  </data>
+</root>

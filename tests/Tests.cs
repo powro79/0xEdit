@@ -2,6 +2,7 @@ using System;
 using EditorIntegration;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -13,7 +14,7 @@ using Microsoft.Win32.SafeHandles;
 
 namespace ZeroXEdit
 {
-    internal static class Tests
+    internal static partial class Tests
     {
         private static void Check(bool ok, string message)
         {
@@ -41,15 +42,24 @@ namespace ZeroXEdit
                     "0xEdit", "settings.xml"), "Default per-user settings location");
                 Preferences.Store = new UserSettingsFile("0xEdit", () => Preferences.ReadLegacy(
                     Path.Combine(profile, "current.config"), Path.Combine(profile, "ZeroXEdit")), profile);
-                if (args.Length > 0 && args[0] == "--ui")
+                if (args.Length > 0 && (args[0] == "--ui" || args[0] == "--gallery" || args[0] == "--visual"))
                 {
                     Application.EnableVisualStyles();
                     Application.SetCompatibleTextRenderingDefault(false);
                     Theme.Initialize();
+                    if (args[0] == "--visual") return VisualRun(args.Skip(1).ToArray(), profile);
+                    if (args[0] == "--gallery")
+                    {
+                        CaptureGallery(args.Skip(1).ToArray());
+                        return 0;
+                    }
                     Case("Desktop startup, keyboard editing, search, tab switching, and inspector",
                          () => Desktop(args));
                     return 0;
                 }
+                Case("Locale registry, script matching, embedded catalogs and fallback", () => LocalizationTests.Run(Check));
+                Case("Portable catalogs, integer forms and fallback for all 53 locales", EmbeddedCatalogs);
+                if (args.Length == 1 && args[0] == "--localization") return 0;
                 Case("Randomized edit, undo, redo, and branching history", () => RandomEdits(false));
                 Case("Randomized fills mixed with insertions, deletions, undo and redo", () => RandomEdits(true));
                 Case("Identical overwrites preserve the saved revision and redo history", IdenticalOverwrites);
@@ -93,8 +103,13 @@ namespace ZeroXEdit
             File.Delete(current);
             Check(Preferences.LoadTheme() == "Dark" && Preferences.RecentFiles().SequenceEqual(new[] { "old.bin" }) &&
                   File.Exists(Preferences.Store.FileName), "Moved installation imports legacy Dark and recent paths");
+            Check(Preferences.LoadLanguage() == null, "Old profiles default to automatic language");
+            Preferences.SaveLanguage(UiLocale.Resolve("pa-Arab"));
             Preferences.SaveTheme("Sepia");
             Preferences.UpdateRecent("next.bin");
+            Ui.Start(Preferences.LoadLanguage());
+            Check(Ui.Preference == Ui.Language && Ui.Language.Tag == "pa-Arab" && Ui.Language.RightToLeft,
+                  "Reloading the profile applies the selected language after theme and history updates");
             Check(Preferences.LoadTheme() == "Sepia" && Preferences.RecentFiles().SequenceEqual(new[] { "next.bin", "old.bin" }),
                 "Updating theme and history preserves both settings");
             var packaged = new UserSettingsFile("0xEdit", null, profile, "TestFamily");
@@ -103,6 +118,12 @@ namespace ZeroXEdit
             packaged.Update(s => { s.SetElementValue("theme", "Dark"); return s; });
             Check(Preferences.LoadTheme() == "Sepia" && (string)packaged.Load().Element("theme") == "Dark",
                 "Package settings stay independent");
+            Preferences.SaveLanguage(null);
+            Ui.Initialize(Preferences.LoadLanguage(), "fr-BE");
+            Check(Ui.Preference == null && Ui.Language.Tag == "fr" && (string)packaged.Load().Element("uiLanguage") == "pa-Arab" &&
+                  Preferences.LoadTheme() == "Sepia" && Preferences.RecentFiles().First() == "next.bin",
+                  "Reset language independently of package, theme and history");
+            Ui.Initialize(null, UiLocale.Reference.Tag);
             File.Delete(packaged.FileName);
             Check(packaged.Load() == null, "Resetting the packaged copy does not reimport portable settings");
             File.Delete(Preferences.Store.FileName);
@@ -684,6 +705,13 @@ namespace ZeroXEdit
 
         private static void Conversions()
         {
+            var region = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = new CultureInfo("fr-FR", false);
+                Check(ByteTools.Size(1536) == "1,5 KiB", "File sizes use regional decimals with IEC units");
+            }
+            finally { CultureInfo.CurrentCulture = region; }
             byte[] bytes = ByteTools.ParseHex("fF 00\r\n7a");
             Check(ByteTools.Hex(bytes) == "FF 00 7A", "Hex conversion");
             Check(ByteTools.Interpret(bytes, 2, true, 's') == "-256", "Big signed");
@@ -1055,6 +1083,35 @@ namespace ZeroXEdit
                 Field<TextBox>(form, "query").Text = "50 4E 47";
                 Key(form, Keys.F3);
                 Check(tab.Start == 1 && tab.Selected == 3, "Search from UI");
+                foreach (var locale in UiLocale.All.OrderBy(l => l == UiLocale.Reference))
+                {
+                    string tag = locale.Tag;
+                    form.ChangeLanguage(locale);
+                    Application.DoEvents();
+                    Check(Ui.Language.Tag == tag && Preferences.LoadLanguage() == tag &&
+                          commands["save"].Text.Replace("&", "").StartsWith(Ui.Text["File.Save"]) &&
+                          commands["guide"].Text == new UserGuide(locale).Title &&
+                          form.MainMenuStrip.RightToLeft == (locale.RightToLeft ? RightToLeft.Yes : RightToLeft.No),
+                          "Language applies to the open window " + tag);
+                    Check(tabs.Single() == tab && tab.Start == 1 && tab.Selected == 3 &&
+                          Field<TextBox>(form, "query").Text == "50 4E 47", "Language preserves the selection and search");
+                    using (var about = new AboutDialog(form.Icon))
+                    using (var offset = new OffsetDialog(tab.Start, tab.Document.Length, tab.Selected))
+                    using (var fill = new FillDialog(tab))
+                    {
+                        foreach (Form dialog in new Form[] { about, offset, fill })
+                        {
+                            int edge = 0;
+                            foreach (var action in dialog.Controls.OfType<Button>().OrderBy(button => button.Left))
+                            {
+                                Check(action.Left >= edge && action.Right <= dialog.ClientSize.Width &&
+                                      action.Width >= Theme.CaptionWidth(action.Text, action.Font) + Theme.D(12),
+                                      "Dialog buttons fit " + tag + " " + dialog.Text);
+                                edge = action.Right;
+                            }
+                        }
+                    }
+                }
                 using (var dialog = new HashDialog(tab))
                 {
                     dialog.ShowInTaskbar = false;
@@ -1205,7 +1262,8 @@ namespace ZeroXEdit
             using (var shot = new Bitmap(form.ClientSize.Width, form.ClientSize.Height))
             using (var g = Graphics.FromImage(shot))
             {
-                foreach (Control control in form.Controls)
+                g.Clear(form.BackColor);
+                foreach (Control control in form.Controls.Cast<Control>().Where(c => c.Visible))
                     using (var bitmap = new Bitmap(control.Width, control.Height))
                     {
                         control.DrawToBitmap(bitmap, new Rectangle(Point.Empty, bitmap.Size));
@@ -1214,7 +1272,7 @@ namespace ZeroXEdit
                 shot.Save(path, System.Drawing.Imaging.ImageFormat.Png);
             }
         }
-        private static void CaptureComparison(Form owner, EditorTab original, string path)
+        private static void CaptureComparison(Form owner, EditorTab original, string path, Size? size = null)
         {
             var bytes = original.Document.ReadBytes(0, (int)original.Document.Length);
             // Same-length edits to the bundled PNG's title and description, including their CRCs.
@@ -1226,9 +1284,16 @@ namespace ZeroXEdit
             {
                 dialog.StartPosition = FormStartPosition.Manual;
                 dialog.Location = owner.Location;
-                dialog.ClientSize = new Size(Theme.D(1200), Theme.D(490));
+                dialog.ClientSize = size ?? new Size(Theme.D(1200), Theme.D(490));
                 dialog.Show(owner);
                 Invoke(dialog, "Scan");
+                if (size.HasValue)
+                {
+                    var comparison = Field<FileComparison>(dialog, "comparison");
+                    while (!comparison.Complete) Invoke(dialog, "Scan");
+                    Check(comparison.DifferentBytes > 0, "Example must have differences");
+                    Application.DoEvents();
+                }
                 CaptureWindow(dialog, path);
             }
         }

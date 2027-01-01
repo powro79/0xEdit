@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Eagarthóir heicsidheachúlach do Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Glacann an pána ASCII le cóid charachtair ó 0 go 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Sonraí dénártha neamhiomlána ar an ngearrthaisce.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Fad neamhbhailí ag sonraí dénártha na gearrthaisce.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Roghnaigh suas le 16 MiB lena gcóipeáil chuig an ngearrthaisce.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Greamaigh bearta</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Gearrthaisce</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Maidir le {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Brabhsáil…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cealaigh</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Dún</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Ríomhphost</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Líon</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Téigh go</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Ar fáil faoi cheadúnas MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Ar aghaidh</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Roimhe seo</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Roghnaigh</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Suíomh gréasáin</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Comparáid idir bearta taobh le taobh</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Ailín bearta a ionsádh nó a scriosadh</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Ailíniú á sheiceáil…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Bloic chomhionanna á lorg…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>D’athraigh na bearta a bhí á gcur i gcomparáid le linn na nascleanúna.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Roghnaigh dhá chomhad lena gcur i gcomparáid.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Roghnaigh an comhad ar chlé</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Roghnaigh an comhad ar dheis</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Bearta éagsúla: {0:N0} · Raonta: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Bearta éagsúla</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (diosca)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>Seasann -- do bheart atá ar iarraidh</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Is ionann na comhaid.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Comhad ar chlé</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Brabhsáil chun an comhad ar chlé a aimsiú</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Tá an raon comparáide ar iarraidh.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>An chéad difríocht eile (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Oscail comhad comparáide</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Difríocht roimhe seo (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Raon {0:N0} · Ar chlé {1} · Ar dheis {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Níorbh fhéidir na comhaid chomparáide a léamh.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Comhad ar dheis</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Brabhsáil chun an comhad ar dheis a aimsiú</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Bearta comhionanna ag an deireadh á seiceáil…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (cluaisín oscailte)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Cuir comhaid i gcomparáid</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Á gcur i gcomparáid…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Athraíodh an cháipéis agus an roghnúchán á líonadh.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Sáraíonn an toradh uasfhad na cáipéise.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Athraíodh an cháipéis agus na torthaí uile á n-ionadú.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Cóipeáil</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Gearr</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Scrios</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Mód ionsáite</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Greamaigh</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Athdhéan</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Roghnaigh gach rud</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Cealaigh an t-athrú</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Cuir ordú leis an Taiscéalaí nó nuashonraigh é</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Cuir in eagar le {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Bain an t-ordú den Taiscéalaí</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Gach comhad</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Comhad athraithe</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Glan an stair</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Tá an comhad seo oscailte i gcluaisín eile. Dún an cluaisín sin nó roghnaigh ainm eile.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Oscail sampla</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Scoir</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Comhtháthú le Taiscéalaí na gComhad</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Nua</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Roghnaigh comhad nach bhfuil oscailte san eagarthóir.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Oscail…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Oscail comhad dénártha</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Oscail comhad</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Athraíodh an comhad ar an diosca. An bhfuil fonn ort na bearta sa chluaisín seo a chur ina áit?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Comhaid le déanaí</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Sábháil</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Sábháil mar…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Sábháil comhad dénártha</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Sábháil na hathruithe ar {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Sábháil comhad</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Sábháil an roghnúchán</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Sábháil an roghnúchán mar…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Sábháil na bearta roghnaithe</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Gan teideal {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Eagarthóir heicsidheachúlach agus ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Roghnaigh bloc</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Ní mór beart amháin ar a laghad a bheith sa bhloc agus é a bheith laistigh den chomhad.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Fad an bhloic i mbearta</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>Líon na mbeart: {0:N0}</value>
+  </data>
+  <data name="Hex.Bytes.many" xml:space="preserve">
+    <value>Líon na mbeart: {0:N0}</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>Líon na mbeart: {0:N0}</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>Líon na mbeart: {0:N0}</value>
+  </data>
+  <data name="Hex.Bytes.two" xml:space="preserve">
+    <value>Líon na mbeart: {0:N0}</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Bearta heicsidheachúlacha</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Ríomh SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Na bearta reatha á seiceáil…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Deachúlach</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Hais SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Úsáid na digití heicsidheachúlacha 0–9 agus A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Oscail comhad (Ctrl+O) nó scaoil ceann anseo.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Deireadh an chomhaid</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>An comhad iomlán</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Fritháireamh sa chomhad</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Líon an roghnúchán</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Téigh go fritháireamh</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Á ríomh…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>FRITHÁIREAMH (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Heicsidheachúlach</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Cigire sonraí</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Líon na mbeart a luíonn san athrá deireanach: {0:N0} as {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Fad i mbearta</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Masc saoróige neamhbhailí.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Fritháireamh</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Iontráil fritháireamh ó 0 go {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Iontráil dhá dhigit heicsidheachúlacha do gach beart.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Patrún heicsidheachúlach</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Réamhamharc</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Bonn uimhreach</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Déantar an patrún arís go deireadh an roghnúcháin.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Iontráil beart heicsidheachúlach amháin ar a laghad.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Bearta sa ró</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Roghnaithe: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Roghnúchán ag {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / ró</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Fritháireamh tosaigh</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Amharc heicsidheachúlach</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Úsáid dhá dhigit heicsidheachúlacha nó ?? le haghaidh beart iomlán.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Iontráil dhá dhigit heicsidheachúlacha nó ?? do gach beart.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>An beart is mó suntas ar dtús</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Dún an cigire sonraí</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>AN BEART REATHA</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Dáileadh na mbeart</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Na chéad bhearta: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>An beart is lú suntas ar dtús</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Ord na mbeart</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Teanga</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Úsáid teanga Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Eagar</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Comhad</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Cabhair</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Cuardaigh</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Amharc</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Iarratas oscailte neamhbhailí.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Níor ghlac an t-eagarthóir atá ar siúl leis an iarratas oscailte.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Ionadaigh gach toradh</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Tá na bearta ionaid sna torthaí uile cheana féin.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Toradh ag {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Iontráil téacs san ionchódú {0}. Déanann an cuardach idirdhealú idir litreacha móra agus beaga.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Dún an cuardach</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Dún an cuardach (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Scriostar na bearta aimsithe má dhéantar ionadú le luach folamh.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Tá carachtar sa téacs cuardaigh nach féidir le {0} a ionchódú.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Aimsigh</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Gach toradh á aimsiú… Brúigh Esc le cealú.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Formáid chuardaigh</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Iontráil bearta heicsidheachúlacha. Úsáid ?? do bheart ar bith, m.sh. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Fág folamh é chun na bearta aimsithe a scriosadh.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Is ionann an luach cuardaigh agus an luach ionaid.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Luach cuardaigh neamhbhailí.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Luach ionaid neamhbhailí.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>Líon na dtorthaí: {0:N0}</value>
+  </data>
+  <data name="Search.Matches.many" xml:space="preserve">
+    <value>Líon na dtorthaí: {0:N0}</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>Líon na dtorthaí: {0:N0}</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>Líon na dtorthaí: {0:N0}</value>
+  </data>
+  <data name="Search.Matches.two" xml:space="preserve">
+    <value>Líon na dtorthaí: {0:N0}</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Aimsigh an chéad cheann eile</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>An chéad toradh eile</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Níor aimsíodh aon toradh sa chomhad seo.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Taispeáin roghanna ionadaithe</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Aimsigh an ceann roimhe seo</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>An toradh roimhe seo</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Ionadaigh</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Tá carachtar sa téacs ionaid nach féidir le {0} a ionchódú.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>Líon na n-ionaduithe: {0:N0}</value>
+  </data>
+  <data name="Search.Replaced.many" xml:space="preserve">
+    <value>Líon na n-ionaduithe: {0:N0}</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>Líon na n-ionaduithe: {0:N0}</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>Líon na n-ionaduithe: {0:N0}</value>
+  </data>
+  <data name="Search.Replaced.two" xml:space="preserve">
+    <value>Líon na n-ionaduithe: {0:N0}</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Ionadaíodh toradh amháin ag {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Luach ionaid</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Iontráil luach cuardaigh.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Tá na bearta ionaid sa toradh ag {0} cheana féin.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Ag cuardach…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Luach cuardaigh</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Ionadaigh le</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Tá an comhad socruithe in úsáid.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Comhad samplach</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Ionsáigh</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Athraithe</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Forscríobh</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Sábháilte</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Gach comhad oscailte</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Dún an cluaisín</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Scrollaigh na cluaisíní ar chlé</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Comhad nua</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>An chéad chluaisín eile</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Comhaid oscailte</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>An cluaisín roimhe seo</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Scrollaigh na cluaisíní ar dheis</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Aer</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Fómhar</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Dubh agus bán</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>An Nollaig</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Cathair</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Clasaiceach</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>An tuath</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Gorm DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Dorcha</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Fásach</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Cré</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>An Cháisc</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Dúile</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Tine</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Foraois</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Fosfar glas</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Oíche Shamhna</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Féilte</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Geal</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Meán oíche</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Sliabh</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>An Bhliain Nua</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Áiteanna</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Lá Fhéile Vailintín</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Níorbh fhéidir rogha an téama a shábháil</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Farraige</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Séasúir</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Donnrua</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Earrach</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Samhradh</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Téama dathanna</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Uisce</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Geimhreadh</value>
+  </data>
+</root>

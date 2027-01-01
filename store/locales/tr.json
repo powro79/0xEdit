@@ -1,0 +1,56 @@
+{
+  "locale": "tr",
+  "site": {
+    "slogan": "Baytların arasını okuyun.",
+    "download": "Microsoft Store’dan edinin",
+    "features": "Özellikler",
+    "news": "Yenilikler",
+    "source": "Kaynak kodu",
+    "contact": "İletişim",
+    "privacy": "Gizlilik ilkesi",
+    "explore": "Düzenleyiciyi keşfedin",
+    "free": "Windows 10 ve 11 için ücretsiz"
+  },
+  "shortDescription": "İkili dosyaları yan yana karşılaştırın, farklar arasında geçiş yapın ve baytları onaltılık veya ASCII modunda düzenleyin.",
+  "description": "İki dosya nerede farklılaşıyor? İkisini de 0xEdit’te açın. Karşılaştırma, eklenen ve silinen baytları hesaba katarak eşleşen bölümleri yan yana tutar. Sonraki farka F7 ile geçin.\n\nÖrnek PNG dosyasının başlığını inceleyin. Tüm baytları bilmeseniz de bir diziyi arayabilir, seçimi doldurmadan önce yinelenen deseni görebilirsiniz.",
+  "features": [
+    "Onaltılık veya ASCII modunda bayt ekleyin ya da üzerine yazın.",
+    "Kaydedilmemiş değişiklikleri de karşılaştırın.",
+    "Metin arayın veya herhangi bir bayt için ?? kullanın.",
+    "Dosya boyutunu değiştirmeden seçimi doldurun.",
+    "Her iki bayt sıralamasında da tam sayıları ve kayan noktalı sayıları okuyun.",
+    "Seçim veya dosyanın tamamı için SHA-256 hesaplayın."
+  ],
+  "keywords": [
+    "hex editörü",
+    "onaltılık düzenleyici",
+    "ikili dosya",
+    "dosya karşılaştırma",
+    "bayt arama"
+  ],
+  "captions": {
+    "header": "Onaltılık ve ASCII görünümünde PNG başlığı.",
+    "compare": "İki dosya arasındaki farklar.",
+    "fill": "AA 55 deseninin önizlemesi.",
+    "search": "Aurora sözcüğünün baytları.",
+    "digest": "Dosyanın SHA-256 değeri.",
+    "dark": "Koyu modda bayt dağılımı."
+  },
+  "releases": {
+    "1.0.0": "Bayt düzenleme, arama, karşılaştırma ve SHA-256.",
+    "1.1.0": "Daha küçük pencere, açık ve koyu temalar.",
+    "1.2.0": "Dosya Gezgini veya komut satırından etkin pencerede birden çok dosya açın.",
+    "1.3.0": "Hizalı karşılaştırma, ?? jokeri, son dosyalar ve 24 renk paleti.",
+    "1.4.0": "Hakkında bölümünde sürüm numarası görünür. Taşınabilir sürümü başka bir konuma taşıdığınızda tema ve son dosyalar listesi korunur.",
+    "1.5.0": "Ctrl+Shift+F ile deseni önizleyip seçimi doldurun. Dolguyu tek adımda geri alabilirsiniz. Geçmiş ve dolgu karşılaştırması iyileştirildi.",
+    "1.6.0": "Sekmeleri sürükleyerek sıralayın. Dosya değiştirmeden tekerlek veya oklarla kaydırın. Listede yollar görünür. Her sekme yatay kaydırma konumunu hatırlar.",
+    "unreleased": "53 dil ve bölge seçeneğinden birini veya Windows dilini kullanın. Her dil için kılavuz vardır."
+  },
+  "privacy": {
+    "scope": "Her iki sürüm de hesap, reklam ve kullanım analizi olmadan çalışır. Belgeler, tercihler ve son dosya yolları yayımcıya gönderilmez.",
+    "files": "Düzenleyici seçtiğiniz dosyaları okur. Dosya Gezgini seçili yolları iletir. Arama, karşılaştırma ve özet hesaplama yereldir. Hedef klasörde geçici dosya oluşturulabilir. Ağ ve eşitleme sağlayıcıya bağlıdır. Diğer uygulamalar, geçmiş ve eşitleme panoya erişebilir.",
+    "preferences": "Windows izinleri, dil, tema ve kullanıcı adını içerebilen en fazla 20 yolun yer aldığı okunabilir XML dosyasını korur. Taşınabilir sürüm .NET ayarlarını, Store sürümü de bir kez taşınabilir sürümün ayarlarını ve geçmişini alabilir.",
+    "control": "Kopyalar ayrı tutulur. {recent} → {clear} ile listeyi temizleyin. Sıfırlamak için düzenleyiciyi kapatıp ilgili ayar dosyasını silin. Belgeler korunur.",
+    "services": "Windows ve Store güncelleme ve tanı işlemleri ayarlarınıza ve Microsoft ilkelerine tabidir. {about} bağlantıları tarayıcıyı veya posta uygulamasını açar. {support} alıcısı adresinizi ve iletinizi görür. Hassas bilgi göndermeyin."
+  }
+}

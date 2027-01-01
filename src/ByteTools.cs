@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Globalization;
 using System.Text;
@@ -15,11 +16,11 @@ namespace ZeroXEdit
                 if (char.IsWhiteSpace(ch))
                     continue;
                 if (!Uri.IsHexDigit(ch))
-                    throw new FormatException("Use hexadecimal digits 0–9 and A–F.");
+                    throw new FormatException(Ui.Text["Hex.Digits"]);
                 digits.Append(ch);
             }
             if (digits.Length % 2 != 0)
-                throw new FormatException("Enter two hexadecimal digits per byte.");
+                throw new FormatException(Ui.Text["Hex.Pair"]);
             var result = new byte[digits.Length / 2];
             for (int i = 0; i < result.Length; i++)
                 result[i] = byte.Parse(digits.ToString(2 * i, 2), NumberStyles.HexNumber, Invariant);
@@ -32,7 +33,7 @@ namespace ZeroXEdit
             if (text.IndexOf('?') < 0) return ParseHex(text);
             var digits = new StringBuilder();
             foreach (char ch in text) if (!char.IsWhiteSpace(ch)) digits.Append(ch);
-            if ((digits.Length & 1) != 0) throw new FormatException("Enter two hex digits or ?? per byte.");
+            if ((digits.Length & 1) != 0) throw new FormatException(Ui.Text["Hex.Wildcard"]);
             var bytes = new byte[digits.Length / 2];
             wildcard = new bool[bytes.Length];
             for (int i = 0; i < bytes.Length; i++)
@@ -40,7 +41,7 @@ namespace ZeroXEdit
                 string pair = digits.ToString(i * 2, 2);
                 if (pair == "??") wildcard[i] = true;
                 else if (!byte.TryParse(pair, NumberStyles.AllowHexSpecifier, Invariant, out bytes[i]))
-                    throw new FormatException("Use two hex digits or ?? for a whole byte.");
+                    throw new FormatException(Ui.Text["Hex.Whole"]);
             }
             return bytes;
         }
@@ -54,7 +55,7 @@ namespace ZeroXEdit
         internal static void CopyPattern(byte[] pattern, long offset, byte[] target, int index, int count)
         {
             if (pattern.Length == 0)
-                throw new ArgumentException("Enter at least one hex byte.");
+                throw new ArgumentException(Ui.Text["Hex.Required"]);
             int phase = (int)(offset % pattern.Length);
             int seed = Math.Min(count, pattern.Length);
             int first = Math.Min(seed, pattern.Length - phase);
@@ -84,7 +85,7 @@ namespace ZeroXEdit
                 size /= 1024;
                 unit++;
             }
-            return size.ToString("0.##", Invariant) + " " + units[unit];
+            return size.ToString("0.##", CultureInfo.CurrentCulture) + " " + units[unit];
         }
         internal static long ParseOffset(string text, bool hex, long length)
         {
@@ -97,8 +98,8 @@ namespace ZeroXEdit
             long offset;
             if (!long.TryParse(text, hex ? NumberStyles.AllowHexSpecifier : NumberStyles.None, Invariant, out offset) ||
                 offset < 0 || offset > length)
-                throw new FormatException("Enter an offset from 0 to " +
-                                          (hex ? "0x" + length.ToString("X") : length.ToString(Invariant)) + ".");
+                throw new FormatException(Ui.Text.Format("Hex.OffsetRange",
+                                          hex ? "0x" + length.ToString("X") : length.ToString(Invariant)));
             return offset;
         }
 
@@ -140,7 +141,7 @@ namespace ZeroXEdit
 
         internal MaskedMatcher(byte[] pattern, bool[] mask, bool reverse)
         {
-            if (mask.Length != pattern.Length) throw new ArgumentException("Invalid wildcard mask.");
+            if (mask.Length != pattern.Length) throw new ArgumentException(Ui.Text["Hex.Mask"]);
             any = new ulong[(pattern.Length - 1) / 64 + 1];
             state = new ulong[any.Length];
             finalBit = 1UL << ((pattern.Length - 1) % 64);
@@ -191,7 +192,7 @@ namespace ZeroXEdit
         internal PatternSearch(BinaryDocument document, byte[] bytes, long start, bool backward, bool[] wildcard = null)
         {
             if (bytes.Length == 0)
-                throw new ArgumentException("Enter a search value.");
+                throw new ArgumentException(Ui.Text["Search.Required"]);
             this.document = document;
             this.backward = backward;
             pattern = (byte[])bytes.Clone();

@@ -1,6 +1,8 @@
 # 0xEdit privacy policy
 
-This policy covers the Microsoft Store and portable Windows editions of 0xEdit. You can use the editor without an account. 0xEdit has no advertising or built-in analytics and does not send your documents, recent files or preferences to the publisher.
+Draft for the multilingual build, pending legal review. See the [published policy](https://powro79.github.io/privacy-policies/0xedit/) for the existing editions.
+
+This policy covers the Microsoft Store and portable Windows editions of 0xEdit. You can use the editor without an account. 0xEdit has no advertising or built-in analytics and does not send your documents, recent file paths or preferences to the publisher.
 
 ## Files and editing
 
@@ -10,7 +12,7 @@ You choose where to save files. The editor can write a temporary file beside the
 
 ## Preferences and recent files
 
-0xEdit saves the colour theme and up to 20 recent file paths in your Windows user profile. Paths can contain personal details such as your username. The settings file is readable XML protected by Windows account and file permissions.
+0xEdit saves your language preference, color theme and up to 20 recent file paths in your Windows user profile. Paths can contain personal details such as your username. The settings file is readable XML protected by Windows account and file permissions.
 
 - The portable edition uses `%LOCALAPPDATA%\0xEdit\settings.xml`. It can import settings from a previous .NET user profile.
 - The Store edition uses `%LOCALAPPDATA%\Packages\<package-family>\LocalState\settings.xml`. It can import the portable settings and recent file list once, then maintains its own copy.

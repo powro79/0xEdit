@@ -1,0 +1,56 @@
+{
+  "locale": "hr",
+  "site": {
+    "slogan": "Čitajte između bajtova.",
+    "download": "Preuzmite iz trgovine Microsoft Store",
+    "features": "Značajke",
+    "news": "Novosti",
+    "source": "Izvorni kod",
+    "contact": "Kontakt",
+    "privacy": "Pravila privatnosti",
+    "explore": "Istražite uređivač",
+    "free": "Besplatno za Windows 10 i 11"
+  },
+  "shortDescription": "Usporedite dvije binarne datoteke jednu uz drugu, prelazite s razlike na razliku i uređujte bajtove u heksadekadskom ili ASCII prikazu.",
+  "description": "Gdje se dvije datoteke počinju razlikovati? Otvorite ih u programu 0xEdit. Umetnuti i izbrisani bajtovi uzimaju se u obzir pa jednaki dijelovi ostaju jedan uz drugi. Tipkom F7 prijeđite na sljedeću razliku.\n\nProučite zaglavlje ogledne PNG datoteke. Pronađite niz čak i kad neki bajtovi nisu poznati i pregledajte uzorak prije ispune odabira.",
+  "features": [
+    "Umećite ili prepisujte bajtove u heksadekadskom ili ASCII prikazu.",
+    "Usporedite i nespremljene izmjene.",
+    "Tražite tekst ili upišite ?? za bilo koji bajt.",
+    "Ispunite odabir bez promjene veličine datoteke.",
+    "Čitajte cijele brojeve i brojeve s pomičnim zarezom u oba redoslijeda bajtova.",
+    "Izračunajte SHA-256 odabira ili cijele datoteke."
+  ],
+  "keywords": [
+    "heksadekadski uređivač",
+    "binarni uređivač",
+    "usporedba datoteka",
+    "bajtovi",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "PNG zaglavlje i ASCII prikaz.",
+    "compare": "Razlike između datoteka.",
+    "fill": "Pretpregled uzorka AA 55.",
+    "search": "Bajtovi riječi Aurora.",
+    "digest": "Sažetak SHA-256 datoteke.",
+    "dark": "Raspodjela bajtova u tamnom načinu."
+  },
+  "releases": {
+    "1.0.0": "Uređivanje bajtova, pretraživanje, usporedba i SHA-256.",
+    "1.1.0": "Kompaktan prozor te svijetle i tamne teme.",
+    "1.2.0": "Otvorite više datoteka u aktivnom prozoru iz Eksplorera ili naredbenog retka.",
+    "1.3.0": "Poravnata usporedba, zamjenski znak ??, nedavne datoteke i 24 palete.",
+    "1.4.0": "Broj verzije u podacima o programu. Kad premjestite prijenosno izdanje, zadržavaju se tema i popis nedavnih datoteka.",
+    "1.5.0": "Ispunite odabir tipkama Ctrl+Shift+F i poništite jednim korakom. Poboljšana povijest i usporedba ispuna.",
+    "1.6.0": "Povucite kartice za promjenu redoslijeda. Pomičite ih kotačićem ili strelicama bez promjene datoteke. Popis prikazuje putanje, a kartice pamte položaj vodoravnog klizača.",
+    "unreleased": "Odaberite jednu od 53 jezične i regionalne mogućnosti ili jezik sustava Windows. Vodič je preveden."
+  },
+  "privacy": {
+    "scope": "Oba izdanja rade bez računa, oglasa ili analize upotrebe. Dokumenti, postavke i nedavne putanje ne šalju se izdavaču.",
+    "files": "Uređivač čita odabrane datoteke. Eksplorer prosljeđuje odabrane putanje. Pretraživanje, usporedba i izračun sažetaka odvijaju se lokalno. U odredišnoj mapi može nastati privremena datoteka. Mreža i sinkronizacija ovise o pružatelju usluge. Međuspremniku mogu pristupiti druge aplikacije, povijest i sinkronizacija.",
+    "preferences": "Dozvole sustava Windows štite čitljivi XML s jezikom, temom i do 20 putanja koje mogu sadržavati korisničko ime. Prijenosno izdanje može uvesti postavke sustava .NET, a izdanje iz trgovine jednom njegove postavke i povijest.",
+    "control": "Kopije su zasebne. Izbrišite popis putem {recent} → {clear}. Za ponovno postavljanje zatvorite uređivač i izbrišite odgovarajuću datoteku postavki. Dokumenti ostaju netaknuti.",
+    "services": "Ažuriranja i dijagnostika sustava Windows i trgovine slijede postavke i Microsoftova pravila. Poveznice u {about} otvaraju preglednik ili poštu. Primatelj na {support} vidi adresu i poruku. Izostavite osjetljive podatke."
+  }
+}

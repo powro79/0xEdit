@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Windowsi heksaredaktor</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>ASCII-paan lubab märke koodiga 0 kuni 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Lõikelaua kahendandmed on puudulikud.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Lõikelaua kahendandmete pikkus on vigane.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Lõikelauale kopeerimiseks vali kuni 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Kleebi baidid</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Lõikelaud</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Teave rakenduse {0} kohta</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Sirvi…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Sulge</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-post</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Täida</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Mine</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Avaldatud MIT-litsentsi alusel.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Järgmine</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Eelmine</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Vali</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Veebisait</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Baitide kõrvuti võrdlus</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Joonda lisamised ja kustutamised</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Joonduse kontroll…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Kattuvate plokkide otsimine…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Võrreldavad baidid muutusid sirvimise ajal.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Vali kaks võrreldavat faili.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Vali vasak fail</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Vali parem fail</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Erinevaid baite: {0:N0} · Vahemikke: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Erinevad baidid</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (kettal)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- tähistab puuduvat baiti</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Failid on ühesugused.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Vasak fail</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Sirvi vasakut faili</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Võrdlusvahemik puudub.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Järgmine erinevus (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Ava võrdlusfail</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Eelmine erinevus (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Vahemik {0:N0} · Vasakul {1} · Paremal {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Võrreldavaid faile ei saanud lugeda.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Parem fail</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Sirvi paremat faili</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Lõpus kattuvate baitide kontroll…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (avatud vahekaart)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Võrdle faile</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Võrdlemine…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Dokument muutus valiku täitmise ajal.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Tulemus ületab dokumendi suurima lubatud pikkuse.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Dokument muutus kõigi vastete asendamise ajal.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopeeri</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Lõika</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Lisamisrežiim</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Kleebi</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Tee uuesti</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Vali kõik</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Võta tagasi</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Lisa või värskenda File Exploreri käsku</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Redigeeri rakendusega {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Eemalda File Exploreri käsk</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Kõik failid</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Fail on muutunud</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Tühjenda ajalugu</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Fail on teisel vahekaardil avatud. Sulge see vahekaart või vali teine nimi.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Ava näide</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Välju</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Ühendus File Exploreriga</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Uus</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Vali fail, mis pole redaktoris avatud.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Ava…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Ava binaarfail</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Ava fail</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Kettal olev fail on muutunud. Kas asendada see selle vahekaardi baitidega?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Viimatised failid</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Salvesta</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Salvesta nimega…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Salvesta binaarfail</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Kas salvestada faili {0} muudatused?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Salvesta fail</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Salvesta valik</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Salvesta valik nimega…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Salvesta valitud baidid</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Nimetu {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Heksa- ja ASCII-redaktor</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Vali plokk</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Plokk peab sisaldama vähemalt üht baiti ja mahtuma faili.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Ploki pikkus baitides</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} bait</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} baiti</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Heksabaidid</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Arvuta SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Olemasolevate baitide kontroll…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Kümnend</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>SHA-256 räsi</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Kasuta kuueteistkümnendnumbreid 0–9 ja A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Ava fail (Ctrl+O) või lohista see siia.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Faili lõpp</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Terve fail</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Nihe failis</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Täida valik</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Mine nihkele</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Arvutamine…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>NIHE (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Kuueteistkümnend</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Andmevaatur</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Viimasel kordusel mahub {1:N0} baidist ainult {0:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Pikkus baitides</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Vigane metamärgimask.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Nihe</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Sisesta nihe vahemikus 0 kuni {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Sisesta iga baidi kohta kaks kuueteistkümnendnumbrit.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Heksamuster</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Eelvaade</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Arvusüsteemi alus</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Mustrit korratakse valiku lõpuni.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Sisesta vähemalt üks bait kuueteistkümnendsüsteemis.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Baite reas</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Valitud: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Valiku algus: {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / rida</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Algnihe</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Heksavaade</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Kasuta terve baidi jaoks kaht kuueteistkümnendnumbrit või ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Sisesta iga baidi kohta kaks kuueteistkümnendnumbrit või ??.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Kõige olulisem bait ees</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Sulge andmevaatur</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>PRAEGUNE BAIT</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Baitide jaotus</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Esimesed baidid: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Kõige vähem oluline bait ees</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Baitide järjestus</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Keel</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Kasuta Windowsi keelt</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Redigeerimine</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Fail</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Spikker</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Otsing</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Vaade</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Vigane avamissoov.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Töötav redaktor ei võtnud avamissoovi vastu.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Asenda kõik</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Kõik vasted sisaldavad juba asendusbaite.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Vaste kohal {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Sisesta tekst kodeeringus {0}. Suur- ja väiketähti eristatakse.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Sulge otsing</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Sulge otsing (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Tühi asendus kustutab leitud baidid.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Otsitav tekst sisaldab märki, mida kodeering {0} ei toeta.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Otsi</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Kõigi vastete otsimine… Katkestamiseks vajuta Esc.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Otsinguvorming</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Sisesta heksabaidid. Suvalist baiti tähistab ??, nt 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Vastavate baitide kustutamiseks jäta tühjaks.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Otsitav väärtus ja asendus on samad.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Vigane otsinguväärtus.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Vigane asendusväärtus.</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} vaste</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} vastet</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Otsi järgmist</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Järgmine vaste</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>Selles failis pole vasteid.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Kuva asendussuvandid</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Otsi eelmist</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Eelmine vaste</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Asenda</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Asendustekst sisaldab märki, mida kodeering {0} ei toeta.</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} asendus</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} asendust</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Kohal {0} asendati üks vaste.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Asendusväärtus</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Sisesta otsitav väärtus.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Vaste kohal {0} sisaldab juba asendusbaite.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Otsimine…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Otsitav väärtus</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Asendusväärtus</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Sätete fail on kasutusel.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Näidisfail</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Lisamine</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Muudetud</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Ülekirjutus</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Salvestatud</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Kõik avatud failid</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Sulge vahekaart</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Keri vahekaarte vasakule</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Uus fail</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Järgmine vahekaart</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Avatud failid</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Eelmine vahekaart</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Keri vahekaarte paremale</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Õhk</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Sügis</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Mustvalge</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Jõulud</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Linn</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klassikaline</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Maakoht</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>DOS-sinine</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Tume</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Kõrb</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Maa</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Lihavõtted</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Elemendid</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Tuli</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Mets</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Roheline fosfor</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Halloween</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Pühad</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Hele</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Kesköö</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Mägi</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Uusaasta</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Paigad</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Sõbrapäev</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Kujunduse eelistust ei saanud salvestada</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Meri</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Aastaajad</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Seepia</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Kevad</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Suvi</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Värvikujundus</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Vesi</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Talv</value>
+  </data>
+</root>

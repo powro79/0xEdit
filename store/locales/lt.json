@@ -1,0 +1,56 @@
+{
+  "locale": "lt",
+  "site": {
+    "slogan": "Skaitykite tarp baitų.",
+    "download": "Gauti iš „Microsoft Store“",
+    "features": "Funkcijos",
+    "news": "Naujienos",
+    "source": "Pirminis kodas",
+    "contact": "Kontaktai",
+    "privacy": "Privatumo politika",
+    "explore": "Pažinkite rengyklę",
+    "free": "Nemokama „Windows 10“ ir „11“ programa"
+  },
+  "shortDescription": "Palyginkite du dvejetainius failus greta, pereikite nuo vieno skirtumo prie kito ir taisykite baitus šešioliktainiu ar ASCII formatu.",
+  "description": "Kur failai ima skirtis? Atverkite abi versijas su „0xEdit“. Įterpti ir pašalinti baitai lygiuojami taip, kad sutampančios dalys liktų greta. Spauskite F7 ir pereikite prie kito skirtumo.\n\nTyrinėkite PNG pavyzdžio antraštę. Raskite seką, net jei ne visi baitai žinomi, ir prieš užpildydami pažymėtą sritį peržiūrėkite pasikartojantį šabloną.",
+  "features": [
+    "Įterpkite arba perrašykite baitus šešioliktainiu ar ASCII formatu.",
+    "Palyginkite ir neįrašytus pakeitimus.",
+    "Ieškokite teksto arba bet kurį baitą žymėkite ??.",
+    "Užpildykite sritį nekeisdami failo dydžio.",
+    "Skaitykite sveikuosius ir slankiojo kablelio skaičius abiem baitų tvarkomis.",
+    "Skaičiuokite srities arba failo SHA-256 maišos reikšmę."
+  ],
+  "keywords": [
+    "šešioliktainė rengyklė",
+    "dvejetainiai failai",
+    "failų palyginimas",
+    "baitai",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "PNG antraštė ir ASCII vaizdas.",
+    "compare": "Failų skirtumai.",
+    "fill": "AA 55 peržiūra.",
+    "search": "Žodžio „Aurora“ baitai.",
+    "digest": "Failo SHA-256.",
+    "dark": "Baitų pasiskirstymas tamsioje veiksenoje."
+  },
+  "releases": {
+    "1.0.0": "Baitų taisymas, paieška, palyginimas ir SHA-256.",
+    "1.1.0": "Kompaktiškas langas, šviesios ir tamsios temos.",
+    "1.2.0": "Atverkite failus esamame lange iš failų naršyklės ar komandų eilutės.",
+    "1.3.0": "Lygiavimas, pakaitos simbolis ??, paskiausi failai ir 24 paletės.",
+    "1.4.0": "Versija informacijos lange. Perkėlus nešiojamąją versiją išlieka tema ir paskiausių failų sąrašas.",
+    "1.5.0": "Užpildykite su Ctrl+Shift+F ir atšaukite vienu veiksmu. Patobulinta istorija ir užpildo palyginimas.",
+    "1.6.0": "Pervilkite korteles. Slinkite ratuku ar rodyklėmis nekeisdami failo. Sąraše matomi keliai. Kiekviena kortelė išlaiko horizontaliosios slinkties padėtį.",
+    "unreleased": "Rinkitės iš 53 kalbos ir regiono parinkčių arba naudokite „Windows“ kalbą. Yra visų kalbų vadovai."
+  },
+  "privacy": {
+    "scope": "Abiem leidimams nereikia paskyros, nėra reklamos ar naudojimo analizės. Leidėjui nesiunčiami dokumentai, nuostatos ir failų keliai.",
+    "files": "Rengyklė skaito pasirinktus failus. Failų naršyklė perduoda pasirinktus kelius. Paieška, palyginimas ir maiša vyksta kompiuteryje. Paskirties aplanke gali atsirasti laikinas failas. Tinklui ir sinchronizavimui taikomos teikėjo nuostatos. Iškarpinę gali pasiekti kitos programos, istorija ir sinchronizavimo tarnybos.",
+    "preferences": "„Windows“ teisės saugo skaitomą XML failą su kalba, tema ir iki 20 kelių, kuriuose gali būti naudotojo vardas. Nešiojamasis leidimas gali perimti .NET nuostatas, o „Store“ leidimas vieną kartą perimti jo nuostatas ir istoriją.",
+    "control": "Kopijos atskiros. Valykite per {recent} → {clear}. Norėdami atkurti nuostatas, užverkite programą ir pašalinkite atitinkamą nuostatų failą. Dokumentai išliks.",
+    "services": "„Windows“ ir „Store“ naujinimams bei diagnostikai taikomos jūsų nuostatos ir „Microsoft“ politika. Nuorodos lange {about} atveria naršyklę ar paštą. Gavėjas {support} mato adresą ir laišką. Nesiųskite neskelbtinų duomenų."
+  }
+}

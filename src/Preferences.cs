@@ -54,6 +54,22 @@ namespace ZeroXEdit
                 recent == null ? null : recent.Descendants("string").Select(path => new XElement("file", path.Value))));
         }
 
+        internal static string LoadLanguage()
+        {
+            var root = Store.Load();
+            return root == null ? null : (string)root.Element("uiLanguage");
+        }
+
+        internal static void SaveLanguage(UiLocale language)
+        {
+            Store.Update(settings =>
+            {
+                var root = settings ?? new XElement("settings");
+                root.SetElementValue("uiLanguage", language == null ? null : language.Tag);
+                return root;
+            });
+        }
+
         internal static string LoadTheme()
         {
             var root = Store.Load();

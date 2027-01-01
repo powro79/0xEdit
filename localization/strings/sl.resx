@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Šestnajstiški urejevalnik za Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Podokno ASCII sprejema znake s kodami od 0 do 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Nepopolni dvojiški podatki na odložišču.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Neveljavna dolžina dvojiških podatkov na odložišču.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Za kopiranje na odložišče izberite največ 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Prilepi bajte</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Odložišče</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>O programu {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Prebrskaj…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>E-pošta</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Zapolni</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Pojdi na</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Izdano pod licenco MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Naslednji</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Prejšnji</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Izberi</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Spletno mesto</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Vzporedna primerjava bajtov</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Poravnaj vstavljene in izbrisane dele</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Preverjanje poravnave…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Iskanje ujemajočih se blokov…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Primerjani bajti so se med premikanjem spremenili.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Izberite dve datoteki za primerjavo.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Izberi levo datoteko</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Izberi desno datoteko</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Različni bajti: {0:N0} · Območja: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Različni bajti</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (disk)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- označuje manjkajoč bajt</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Datoteki sta enaki.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Leva datoteka</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Prebrskaj za levo datoteko</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Manjka območje primerjave.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Naslednja razlika (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Odpri datoteko za primerjavo</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Prejšnja razlika (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Območje {0:N0} · Levo {1} · Desno {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Datotek za primerjavo ni mogoče prebrati.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Desna datoteka</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Prebrskaj za desno datoteko</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Preverjanje enakih bajtov na koncu…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (odprt zavihek)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Primerjaj datoteki</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Primerjanje…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Dokument se je med zapolnjevanjem izbora spremenil.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Rezultat presega največjo dolžino dokumenta.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Dokument se je med zamenjavo vseh zadetkov spremenil.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Izreži</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Izbriši</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Način vstavljanja</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Prilepi</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Ponovi</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Izberi vse</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Razveljavi</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Dodaj ali posodobi ukaz Raziskovalca</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Uredi s programom {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Odstrani ukaz Raziskovalca</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Vse datoteke</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Datoteka je spremenjena</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Počisti zgodovino</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Datoteka je odprta na drugem zavihku. Zaprite ga ali izberite drugo ime.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Odpri primer</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Izhod</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Povezava z Raziskovalcem</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Izberite datoteko, ki ni odprta v urejevalniku.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Odpri…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Odpri dvojiško datoteko</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Odpri datoteko</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Datoteka na disku se je spremenila. Jo želite zamenjati z bajti s tega zavihka?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Nedavne datoteke</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Shrani kot…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Shrani dvojiško datoteko</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Želite shraniti spremembe v {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Shrani datoteko</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Shrani izbor</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Shrani izbor kot…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Shrani izbrane bajte</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Brez naslova {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Urejevalnik hex in ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Izberi blok</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Blok mora vsebovati vsaj en bajt in biti znotraj datoteke.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Dolžina bloka v bajtih</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>{0:N0} bajti</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} bajt</value>
+  </data>
+  <data name="Hex.Bytes.other" xml:space="preserve">
+    <value>{0:N0} bajtov</value>
+  </data>
+  <data name="Hex.Bytes.two" xml:space="preserve">
+    <value>{0:N0} bajta</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Šestnajstiški bajti</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Izračunaj SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Preverjanje obstoječih bajtov…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Desetiško</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Zgoščena vrednost SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Uporabite šestnajstiške števke 0–9 in A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Odprite datoteko (Ctrl+O) ali jo spustite sem.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Konec datoteke</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Celotna datoteka</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Odmik v datoteki</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Zapolni izbor</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Pojdi na odmik</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Računanje…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>ODMIK (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Šestnajstiško</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Pregledovalnik podatkov</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Število bajtov v zadnji ponovitvi: {0:N0} od {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Dolžina v bajtih</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Neveljavna maska nadomestnih znakov.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Odmik</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Vnesite odmik od 0 do {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Vnesite dve šestnajstiški števki na bajt.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Šestnajstiški vzorec</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Predogled</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Številska osnova</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Vzorec se ponavlja do konca izbora.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Vnesite vsaj en šestnajstiški bajt.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Bajtov na vrstico</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Izbrano: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Izbor pri {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / vrstico</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Začetni odmik</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Šestnajstiški prikaz</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Za cel bajt uporabite dve šestnajstiški števki ali ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Vnesite dve šestnajstiški števki ali ?? na bajt.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Najprej najpomembnejši bajt</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Zapri pregledovalnik podatkov</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>TRENUTNI BAJT</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Porazdelitev bajtov</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Začetni bajti: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Najprej najmanj pomembni bajt</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Vrstni red bajtov</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Uporabi jezik sistema Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Urejanje</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Pomoč</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Iskanje</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Pogled</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Neveljavna zahteva za odpiranje.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Delujoči urejevalnik ni sprejel zahteve za odpiranje.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Zamenjaj vse</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Vsi zadetki že vsebujejo nadomestne bajte.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Zadetek pri {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Vnesite besedilo v kodiranju {0}. Iskanje razlikuje med velikimi in malimi črkami.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Zapri iskanje</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Zapri iskanje (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>Zamenjava s prazno vrednostjo izbriše najdene bajte.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Iskano besedilo vsebuje znak, ki ga ni mogoče kodirati s kodiranjem {0}.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Najdi</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Iskanje vseh zadetkov…  Esc za preklic.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Oblika iskanja</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Vnesite šestnajstiške bajte. Za poljuben bajt uporabite ??, npr. 49 44 ?? 00.</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Za izbris ujemajočih se bajtov pustite prazno.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Iskana in nadomestna vrednost sta enaki.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Neveljavna iskana vrednost.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Neveljavna nadomestna vrednost.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>{0:N0} zadetki</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} zadetek</value>
+  </data>
+  <data name="Search.Matches.other" xml:space="preserve">
+    <value>{0:N0} zadetkov</value>
+  </data>
+  <data name="Search.Matches.two" xml:space="preserve">
+    <value>{0:N0} zadetka</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Najdi naslednji zadetek</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Naslednji zadetek</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>V tej datoteki ni zadetkov.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Pokaži možnosti zamenjave</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Najdi prejšnji zadetek</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Prejšnji zadetek</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Zamenjaj</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Nadomestno besedilo vsebuje znak, ki ga ni mogoče kodirati s kodiranjem {0}.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>{0:N0} zamenjave</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} zamenjava</value>
+  </data>
+  <data name="Search.Replaced.other" xml:space="preserve">
+    <value>{0:N0} zamenjav</value>
+  </data>
+  <data name="Search.Replaced.two" xml:space="preserve">
+    <value>{0:N0} zamenjavi</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Pri {0} je zamenjan en zadetek.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Nadomestna vrednost</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Vnesite iskano vrednost.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Zadetek pri {0} že vsebuje nadomestne bajte.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Iskanje…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Iskana vrednost</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Zamenjaj z</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Datoteka z nastavitvami je zasedena.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Vzorčna datoteka</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Vstavljanje</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Spremenjeno</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Prepisovanje</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Shranjeno</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Vse odprte datoteke</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Zapri zavihek</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Pomakni zavihke levo</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Nova datoteka</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Naslednji zavihek</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Odprte datoteke</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Prejšnji zavihek</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Pomakni zavihke desno</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Zrak</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Jesen</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Črno-belo</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Božič</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Mesto</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Klasična</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Podeželje</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Modra DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Temna</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Puščava</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Zemlja</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Velika noč</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Prvine</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Ogenj</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Gozd</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Zeleni fosfor</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Noč čarovnic</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Prazniki</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Svetla</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Polnoč</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Gora</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Novo leto</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Kraji</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>Valentinovo</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Izbrane teme ni bilo mogoče shraniti</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Morje</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Letni časi</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Sepija</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Pomlad</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Poletje</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Barvna tema</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Voda</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Zima</value>
+  </data>
+</root>

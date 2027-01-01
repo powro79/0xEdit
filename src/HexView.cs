@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -41,6 +42,7 @@ namespace ZeroXEdit
         private readonly Font mono = Theme.Mono(10.5f), small = Theme.Mono(9), labels = Theme.Ui(8, true);
         private static readonly string[] Hex = MakeHex();
         private EditorTab tab;
+        private int headerWidth;
         private bool syncing, lowNibble, amend, dragging;
         private long mouseAnchor;
         internal event Action ViewChanged, BytesChanged;
@@ -57,7 +59,7 @@ namespace ZeroXEdit
                      true);
             BackColor = Theme.Paper;
             TabStop = true;
-            AccessibleName = "Hex and ASCII editor";
+            RefreshLanguage();
             AccessibleRole = AccessibleRole.Text;
             Controls.Add(vertical);
             Controls.Add(horizontal);
@@ -79,6 +81,13 @@ namespace ZeroXEdit
                     tab.HorizontalOffset = horizontal.Value;
                 Invalidate();
             };
+        }
+        internal void RefreshLanguage()
+        {
+            AccessibleName = Ui.Text["Hex.Accessible"];
+            headerWidth = Theme.CaptionWidth(Ui.Text["Hex.Header"], labels) + Theme.D(18);
+            UpdateScroll();
+            Invalidate();
         }
         private static string[] MakeHex()
         {
@@ -109,7 +118,7 @@ namespace ZeroXEdit
         private int Gutter
         {
             get {
-                return Theme.D(tab != null && tab.Document.Length > uint.MaxValue ? 164 : 100);
+                return Math.Max(headerWidth, Theme.D(tab != null && tab.Document.Length > uint.MaxValue ? 164 : 100));
             }
         }
         private int Pitch
@@ -528,7 +537,7 @@ namespace ZeroXEdit
             g.SetClip(new Rectangle(0, 0, Math.Max(0, end), Math.Max(0, bottom)));
             Theme.Fill(g, Theme.Surface, new Rectangle(0, 0, Math.Max(0, Gutter - dx), bottom));
             Theme.Fill(g, Theme.Surface, new Rectangle(0, 0, end, Header));
-            Theme.Text(g, "OFFSET (h)", labels, Theme.Muted,
+            Theme.Text(g, Ui.Text["Hex.Header"], labels, Theme.Muted,
                        new Rectangle(Theme.D(16) - dx, 0, Gutter - Theme.D(18), Header));
             for (int i = 0; i < tab.Columns; i++)
                 Theme.Text(g, i.ToString("X2"), small, Theme.Muted, new Rectangle(HexX(i) - dx, 0, Pitch, Header));

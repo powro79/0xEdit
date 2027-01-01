@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 
@@ -20,7 +21,7 @@ namespace ZeroXEdit
 
         internal virtual string ScanStatus
         {
-            get { return "Comparing… " + (int)(100.0 * Scanned / Math.Max(1, Length)) + "%"; }
+            get { return Ui.Text["Compare.Working"] + " " + ((double)Scanned / Math.Max(1, Length)).ToString("P0"); }
         }
 
         internal virtual long DisplayLength { get { return Length; } }
@@ -110,7 +111,7 @@ namespace ZeroXEdit
                 if (next && !different && ++ordinal == range) return start + i;
                 different = next;
             }
-            throw new InvalidOperationException("The compared bytes changed during navigation.");
+            throw new InvalidOperationException(Ui.Text["Compare.Changed"]);
         }
     }
 }

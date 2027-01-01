@@ -1,0 +1,56 @@
+{
+  "locale": "lv",
+  "site": {
+    "slogan": "Ieskatieties katrā baitā.",
+    "download": "Iegūt veikalā Microsoft Store",
+    "features": "Iespējas",
+    "news": "Jaunumi",
+    "source": "Pirmkods",
+    "contact": "Kontakti",
+    "privacy": "Privātuma politika",
+    "explore": "Iepazīstiet redaktoru",
+    "free": "Bezmaksas programma Windows 10 un 11 vidē"
+  },
+  "shortDescription": "Salīdziniet divus bināros failus līdzās, pārejiet no vienas atšķirības pie nākamās un rediģējiet baitus heksadecimālajā vai ASCII skatā.",
+  "description": "Kur sākas atšķirības? Atveriet abus failus programmā 0xEdit. Salīdzinājumā ņemti vērā ievietotie un dzēstie baiti, tāpēc vienādās daļas redzamas līdzās. Ar F7 pārejiet pie nākamās atšķirības.\n\nIzpētiet PNG parauga galveni. Meklējiet virkni arī tad, ja daži baiti nav zināmi, un pirms aizpildīšanas priekšskatiet atkārtoto paraugu.",
+  "features": [
+    "Ievietojiet vai pārrakstiet baitus heksadecimālajā vai ASCII skatā.",
+    "Salīdziniet arī nesaglabātās izmaiņas.",
+    "Meklējiet tekstu vai apzīmējiet jebkuru baitu ar ??.",
+    "Aizpildiet atlasi, nemainot faila garumu.",
+    "Skatiet veselus un peldošā komata skaitļus abās baitu secībās.",
+    "Aprēķiniet atlases vai faila SHA-256 jaucējvērtību."
+  ],
+  "keywords": [
+    "heksadecimālais redaktors",
+    "binārais redaktors",
+    "failu salīdzināšana",
+    "baiti",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "PNG galvene un ASCII skats.",
+    "compare": "Failu atšķirības.",
+    "fill": "AA 55 priekšskatījums.",
+    "search": "Vārda Aurora baiti.",
+    "digest": "Faila SHA-256.",
+    "dark": "Baitu sadalījums tumšajā režīmā."
+  },
+  "releases": {
+    "1.0.0": "Baitu rediģēšana, meklēšana, salīdzināšana un SHA-256.",
+    "1.1.0": "Kompakts logs, gaiši un tumši dizaini.",
+    "1.2.0": "Atveriet vairākus failus aktīvajā logā no failu pārlūka vai komandrindas.",
+    "1.3.0": "Līdzināts salīdzinājums, aizstājējzīme ??, nesenie faili un 24 paletes.",
+    "1.4.0": "Informācijas logā redzama versija. Pārvietojot pārnēsājamo versiju, saglabājas dizains un neseno failu saraksts.",
+    "1.5.0": "Ar Ctrl+Shift+F priekšskatiet paraugu un aizpildiet atlasi. Atsauciet aizpildīšanu vienā darbībā. Uzlabota vēsture un aizpildījuma salīdzināšana.",
+    "1.6.0": "Pārkārtojiet cilnes, tās velkot. Ritiniet ar ritenīti vai bultiņām, nemainot failu. Sarakstā redzami ceļi. Katra cilne atceras horizontālās ritināšanas pozīciju.",
+    "unreleased": "Izvēlieties kādu no 53 valodas un reģiona opcijām vai lietojiet Windows valodu. Katrā valodā pieejama pamācība."
+  },
+  "privacy": {
+    "scope": "Abas versijas darbojas bez konta, reklāmām un lietojuma analīzes. Izdevējam netiek sūtīti dokumenti, iestatījumi vai nesenie ceļi.",
+    "files": "Redaktors lasa atlasītos failus. Failu pārlūks nodod izvēlētos ceļus. Meklēšana, salīdzināšana un jaucējvērtību aprēķināšana notiek datorā. Mērķa mapē var rasties pagaidu fails. Tīklu un sinhronizāciju pārvalda pakalpojuma sniedzējs. Starpliktuvei var piekļūt citas lietotnes, vēsture un sinhronizācija.",
+    "preferences": "Windows atļaujas aizsargā lasāmu XML failu ar valodu, dizainu un līdz 20 ceļiem, kuros var būt lietotājvārds. Pārnēsājamā versija var importēt .NET iestatījumus, Store versija vienreiz var pārņemt tās iestatījumus un vēsturi.",
+    "control": "Kopijas ir atsevišķas. Notīriet sarakstu ar {recent} → {clear}. Atiestatīšanai aizveriet redaktoru un dzēsiet attiecīgo iestatījumu failu. Dokumenti paliek neskarti.",
+    "services": "Windows un Store diagnostiku un atjauninājumus regulē iestatījumi un Microsoft politika. Saites sadaļā {about} atver pārlūku vai pastu. Saņēmējs adresē {support} redz adresi un ziņu. Nesūtiet sensitīvus datus."
+  }
+}

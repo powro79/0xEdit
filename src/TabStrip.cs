@@ -1,3 +1,4 @@
+using EditorIntegration;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -28,7 +29,7 @@ namespace ZeroXEdit
             Height = Theme.D(30);
             DoubleBuffered = true;
             BackColor = Theme.Tabs;
-            AccessibleName = "Open files";
+            AccessibleName = Ui.Text["Tabs.Open"];
             Cursor = Cursors.Hand;
         }
         private int TabWidth
@@ -162,16 +163,16 @@ namespace ZeroXEdit
             string text = "";
             if (local >= 0 && index < first + VisibleCount)
                 text = CloseButton(StartX + (index - first) * TabWidth).Contains(pointer)
-                           ? "Close tab"
+                           ? Ui.Text["Tabs.Close"]
                            : tabs[index].Document.FilePath ?? tabs[index].Document.Name;
             else if (NewButton.Contains(pointer))
-                text = "New file";
+                text = Ui.Text["Tabs.New"];
             else if (Overflow && LeftButton.Contains(pointer) && CanScrollLeft)
-                text = "Scroll tabs left";
+                text = Ui.Text["Tabs.Left"];
             else if (Overflow && RightButton.Contains(pointer) && CanScrollRight)
-                text = "Scroll tabs right";
+                text = Ui.Text["Tabs.Right"];
             else if (Overflow && MoreButton.Contains(pointer))
-                text = "All open files";
+                text = Ui.Text["Tabs.All"];
             if (tip.GetToolTip(this) != text)
                 tip.SetToolTip(this, text);
             Cursor = text.Length == 0 ? Cursors.Default : Cursors.Hand;

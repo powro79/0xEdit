@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="About.Description" xml:space="preserve">
+    <value>Шістнадцятковий редактор для Windows</value>
+  </data>
+  <data name="Clipboard.Ascii" xml:space="preserve">
+    <value>Панель ASCII приймає символи з кодами від 0 до 127.</value>
+  </data>
+  <data name="Clipboard.Incomplete" xml:space="preserve">
+    <value>Неповні двійкові дані в буфері обміну.</value>
+  </data>
+  <data name="Clipboard.Invalid" xml:space="preserve">
+    <value>Хибна довжина двійкових даних у буфері обміну.</value>
+  </data>
+  <data name="Clipboard.Max" xml:space="preserve">
+    <value>Для копіювання в буфер обміну виділіть до 16 MiB.</value>
+  </data>
+  <data name="Clipboard.Paste" xml:space="preserve">
+    <value>Вставити байти</value>
+  </data>
+  <data name="Clipboard.Title" xml:space="preserve">
+    <value>Буфер обміну</value>
+  </data>
+  <data name="Common.About" xml:space="preserve">
+    <value>Про {0}</value>
+  </data>
+  <data name="Common.Browse" xml:space="preserve">
+    <value>Огляд…</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Common.Email" xml:space="preserve">
+    <value>Електронна пошта</value>
+  </data>
+  <data name="Common.Fill" xml:space="preserve">
+    <value>Заповнити</value>
+  </data>
+  <data name="Common.GoTo" xml:space="preserve">
+    <value>Перейти до</value>
+  </data>
+  <data name="Common.License" xml:space="preserve">
+    <value>Випущено за ліцензією MIT.</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Далі</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>Виділити</value>
+  </data>
+  <data name="Common.Website" xml:space="preserve">
+    <value>Вебсайт</value>
+  </data>
+  <data name="Compare.Accessible" xml:space="preserve">
+    <value>Побайтове порівняння у двох панелях</value>
+  </data>
+  <data name="Compare.Align" xml:space="preserve">
+    <value>Вирівняти вставлення й видалення</value>
+  </data>
+  <data name="Compare.AlignCheck" xml:space="preserve">
+    <value>Перевірка вирівнювання…</value>
+  </data>
+  <data name="Compare.Blocks" xml:space="preserve">
+    <value>Пошук однакових блоків…</value>
+  </data>
+  <data name="Compare.Changed" xml:space="preserve">
+    <value>Під час навігації порівнювані байти змінилися.</value>
+  </data>
+  <data name="Compare.Choose" xml:space="preserve">
+    <value>Виберіть два файли для порівняння.</value>
+  </data>
+  <data name="Compare.ChooseLeft" xml:space="preserve">
+    <value>Виберіть лівий файл</value>
+  </data>
+  <data name="Compare.ChooseRight" xml:space="preserve">
+    <value>Виберіть правий файл</value>
+  </data>
+  <data name="Compare.Count" xml:space="preserve">
+    <value>Різних байтів: {0:N0} · Діапазонів: {1:N0}</value>
+  </data>
+  <data name="Compare.Difference" xml:space="preserve">
+    <value>Різні байти</value>
+  </data>
+  <data name="Compare.Disk" xml:space="preserve">
+    <value>{0} (на диску)</value>
+  </data>
+  <data name="Compare.Gap" xml:space="preserve">
+    <value>-- позначає відсутній байт</value>
+  </data>
+  <data name="Compare.Identical" xml:space="preserve">
+    <value>Файли ідентичні.</value>
+  </data>
+  <data name="Compare.Left" xml:space="preserve">
+    <value>Лівий файл</value>
+  </data>
+  <data name="Compare.LeftBrowse" xml:space="preserve">
+    <value>Знайти лівий файл</value>
+  </data>
+  <data name="Compare.Missing" xml:space="preserve">
+    <value>Немає діапазону порівняння.</value>
+  </data>
+  <data name="Compare.Next" xml:space="preserve">
+    <value>Наступна відмінність (F7)</value>
+  </data>
+  <data name="Compare.Open" xml:space="preserve">
+    <value>Відкрити файл порівняння</value>
+  </data>
+  <data name="Compare.Previous" xml:space="preserve">
+    <value>Попередня відмінність (Shift+F7)</value>
+  </data>
+  <data name="Compare.Range" xml:space="preserve">
+    <value>Діапазон {0:N0} · Ліворуч {1} · Праворуч {2}</value>
+  </data>
+  <data name="Compare.Read" xml:space="preserve">
+    <value>Не вдалося прочитати файли для порівняння.</value>
+  </data>
+  <data name="Compare.Right" xml:space="preserve">
+    <value>Правий файл</value>
+  </data>
+  <data name="Compare.RightBrowse" xml:space="preserve">
+    <value>Знайти правий файл</value>
+  </data>
+  <data name="Compare.Suffix" xml:space="preserve">
+    <value>Перевірка спільних кінцевих байтів…</value>
+  </data>
+  <data name="Compare.Tab" xml:space="preserve">
+    <value>{0} (відкрита вкладка)</value>
+  </data>
+  <data name="Compare.Title" xml:space="preserve">
+    <value>Порівняти файли</value>
+  </data>
+  <data name="Compare.Working" xml:space="preserve">
+    <value>Порівняння…</value>
+  </data>
+  <data name="Document.FillChanged" xml:space="preserve">
+    <value>Документ змінився під час заповнення виділення.</value>
+  </data>
+  <data name="Document.Max" xml:space="preserve">
+    <value>Результат перевищує максимальну довжину документа.</value>
+  </data>
+  <data name="Document.ReplaceChanged" xml:space="preserve">
+    <value>Документ змінився під час заміни всіх збігів.</value>
+  </data>
+  <data name="Edit.Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="Edit.Cut" xml:space="preserve">
+    <value>Вирізати</value>
+  </data>
+  <data name="Edit.Delete" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Edit.InsertMode" xml:space="preserve">
+    <value>Режим вставлення</value>
+  </data>
+  <data name="Edit.Paste" xml:space="preserve">
+    <value>Вставити</value>
+  </data>
+  <data name="Edit.Redo" xml:space="preserve">
+    <value>Повторити</value>
+  </data>
+  <data name="Edit.SelectAll" xml:space="preserve">
+    <value>Виділити все</value>
+  </data>
+  <data name="Edit.Undo" xml:space="preserve">
+    <value>Скасувати дію</value>
+  </data>
+  <data name="Explorer.Add" xml:space="preserve">
+    <value>Додати або оновити команду Провідника</value>
+  </data>
+  <data name="Explorer.EditWith" xml:space="preserve">
+    <value>Редагувати в {0}</value>
+  </data>
+  <data name="Explorer.Remove" xml:space="preserve">
+    <value>Вилучити команду Провідника</value>
+  </data>
+  <data name="File.All" xml:space="preserve">
+    <value>Усі файли</value>
+  </data>
+  <data name="File.Changed" xml:space="preserve">
+    <value>Файл змінився</value>
+  </data>
+  <data name="File.ClearHistory" xml:space="preserve">
+    <value>Очистити історію</value>
+  </data>
+  <data name="File.Duplicate" xml:space="preserve">
+    <value>Файл відкрито в іншій вкладці. Закрийте її або виберіть іншу назву.</value>
+  </data>
+  <data name="File.Example" xml:space="preserve">
+    <value>Відкрити приклад</value>
+  </data>
+  <data name="File.Exit" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
+  <data name="File.Explorer" xml:space="preserve">
+    <value>Інтеграція з Провідником</value>
+  </data>
+  <data name="File.New" xml:space="preserve">
+    <value>Створити</value>
+  </data>
+  <data name="File.NotOpen" xml:space="preserve">
+    <value>Виберіть файл, не відкритий у редакторі.</value>
+  </data>
+  <data name="File.Open" xml:space="preserve">
+    <value>Відкрити…</value>
+  </data>
+  <data name="File.OpenBinary" xml:space="preserve">
+    <value>Відкрити двійковий файл</value>
+  </data>
+  <data name="File.OpenError" xml:space="preserve">
+    <value>Відкрити файл</value>
+  </data>
+  <data name="File.Overwrite" xml:space="preserve">
+    <value>Файл на диску змінився. Замінити його байтами з цієї вкладки?</value>
+  </data>
+  <data name="File.Recent" xml:space="preserve">
+    <value>Останні файли</value>
+  </data>
+  <data name="File.Save" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="File.SaveAs" xml:space="preserve">
+    <value>Зберегти як…</value>
+  </data>
+  <data name="File.SaveBinary" xml:space="preserve">
+    <value>Зберегти двійковий файл</value>
+  </data>
+  <data name="File.SaveChanges" xml:space="preserve">
+    <value>Зберегти зміни у файлі {0}?</value>
+  </data>
+  <data name="File.SaveError" xml:space="preserve">
+    <value>Зберегти файл</value>
+  </data>
+  <data name="File.SaveSelection" xml:space="preserve">
+    <value>Зберегти виділення</value>
+  </data>
+  <data name="File.SaveSelectionAs" xml:space="preserve">
+    <value>Зберегти виділення як…</value>
+  </data>
+  <data name="File.SelectedBytes" xml:space="preserve">
+    <value>Зберегти виділені байти</value>
+  </data>
+  <data name="File.Untitled" xml:space="preserve">
+    <value>Без назви {0}</value>
+  </data>
+  <data name="Hex.Accessible" xml:space="preserve">
+    <value>Редактор hex та ASCII</value>
+  </data>
+  <data name="Hex.Block" xml:space="preserve">
+    <value>Виділити блок</value>
+  </data>
+  <data name="Hex.BlockFit" xml:space="preserve">
+    <value>Блок має містити принаймні один байт і не виходити за межі файлу.</value>
+  </data>
+  <data name="Hex.BlockLength" xml:space="preserve">
+    <value>Довжина блоку в байтах</value>
+  </data>
+  <data name="Hex.Bytes.few" xml:space="preserve">
+    <value>{0:N0} байти</value>
+  </data>
+  <data name="Hex.Bytes.many" xml:space="preserve">
+    <value>{0:N0} байтів</value>
+  </data>
+  <data name="Hex.Bytes.one" xml:space="preserve">
+    <value>{0:N0} байт</value>
+  </data>
+  <data name="Hex.BytesLabel" xml:space="preserve">
+    <value>Шістнадцяткові байти</value>
+  </data>
+  <data name="Hex.Calculate" xml:space="preserve">
+    <value>Обчислити SHA-256…</value>
+  </data>
+  <data name="Hex.Check" xml:space="preserve">
+    <value>Перевірка наявних байтів…</value>
+  </data>
+  <data name="Hex.Decimal" xml:space="preserve">
+    <value>Десятковий формат</value>
+  </data>
+  <data name="Hex.Digest" xml:space="preserve">
+    <value>Хеш SHA-256</value>
+  </data>
+  <data name="Hex.Digits" xml:space="preserve">
+    <value>Використовуйте шістнадцяткові цифри 0–9 та A–F.</value>
+  </data>
+  <data name="Hex.Drop" xml:space="preserve">
+    <value>Відкрийте файл (Ctrl+O) або перетягніть його сюди.</value>
+  </data>
+  <data name="Hex.End" xml:space="preserve">
+    <value>Кінець файлу</value>
+  </data>
+  <data name="Hex.Entire" xml:space="preserve">
+    <value>Увесь файл</value>
+  </data>
+  <data name="Hex.FileOffset" xml:space="preserve">
+    <value>Зміщення у файлі</value>
+  </data>
+  <data name="Hex.Fill" xml:space="preserve">
+    <value>Заповнити виділення</value>
+  </data>
+  <data name="Hex.GoTo" xml:space="preserve">
+    <value>Перейти до зміщення</value>
+  </data>
+  <data name="Hex.Hashing" xml:space="preserve">
+    <value>Обчислення…</value>
+  </data>
+  <data name="Hex.Header" xml:space="preserve">
+    <value>ЗМІЩЕННЯ (h)</value>
+  </data>
+  <data name="Hex.Hexadecimal" xml:space="preserve">
+    <value>Шістнадцятковий формат</value>
+  </data>
+  <data name="Hex.Inspector" xml:space="preserve">
+    <value>Інспектор даних</value>
+  </data>
+  <data name="Hex.LastCopy" xml:space="preserve">
+    <value>Байтів в останньому повторенні: {0:N0} із {1:N0}.</value>
+  </data>
+  <data name="Hex.Length" xml:space="preserve">
+    <value>Довжина в байтах</value>
+  </data>
+  <data name="Hex.Mask" xml:space="preserve">
+    <value>Хибна маска символів підстановки.</value>
+  </data>
+  <data name="Hex.Offset" xml:space="preserve">
+    <value>Зміщення</value>
+  </data>
+  <data name="Hex.OffsetRange" xml:space="preserve">
+    <value>Введіть зміщення від 0 до {0}.</value>
+  </data>
+  <data name="Hex.Pair" xml:space="preserve">
+    <value>Введіть по дві шістнадцяткові цифри на байт.</value>
+  </data>
+  <data name="Hex.Pattern" xml:space="preserve">
+    <value>Зразок у форматі hex</value>
+  </data>
+  <data name="Hex.Preview" xml:space="preserve">
+    <value>Попередній перегляд</value>
+  </data>
+  <data name="Hex.Radix" xml:space="preserve">
+    <value>Основа системи числення</value>
+  </data>
+  <data name="Hex.Repeat" xml:space="preserve">
+    <value>Зразок повторюється до кінця виділення.</value>
+  </data>
+  <data name="Hex.Required" xml:space="preserve">
+    <value>Введіть хоча б один шістнадцятковий байт.</value>
+  </data>
+  <data name="Hex.Row" xml:space="preserve">
+    <value>Байтів у рядку</value>
+  </data>
+  <data name="Hex.Selected" xml:space="preserve">
+    <value>Виділено: {0:N0} B</value>
+  </data>
+  <data name="Hex.Selection" xml:space="preserve">
+    <value>Виділення в {0}</value>
+  </data>
+  <data name="Hex.ShortRow" xml:space="preserve">
+    <value>{0} B / рядок</value>
+  </data>
+  <data name="Hex.Start" xml:space="preserve">
+    <value>Початкове зміщення</value>
+  </data>
+  <data name="Hex.View" xml:space="preserve">
+    <value>Шістнадцяткове подання</value>
+  </data>
+  <data name="Hex.Whole" xml:space="preserve">
+    <value>Для всього байта вкажіть дві шістнадцяткові цифри або ??.</value>
+  </data>
+  <data name="Hex.Wildcard" xml:space="preserve">
+    <value>Введіть дві шістнадцяткові цифри або ?? на байт.</value>
+  </data>
+  <data name="Inspector.Big" xml:space="preserve">
+    <value>Старший байт перший</value>
+  </data>
+  <data name="Inspector.Close" xml:space="preserve">
+    <value>Закрити інспектор даних</value>
+  </data>
+  <data name="Inspector.Current" xml:space="preserve">
+    <value>ПОТОЧНИЙ БАЙТ</value>
+  </data>
+  <data name="Inspector.Distribution" xml:space="preserve">
+    <value>Розподіл байтів</value>
+  </data>
+  <data name="Inspector.First" xml:space="preserve">
+    <value>Початкових байтів: {0:N0}</value>
+  </data>
+  <data name="Inspector.Little" xml:space="preserve">
+    <value>Молодший байт перший</value>
+  </data>
+  <data name="Inspector.Order" xml:space="preserve">
+    <value>Порядок байтів</value>
+  </data>
+  <data name="Language.Menu" xml:space="preserve">
+    <value>Мова</value>
+  </data>
+  <data name="Language.System" xml:space="preserve">
+    <value>Використовувати мову Windows</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Редагування</value>
+  </data>
+  <data name="Menu.File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Menu.Help" xml:space="preserve">
+    <value>Довідка</value>
+  </data>
+  <data name="Menu.Search" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="Menu.View" xml:space="preserve">
+    <value>Вигляд</value>
+  </data>
+  <data name="Open.InvalidRequest" xml:space="preserve">
+    <value>Хибний запит на відкриття.</value>
+  </data>
+  <data name="Open.RequestRejected" xml:space="preserve">
+    <value>Запущений редактор не прийняв запит на відкриття.</value>
+  </data>
+  <data name="Search.All" xml:space="preserve">
+    <value>Замінити все</value>
+  </data>
+  <data name="Search.Already" xml:space="preserve">
+    <value>Усі збіги вже містять байти заміни.</value>
+  </data>
+  <data name="Search.At" xml:space="preserve">
+    <value>Збіг у {0}</value>
+  </data>
+  <data name="Search.Case" xml:space="preserve">
+    <value>Введіть текст у кодуванні {0}. Пошук враховує регістр.</value>
+  </data>
+  <data name="Search.Close" xml:space="preserve">
+    <value>Закрити пошук</value>
+  </data>
+  <data name="Search.CloseEsc" xml:space="preserve">
+    <value>Закрити пошук (Esc)</value>
+  </data>
+  <data name="Search.Empty" xml:space="preserve">
+    <value>У разі заміни на порожнє значення знайдені байти видаляються.</value>
+  </data>
+  <data name="Search.Encode" xml:space="preserve">
+    <value>Текст пошуку містить символ, який неможливо закодувати в {0}.</value>
+  </data>
+  <data name="Search.Find" xml:space="preserve">
+    <value>Знайти</value>
+  </data>
+  <data name="Search.Finding" xml:space="preserve">
+    <value>Пошук усіх збігів…  Esc для скасування.</value>
+  </data>
+  <data name="Search.Format" xml:space="preserve">
+    <value>Формат пошуку</value>
+  </data>
+  <data name="Search.HexHelp" xml:space="preserve">
+    <value>Введіть байти у форматі hex. Замість довільного байта вкажіть ?? (приклад: 49 44 ?? 00).</value>
+  </data>
+  <data name="Search.Hint" xml:space="preserve">
+    <value>Залиште поле порожнім, щоб видалити відповідні байти.</value>
+  </data>
+  <data name="Search.Identical" xml:space="preserve">
+    <value>Шукані дані й заміна однакові.</value>
+  </data>
+  <data name="Search.Invalid" xml:space="preserve">
+    <value>Хибне значення для пошуку.</value>
+  </data>
+  <data name="Search.InvalidReplace" xml:space="preserve">
+    <value>Хибне значення заміни.</value>
+  </data>
+  <data name="Search.Matches.few" xml:space="preserve">
+    <value>{0:N0} збіги</value>
+  </data>
+  <data name="Search.Matches.many" xml:space="preserve">
+    <value>{0:N0} збігів</value>
+  </data>
+  <data name="Search.Matches.one" xml:space="preserve">
+    <value>{0:N0} збіг</value>
+  </data>
+  <data name="Search.Next" xml:space="preserve">
+    <value>Знайти наступний</value>
+  </data>
+  <data name="Search.NextMatch" xml:space="preserve">
+    <value>Наступний збіг</value>
+  </data>
+  <data name="Search.NoMatches" xml:space="preserve">
+    <value>У цьому файлі збігів немає.</value>
+  </data>
+  <data name="Search.Options" xml:space="preserve">
+    <value>Показати параметри заміни</value>
+  </data>
+  <data name="Search.Previous" xml:space="preserve">
+    <value>Знайти попередній</value>
+  </data>
+  <data name="Search.PreviousMatch" xml:space="preserve">
+    <value>Попередній збіг</value>
+  </data>
+  <data name="Search.Replace" xml:space="preserve">
+    <value>Замінити</value>
+  </data>
+  <data name="Search.ReplaceEncode" xml:space="preserve">
+    <value>Текст заміни містить символ, який неможливо закодувати в {0}.</value>
+  </data>
+  <data name="Search.Replaced.few" xml:space="preserve">
+    <value>{0:N0} заміни</value>
+  </data>
+  <data name="Search.Replaced.many" xml:space="preserve">
+    <value>{0:N0} замін</value>
+  </data>
+  <data name="Search.Replaced.one" xml:space="preserve">
+    <value>{0:N0} заміна</value>
+  </data>
+  <data name="Search.ReplacedAt" xml:space="preserve">
+    <value>Замінено один збіг у {0}.</value>
+  </data>
+  <data name="Search.Replacement" xml:space="preserve">
+    <value>Значення заміни</value>
+  </data>
+  <data name="Search.Required" xml:space="preserve">
+    <value>Введіть значення для пошуку.</value>
+  </data>
+  <data name="Search.SameAt" xml:space="preserve">
+    <value>Збіг у {0} уже містить байти заміни.</value>
+  </data>
+  <data name="Search.Searching" xml:space="preserve">
+    <value>Пошук…</value>
+  </data>
+  <data name="Search.Value" xml:space="preserve">
+    <value>Значення для пошуку</value>
+  </data>
+  <data name="Search.With" xml:space="preserve">
+    <value>Замінити на</value>
+  </data>
+  <data name="Settings.Busy" xml:space="preserve">
+    <value>Файл налаштувань зайнятий.</value>
+  </data>
+  <data name="Status.Example" xml:space="preserve">
+    <value>Приклад файлу</value>
+  </data>
+  <data name="Status.Insert" xml:space="preserve">
+    <value>Вставлення</value>
+  </data>
+  <data name="Status.Modified" xml:space="preserve">
+    <value>Змінено</value>
+  </data>
+  <data name="Status.Overwrite" xml:space="preserve">
+    <value>Перезапис</value>
+  </data>
+  <data name="Status.Saved" xml:space="preserve">
+    <value>Збережено</value>
+  </data>
+  <data name="Tabs.All" xml:space="preserve">
+    <value>Усі відкриті файли</value>
+  </data>
+  <data name="Tabs.Close" xml:space="preserve">
+    <value>Закрити вкладку</value>
+  </data>
+  <data name="Tabs.Left" xml:space="preserve">
+    <value>Прокрутити вкладки ліворуч</value>
+  </data>
+  <data name="Tabs.New" xml:space="preserve">
+    <value>Новий файл</value>
+  </data>
+  <data name="Tabs.Next" xml:space="preserve">
+    <value>Наступна вкладка</value>
+  </data>
+  <data name="Tabs.Open" xml:space="preserve">
+    <value>Відкриті файли</value>
+  </data>
+  <data name="Tabs.Previous" xml:space="preserve">
+    <value>Попередня вкладка</value>
+  </data>
+  <data name="Tabs.Right" xml:space="preserve">
+    <value>Прокрутити вкладки праворуч</value>
+  </data>
+  <data name="Theme.Air" xml:space="preserve">
+    <value>Повітря</value>
+  </data>
+  <data name="Theme.Autumn" xml:space="preserve">
+    <value>Осінь</value>
+  </data>
+  <data name="Theme.BlackWhite" xml:space="preserve">
+    <value>Чорно-біла</value>
+  </data>
+  <data name="Theme.Christmas" xml:space="preserve">
+    <value>Різдво</value>
+  </data>
+  <data name="Theme.City" xml:space="preserve">
+    <value>Місто</value>
+  </data>
+  <data name="Theme.Classic" xml:space="preserve">
+    <value>Класична</value>
+  </data>
+  <data name="Theme.Countryside" xml:space="preserve">
+    <value>Село</value>
+  </data>
+  <data name="Theme.DOSBlue" xml:space="preserve">
+    <value>Синя DOS</value>
+  </data>
+  <data name="Theme.Dark" xml:space="preserve">
+    <value>Темна</value>
+  </data>
+  <data name="Theme.Desert" xml:space="preserve">
+    <value>Пустеля</value>
+  </data>
+  <data name="Theme.Earth" xml:space="preserve">
+    <value>Земля</value>
+  </data>
+  <data name="Theme.Easter" xml:space="preserve">
+    <value>Великдень</value>
+  </data>
+  <data name="Theme.Elements" xml:space="preserve">
+    <value>Стихії</value>
+  </data>
+  <data name="Theme.Fire" xml:space="preserve">
+    <value>Вогонь</value>
+  </data>
+  <data name="Theme.Forest" xml:space="preserve">
+    <value>Ліс</value>
+  </data>
+  <data name="Theme.GreenPhosphor" xml:space="preserve">
+    <value>Зелений люмінофор</value>
+  </data>
+  <data name="Theme.Halloween" xml:space="preserve">
+    <value>Геловін</value>
+  </data>
+  <data name="Theme.Holidays" xml:space="preserve">
+    <value>Свята</value>
+  </data>
+  <data name="Theme.Light" xml:space="preserve">
+    <value>Світла</value>
+  </data>
+  <data name="Theme.Midnight" xml:space="preserve">
+    <value>Північ</value>
+  </data>
+  <data name="Theme.Mountain" xml:space="preserve">
+    <value>Гори</value>
+  </data>
+  <data name="Theme.NewYear" xml:space="preserve">
+    <value>Новий рік</value>
+  </data>
+  <data name="Theme.Places" xml:space="preserve">
+    <value>Місця</value>
+  </data>
+  <data name="Theme.SaintValentine" xml:space="preserve">
+    <value>День закоханих</value>
+  </data>
+  <data name="Theme.SaveError" xml:space="preserve">
+    <value>Не вдалося зберегти вибір теми</value>
+  </data>
+  <data name="Theme.Sea" xml:space="preserve">
+    <value>Море</value>
+  </data>
+  <data name="Theme.Seasons" xml:space="preserve">
+    <value>Пори року</value>
+  </data>
+  <data name="Theme.Sepia" xml:space="preserve">
+    <value>Сепія</value>
+  </data>
+  <data name="Theme.Spring" xml:space="preserve">
+    <value>Весна</value>
+  </data>
+  <data name="Theme.Summer" xml:space="preserve">
+    <value>Літо</value>
+  </data>
+  <data name="Theme.Title" xml:space="preserve">
+    <value>Колірна тема</value>
+  </data>
+  <data name="Theme.Water" xml:space="preserve">
+    <value>Вода</value>
+  </data>
+  <data name="Theme.Winter" xml:space="preserve">
+    <value>Зима</value>
+  </data>
+</root>

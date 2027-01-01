@@ -1,0 +1,56 @@
+{
+  "locale": "fi",
+  "site": {
+    "slogan": "Lue tavujen välistä.",
+    "download": "Hanki Microsoft Storesta",
+    "features": "Ominaisuudet",
+    "news": "Uutta",
+    "source": "Lähdekoodi",
+    "contact": "Yhteystiedot",
+    "privacy": "Tietosuojakäytäntö",
+    "explore": "Tutustu editoriin",
+    "free": "Maksuton Windows 10:lle ja 11:lle"
+  },
+  "shortDescription": "Vertaa kahta binääritiedostoa rinnakkain, siirry erosta toiseen ja muokkaa tavuja heksa- tai ASCII-tilassa.",
+  "description": "Mistä tiedostojen erot alkavat? Avaa molemmat 0xEditissä. Vertailu kohdistaa lisäykset ja poistot niin, että samat tavut näkyvät rinnakkain. Siirry seuraavaan eroon F7-näppäimellä.\n\nTutki PNG-esimerkin otsaketta. Etsi tavujono, vaikka et tuntisi kaikkia tavuja, ja tarkista toistuva kuvio ennen valinnan täyttämistä.",
+  "features": [
+    "Lisää tai korvaa tavuja heksa- tai ASCII-tilassa.",
+    "Vertaa myös tallentamattomia muutoksia.",
+    "Etsi tekstiä tai merkitse mikä tahansa tavu merkeillä ??.",
+    "Täytä valinta muuttamatta tiedoston kokoa.",
+    "Lue kokonais- ja liukulukuja kummassakin tavujärjestyksessä.",
+    "Laske valinnan tai tiedoston SHA-256-tiiviste."
+  ],
+  "keywords": [
+    "heksaeditori",
+    "binäärieditori",
+    "tiedostojen vertailu",
+    "heksahaku",
+    "tavueditori"
+  ],
+  "captions": {
+    "header": "PNG-otsake heksa- ja ASCII-muodossa.",
+    "compare": "Kahden tiedoston erot.",
+    "fill": "Kuvion AA 55 esikatselu.",
+    "search": "Sanan Aurora tavut.",
+    "digest": "Tiedoston SHA-256-tiiviste.",
+    "dark": "Tavujakauma tummassa tilassa."
+  },
+  "releases": {
+    "1.0.0": "Heksa- ja ASCII-muokkaus, haku, vertailu ja SHA-256.",
+    "1.1.0": "Pienempi ikkuna sekä vaaleat ja tummat teemat.",
+    "1.2.0": "Avaa useita tiedostoja samaan ikkunaan Resurssienhallinnasta tai komentoriviltä.",
+    "1.3.0": "Kohdistettu vertailu, yleismerkki ??, viimeisimmät tiedostot ja 24 värivalikoimaa.",
+    "1.4.0": "Versiotieto näkyy tietoruudussa. Teema ja viimeisimpien tiedostojen luettelo säilyvät, kun siirrät ohjelman siirrettävää versiota.",
+    "1.5.0": "Täytä valinta painamalla Ctrl+Shift+F ja kumoa kerralla. Historiaa ja täytetavujen vertailua on parannettu.",
+    "1.6.0": "Järjestä välilehdet vetämällä. Vieritä hiiren rullalla tai nuolilla vaihtamatta tiedostoa. Luettelo näyttää polut. Vaakavieritys säilyy välilehdittäin.",
+    "unreleased": "Valitse 53 kieli- ja aluevaihtoehdosta tai käytä Windowsin kieltä. Ohje on saatavilla kaikilla kielillä."
+  },
+  "privacy": {
+    "scope": "Kumpikaan versio ei vaadi tiliä eikä sisällä mainoksia tai käyttöanalytiikkaa. Asiakirjoja, asetuksia tai tiedostopolkuja ei lähetetä julkaisijalle.",
+    "files": "Editori lukee valitsemasi tiedostot. Resurssienhallinta välittää valitut polut. Haku, vertailu ja tiivisteet käsitellään paikallisesti. Kohdekansioon voi syntyä tilapäistiedosto. Verkko- ja synkronointipalveluilla on omat asetuksensa. Muut sovellukset, historia ja synkronointi voivat käyttää leikepöytää.",
+    "preferences": "Windowsin käyttöoikeudet suojaavat luettavaa XML-tiedostoa, jossa on kieli, teema ja enintään 20 polkua mahdollisine käyttäjänimineen. Siirrettävä versio voi tuoda .NET-asetukset. Store-versio voi tuoda siirrettävän version asetukset ja historian kerran.",
+    "control": "Kopiot pysyvät erillään. Tyhjennä luettelo valitsemalla {recent} → {clear}. Palauta asetukset sulkemalla editori ja poistamalla kyseinen asetustiedosto. Asiakirjat säilyvät.",
+    "services": "Windowsin ja Storen päivityksiä ja diagnostiikkaa ohjaavat asetuksesi ja Microsoftin tietosuojaehdot. Kohdan {about} linkit avaavat selaimen tai sähköpostin. Osoitteessa {support} vastaanottaja näkee osoitteesi ja viestisi. Vältä arkaluonteisia tietoja."
+  }
+}

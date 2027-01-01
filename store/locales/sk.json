@@ -1,0 +1,56 @@
+{
+  "locale": "sk",
+  "site": {
+    "slogan": "Čítajte medzi bajtmi.",
+    "download": "Získať z obchodu Microsoft Store",
+    "features": "Funkcie",
+    "news": "Novinky",
+    "source": "Zdrojový kód",
+    "contact": "Kontakt",
+    "privacy": "Ochrana osobných údajov",
+    "explore": "Spoznajte editor",
+    "free": "Zadarmo pre Windows 10 a 11"
+  },
+  "shortDescription": "Porovnajte binárne súbory vedľa seba, prechádzajte medzi rozdielmi a upravujte bajty v šestnástkovej sústave alebo v ASCII.",
+  "description": "Kde sa súbory začínajú líšiť? Otvorte oba v 0xEdit. Editor zohľadní vložené aj odstránené bajty, aby zhodné časti zostali vedľa seba. Klávesom F7 prejdete na ďalší rozdiel.\n\nPreskúmajte hlavičku vzorového súboru PNG. Nájdite postupnosť, aj keď niektoré bajty nepoznáte, a pred vyplnením výberu skontrolujte náhľad vzoru.",
+  "features": [
+    "Vkladajte alebo prepisujte bajty v šestnástkovej sústave alebo v ASCII.",
+    "Porovnajte aj neuložené zmeny.",
+    "Hľadajte text alebo zadajte ?? namiesto ľubovoľného bajtu.",
+    "Vyplňte výber bez zmeny veľkosti súboru.",
+    "Čítajte celé čísla i čísla s pohyblivou rádovou čiarkou v oboch poradiach bajtov.",
+    "Vypočítajte SHA-256 výberu alebo celého súboru."
+  ],
+  "keywords": [
+    "hex editor",
+    "binárny editor",
+    "porovnanie súborov",
+    "šestnástkový editor",
+    "hľadanie bajtov"
+  ],
+  "captions": {
+    "header": "Hlavička PNG v šestnástkovej sústave a ASCII.",
+    "compare": "Rozdiely medzi súbormi.",
+    "fill": "Náhľad vzoru AA 55.",
+    "search": "Bajty slova Aurora.",
+    "digest": "Odtlačok SHA-256 súboru.",
+    "dark": "Rozloženie bajtov v tmavom režime."
+  },
+  "releases": {
+    "1.0.0": "Úprava bajtov, hľadanie, porovnanie a SHA-256.",
+    "1.1.0": "Kompaktné okno a svetlé aj tmavé motívy.",
+    "1.2.0": "Otvorte súbory z Prieskumníka alebo príkazového riadka v spustenom editore.",
+    "1.3.0": "Zarovnané porovnanie, zástupný znak ??, nedávne súbory a 24 paliet.",
+    "1.4.0": "V informáciách je číslo verzie. Pri premiestnení prenosnej verzie sa zachová motív a zoznam nedávnych súborov.",
+    "1.5.0": "Vyplňte výber pomocou Ctrl+Shift+F a vráťte zmenu jedným krokom. Lepšia história a porovnanie výplní.",
+    "1.6.0": "Presuňte karty myšou. Kolieskom alebo šípkami posúvajte riadok bez zmeny súboru. Zoznam ukazuje cesty. Karty si pamätajú polohu vodorovného posúvača.",
+    "unreleased": "Vyberte si z 53 jazykových a miestnych možností alebo použite jazyk Windowsu. Príručka je preložená."
+  },
+  "privacy": {
+    "scope": "Obe vydania fungujú bez konta, reklám a analýzy používania. Dokumenty, nastavenia ani nedávne cesty sa vydavateľovi neposielajú.",
+    "files": "Editor číta vybrané súbory. Prieskumník odovzdá vybrané cesty. Hľadanie, porovnanie a výpočet odtlačkov prebiehajú lokálne. V cieľovom priečinku môže vzniknúť dočasný súbor. Sieť a synchronizáciu spravuje poskytovateľ. K schránke môžu mať prístup iné aplikácie, história aj synchronizácia.",
+    "preferences": "Povolenia Windows chránia čitateľný súbor XML s jazykom, motívom a najviac 20 cestami, ktoré môžu obsahovať meno používateľa. Prenosná verzia môže prevziať nastavenia .NET, verzia zo Storu raz jej nastavenia aj históriu.",
+    "control": "Kópie sú oddelené. Zoznam vymažte cez {recent} → {clear}. Na obnovenie nastavení zatvorte editor a odstráňte príslušný súbor nastavení. Dokumenty zostanú zachované.",
+    "services": "Aktualizácie a diagnostika Windows a Storu sa riadia nastaveniami a zásadami Microsoftu. Odkazy v {about} otvoria prehliadač alebo poštu. Príjemca na {support} vidí adresu aj správu. Neposielajte citlivé údaje."
+  }
+}

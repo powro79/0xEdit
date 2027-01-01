@@ -66,6 +66,7 @@ namespace ZeroXEdit
         }
         internal static void StyleMenu(ToolStrip menu)
         {
+            menu.RightToLeft = EditorIntegration.Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
             menu.Renderer = MenuRenderer;
             menu.ForeColor = Ink;
             menu.BackColor = Paper;
@@ -75,10 +76,40 @@ namespace ZeroXEdit
                 if (item.HasDropDownItems) StyleMenu(item.DropDown);
             }
         }
+        // Measure with the same GDI renderer as the Windows Forms controls.
+        internal static int CaptionWidth(string text, Font font)
+        {
+            return TextRenderer.MeasureText(text, font, Size.Empty,
+                TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine).Width;
+        }
+
+        internal static int ButtonWidth(Button button, int minimum)
+        {
+            return Math.Max(D(minimum), CaptionWidth(button.Text, button.Font) + D(20));
+        }
+
+        internal static void AlignActions(Form dialog, params Button[] buttons)
+        {
+            int gap = D(6), margin = D(18);
+            foreach (var button in buttons)
+                button.Width = Math.Max(button.Width, ButtonWidth(button, 80));
+            int row = buttons.Sum(b => b.Width) + (buttons.Length - 1) * gap;
+            if (dialog.ClientSize.Width < row + 2 * margin)
+                dialog.ClientSize = new Size(row + 2 * margin, dialog.ClientSize.Height);
+            int left = dialog.ClientSize.Width - row - margin;
+            foreach (var button in buttons)
+            {
+                button.Left = left;
+                left += button.Width + gap;
+            }
+        }
+
         internal static void StyleInputs(Control parent)
         {
             foreach (Control child in parent.Controls)
             {
+                if (child is Label || child is ButtonBase || child is ComboBox)
+                    child.RightToLeft = EditorIntegration.Ui.Language.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
                 if (child is TextBoxBase || child is ComboBox)
                 {
                     child.BackColor = Paper;
@@ -111,7 +142,9 @@ namespace ZeroXEdit
             {
                 var bounds = e.Bounds;
                 bounds.Inflate(-D(2), 0);
-                Text(e.Graphics, list.GetItemText(list.Items[e.Index]), list.Font, Ink, bounds);
+                var flags = list.RightToLeft == RightToLeft.Yes
+                    ? TextFormatFlags.Right | TextFormatFlags.RightToLeft : TextFormatFlags.Left;
+                Text(e.Graphics, list.GetItemText(list.Items[e.Index]), list.Font, Ink, bounds, flags);
             }
             if ((e.State & DrawItemState.Focus) != 0) e.DrawFocusRectangle();
         }
@@ -120,7 +153,7 @@ namespace ZeroXEdit
         internal static void Initialize()
         {
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) scale = g.DpiX / 96f;
-            uiFamily = AvailableFamily("Inter", uiFamily);
+            uiFamily = EditorIntegration.Ui.Language.Script == "Latn" ? AvailableFamily("Inter", uiFamily) : "Segoe UI";
             monoFamily = AvailableFamily("IBM Plex Mono", monoFamily);
         }
         private static string AvailableFamily(string preferred, string fallback)
@@ -131,6 +164,12 @@ namespace ZeroXEdit
         internal static int D(float value)
         {
             return (int)Math.Round(value * scale);
+        }
+        // GDI can display the Unicode isolate marks as boxes. Use a scoped
+        // LTR embedding for technical runs in native labels and dialogs.
+        internal static string Technical(string value)
+        {
+            return EditorIntegration.Ui.Language.RightToLeft ? "\u202A" + value + "\u202C" : value;
         }
         internal static Font Ui(float size, bool bold = false)
         {

@@ -1,0 +1,58 @@
+{
+  "locale": "en-US",
+  "site": {
+    "slogan": "Read between the bytes.",
+    "download": "Get it from Microsoft Store",
+    "features": "Features",
+    "news": "What’s new",
+    "source": "Source code",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "explore": "Explore the editor",
+    "free": "Free for Windows 10 and 11"
+  },
+  "shortDescription": "Compare binary files side by side, edit bytes in hex or ASCII and inspect numeric values as you move through a file.",
+  "description": "Where did these two files start to differ? Open both in 0xEdit and jump from one change to the next. The comparison lines up insertions and deletions so you can follow the bytes that still match.\n\nEdit a value in hex or ASCII and see how the data inspector reads it as an integer or a floating-point number. Search for a byte pattern with wildcards, or preview a repeating pattern before filling a selection.\n\nOpen the sample PNG to explore its header, or work on a large file without loading it all into memory. No account is required.",
+  "features": [
+    "Edit bytes in hex and ASCII with insert and overwrite modes.",
+    "Compare files side by side, including unsaved edits.",
+    "Find text or a byte pattern with wildcards.",
+    "Preview a repeating hex pattern and fill a selection.",
+    "Inspect integers and floating-point values in either byte order.",
+    "Calculate SHA-256 for a selection or an entire file."
+  ],
+  "keywords": [
+    "hex editor",
+    "binary editor",
+    "hexadecimal",
+    "file comparison",
+    "byte viewer",
+    "binary diff",
+    "hex search"
+  ],
+  "captions": {
+    "header": "Inspect a PNG header in hex and ASCII.",
+    "compare": "Compare two files and jump between changed bytes.",
+    "fill": "Preview a repeating pattern before filling the selection.",
+    "search": "Find a byte sequence and see its ASCII text.",
+    "digest": "Calculate the SHA-256 hash of a file.",
+    "dark": "Inspect byte values and their distribution in dark mode."
+  },
+  "releases": {
+    "1.0.0": "Edit in hex or ASCII, search, compare files and calculate SHA-256.",
+    "1.1.0": "A compact window, pastel light and dark themes and editing modes in the status bar.",
+    "1.2.0": "Open several files from Explorer or the command line in the running editor.",
+    "1.3.0": "Align insertions and deletions, search with ??, reopen recent files and choose from 24 palettes.",
+    "1.4.0": "About shows the version. Moving the portable editor preserves your theme and list of recent files.",
+    "1.5.0": "Preview a pattern with Ctrl+Shift+F and fill without resizing. Undo the fill in one step. Identical writes preserve history and comparisons handle repeated padding more accurately.",
+    "1.6.0": "Drag tabs to reorder them. Pause at either edge to scroll or press Esc to cancel. Scroll the row with the wheel or arrows without switching files. The list shows full paths on hover. Each tab remembers its horizontal scroll position.",
+    "unreleased": "Choose from 53 language and regional options or use the Windows display language. The editor includes a guide in each language."
+  },
+  "privacy": {
+    "scope": "Microsoft Store and portable Windows editions — Use 0xEdit without an account. There are no ads or built-in analytics. The editor does not send documents, preferences or recent file paths to the publisher.",
+    "files": "The editor reads the files you select for editing, comparison or analysis. Byte searches, comparisons and hash calculations run on your computer. In Windows Explorer, “{explorer}” passes the selected paths to the editor on your computer. You choose where to save files. A temporary file may be created beside the destination during saving. Network drives and synced folders use the settings of the server or sync provider. Other apps, clipboard history or sync may access data you copy to the Windows clipboard.",
+    "preferences": "Your Windows profile stores the language, color theme and up to 20 recent file paths. These paths can include your username. The settings file is readable XML protected by Windows account and file permissions. The portable edition can import settings from a previous .NET user profile.",
+    "control": "The Store edition can import the portable settings and recent files list once. Each edition then keeps its own copy. In each edition, view recent files under {recent} and select {clear} to clear the list. To reset preferences, close the editor and delete the corresponding settings file. Your documents are unaffected.",
+    "services": "Windows and the Microsoft Store handle their own updates and diagnostics under the applicable settings and the Microsoft privacy statement. Links in {about} open in your browser or email app. For questions or requests, email {support}. The recipient receives your email address and any information you send. Please omit sensitive document contents."
+  }
+}

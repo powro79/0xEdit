@@ -1,0 +1,56 @@
+{
+  "locale": "ga",
+  "site": {
+    "slogan": "Léigh idir na bearta.",
+    "download": "Faigh ó Microsoft Store",
+    "features": "Gnéithe",
+    "news": "Rudaí nua",
+    "source": "Cód foinseach",
+    "contact": "Teagmháil",
+    "privacy": "Polasaí príobháideachais",
+    "explore": "Déan iniúchadh ar an eagarthóir",
+    "free": "Saor in aisce do Windows 10 agus 11"
+  },
+  "shortDescription": "Cuir dhá chomhad dhénártha i gcomparáid taobh le taobh, léim idir difríochtaí agus cuir bearta in eagar i bhfoirm heicsidheachúlach nó ASCII.",
+  "description": "Cá bhfuil an chéad difríocht? Oscail an dá chomhad in 0xEdit. Fiú má cuireadh bearta isteach nó má scriosadh iad, fanann na codanna comhionanna taobh le taobh. Brúigh F7 don chéad difríocht eile.\n\nScrúdaigh ceanntásc an tsampla PNG. Aimsigh seicheamh fiú mura bhfuil gach beart ar eolas agat. Féach ar an bpatrún sula líonann tú an roghnúchán.",
+  "features": [
+    "Ionsáigh nó forscríobh bearta i bhfoirm heicsidheachúlach nó ASCII.",
+    "Cuir athruithe gan sábháil san áireamh sa chomparáid.",
+    "Cuardaigh téacs nó úsáid ?? d’aon bheart amháin.",
+    "Líon an roghnúchán gan fad an chomhaid a athrú.",
+    "Léigh slánuimhreacha agus uimhreacha snámhphointe sa dá ord beart.",
+    "Ríomh SHA-256 don roghnúchán nó don chomhad iomlán."
+  ],
+  "keywords": [
+    "eagarthóir heicsidheachúlach",
+    "eagarthóir dénártha",
+    "comparáid comhad",
+    "cuardach beart",
+    "hex editor"
+  ],
+  "captions": {
+    "header": "Ceanntásc PNG agus amharc ASCII.",
+    "compare": "Difríochtaí idir dhá chomhad.",
+    "fill": "Réamhamharc ar AA 55.",
+    "search": "Bearta an fhocail Aurora.",
+    "digest": "Hais SHA-256 an chomhaid.",
+    "dark": "Dáileadh beart sa mhód dorcha."
+  },
+  "releases": {
+    "1.0.0": "Eagarthóireacht beart, cuardach, comparáid agus SHA-256.",
+    "1.1.0": "Fuinneog níos lú agus téamaí geala agus dorcha.",
+    "1.2.0": "Oscail comhaid sa bhfuinneog reatha ón Taiscéalaí nó ón líne orduithe.",
+    "1.3.0": "Comparáid ailínithe, an tsaoróg ??, comhaid le déanaí agus 24 phailéad.",
+    "1.4.0": "Uimhir an leagain san eolas faoin aip. Nuair a bhogann tú an leagan iniompartha, coinnítear an téama agus liosta na gcomhad le déanaí.",
+    "1.5.0": "Líon le Ctrl+Shift+F agus cealaigh in aon chéim. Feabhsuithe ar an stair agus ar chomparáid líonta.",
+    "1.6.0": "Tarraing cluaisíní chun iad a atheagrú. Scrollaigh leis an roth nó leis na saigheada gan aistriú go comhad eile. Taispeántar cosáin sa liosta. Coinníonn gach cluaisín a shuíomh scrollaithe chothrománaigh.",
+    "unreleased": "Roghnaigh as 53 rogha teanga agus réigiúin nó lean Windows. Tá treoir i ngach teanga."
+  },
+  "privacy": {
+    "scope": "Oibríonn an dá eagrán gan chuntas, fógraí ná anailís úsáide. Ní sheoltar doiciméid, sainroghanna ná cosáin le déanaí chuig an bhfoilsitheoir.",
+    "files": "Tugann an Taiscéalaí na cosáin roghnaithe don aip. Déantar cuardach, comparáid agus haisiú go háitiúil. D’fhéadfadh comhad sealadach a bheith san fhillteán cinn scríbe. Braitheann an líonra agus sioncronú ar an soláthraí. D’fhéadfadh aipeanna eile, stair agus sioncronú teacht ar an ngearrthaisce.",
+    "preferences": "Cosnaíonn ceadanna Windows XML inléite leis an teanga, an téama agus suas le 20 cosán a bhféadfadh ainm úsáideora a bheith iontu. Is féidir leis an eagrán iniompartha socruithe .NET a iompórtáil agus le heagrán Store socruithe agus stair an eagráin iniompartha a iompórtáil uair amháin.",
+    "control": "Bíonn cóipeanna ar leith ann. Glan an liosta le {recent} → {clear}. Dún an aip agus scrios an comhad socruithe cuí chun athshocrú. Fanann na doiciméid.",
+    "services": "Tá nuashonruithe agus diagnóisic Windows agus Store faoi réir do shocruithe agus pholasaí Microsoft. Osclaíonn naisc in {about} brabhsálaí nó ríomhphost. Feiceann an faighteoir ag {support} do sheoladh agus do theachtaireacht. Fág sonraí íogaire ar lár."
+  }
+}

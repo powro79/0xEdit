@@ -1,0 +1,56 @@
+{
+  "locale": "hu",
+  "site": {
+    "slogan": "Olvasson a bájtok között!",
+    "download": "Letöltés a Microsoft Store-ból",
+    "features": "Funkciók",
+    "news": "Újdonságok",
+    "source": "Forráskód",
+    "contact": "Kapcsolat",
+    "privacy": "Adatvédelmi tájékoztató",
+    "explore": "A szerkesztő felfedezése",
+    "free": "Ingyenes Windows 10 és 11 rendszerre"
+  },
+  "shortDescription": "Hasonlítson össze két bináris fájlt egymás mellett, ugorjon az eltérésekre, és módosítsa a bájtokat hexadecimális vagy ASCII-módban.",
+  "description": "Hol kezdődik az eltérés? Nyissa meg mindkét fájlt a 0xEdit szerkesztőben. Az összehasonlítás figyelembe veszi a beszúrt és törölt bájtokat, így az egyező részek egymás mellett maradnak. Az F7 a következő eltérésre ugrik.\n\nVizsgálja meg a mellékelt PNG fejlécét. Keressen részben ismert bájtsorozatot, és kitöltés előtt nézze meg az ismétlődő mintát.",
+  "features": [
+    "Bájtok beszúrása vagy felülírása hexadecimális vagy ASCII-módban.",
+    "A még nem mentett változások összevetése.",
+    "Szövegkeresés és tetszőleges bájt jelölése a ?? jellel.",
+    "Kitöltés a fájlméret módosítása nélkül.",
+    "Egész és lebegőpontos számok mindkét bájtsorrendben.",
+    "SHA-256 számítása a kijelölésre vagy a teljes fájlra."
+  ],
+  "keywords": [
+    "hexaszerkesztő",
+    "bináris szerkesztő",
+    "fájlok összehasonlítása",
+    "hexadecimális",
+    "bájtkeresés"
+  ],
+  "captions": {
+    "header": "PNG-fejléc hexadecimális és ASCII-nézetben.",
+    "compare": "Eltérések két fájl között.",
+    "fill": "Az AA 55 minta előnézete.",
+    "search": "Az Aurora szó bájtjai.",
+    "digest": "A fájl SHA-256-kivonata.",
+    "dark": "Bájteloszlás sötét módban."
+  },
+  "releases": {
+    "1.0.0": "Bájtszerkesztés, keresés, összehasonlítás és SHA-256.",
+    "1.1.0": "Kisebb ablak, világos és sötét témák.",
+    "1.2.0": "Több fájl megnyitása a futó szerkesztőben a Fájlkezelőből vagy parancssorból.",
+    "1.3.0": "Igazított összevetés, ?? helyettesítő jel, legutóbbi fájlok és 24 paletta.",
+    "1.4.0": "Verziószám a névjegyben. A hordozható kiadás áthelyezésekor a téma és a legutóbbi fájlok listája is megmarad.",
+    "1.5.0": "Kitöltés a Ctrl+Shift+F billentyűkkel, visszavonás egy lépésben. Javult az előzmények kezelése és a kitöltések összevetése.",
+    "1.6.0": "Húzza a lapokat a kívánt helyre. Görgővel vagy nyilakkal fájlváltás nélkül görgethet. A lista mutatja az elérési utakat. Minden lap megőrzi a vízszintes görgetési pozícióját.",
+    "unreleased": "53 nyelvi és területi beállítás vagy a Windows nyelve választható. Mindegyikhez jár útmutató."
+  },
+  "privacy": {
+    "scope": "Egyik kiadás sem kér fiókot, és nincs reklám vagy beépített használatelemzés. A kiadó nem kap dokumentumokat, beállításokat vagy fájlútvonalakat.",
+    "files": "A szerkesztő beolvassa a kiválasztott fájlokat. A Fájlkezelő átadja a kijelölt útvonalakat. A keresés, összevetés és kivonatszámítás helyben történik. Mentéskor ideiglenes fájl keletkezhet a célmappában. A hálózat és a szinkronizálás a szolgáltatótól függ. A vágólapot más alkalmazások, az előzmények és a szinkronizálás is elérhetik.",
+    "preferences": "A Windows jogosultságai védik az olvasható XML-fájlt a nyelvvel, témával és legfeljebb 20, akár felhasználónevet tartalmazó útvonallal. A hordozható kiadás .NET-beállításokat, a Store-kiadás egyszer a hordozható beállításait és előzményeit veheti át.",
+    "control": "A példányok külön maradnak. Lista törlése a {recent} → {clear} menüben. Alaphelyzetbe állításhoz zárja be a programot és törölje a megfelelő beállításfájlt. A dokumentumok megmaradnak.",
+    "services": "A Windows és a Store frissítéseire és diagnosztikájára a beállítások és a Microsoft szabályzata vonatkozik. A {about} hivatkozásai böngészőt vagy levelezőt nyitnak. A {support} címzettje látja a címet és az üzenetet. Ne küldjön érzékeny adatokat."
+  }
+}
